@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>نشر المحتوى | نواف البوسطة</title>
+<link rel="stylesheet" href="/campaign/style.css"><style>textarea{box-sizing:border-box;width:100%;font:inherit;padding:12px} #preview{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<body><main><header><a href="/learn/">تعلّم مجاناً</a></header><h1>نشر المحتوى</h1>
+<form id="publish">
+<label>النوع <select name="type"><option value="article">مقال</option><option value="guide">دليل</option><option value="course">كورس</option></select></label>
+<label>العنوان <input name="title" required maxlength="140"></label>
+<label>رابط مختصر بالإنجليزية، مثل ai-for-teachers <input name="slug" dir="ltr" required maxlength="80" pattern="[a-z0-9]+(?:\x2d[a-z0-9]+)*"></label>
+<label>وصف مختصر يظهر بمحركات البحث <input name="description" required maxlength="220"></label>
+<label>النص <textarea name="body" rows="12" required maxlength="40000" dir="rtl"></textarea></label>
+<label>رابط تحميل الدليل أو التسجيل بالكورس <input name="link" type="url" dir="ltr"></label>
+<label>كلمة مرور النشر <input name="password" type="password" autocomplete="current-password" required></label>
+<button type="button" id="show">معاينة النص</button> <button type="submit">نشر</button>
+<p id="status" role="status"></p><a id="result" hidden>افتح رابط المادة بعد اكتمال النشر</a>
+</form><article id="preview" hidden></article></main>
+<script src="/learn/editor.js" defer></script></body></html>
