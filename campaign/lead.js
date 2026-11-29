@@ -1,0 +1,27 @@
+const form = document.querySelector('#lead');
+const statusMessage = document.querySelector('#status');
+const download = document.querySelector('#download');
+const button = form.querySelector('button');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  data.consent = form.elements.consent.checked;
+  data.source = new URLSearchParams(location.search).get('utm_source');
+  button.disabled = true;
+  statusMessage.textContent = 'عم نسجّل طلبك…';
+  try {
+    const response = await fetch('/api/campaign-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (!response.ok || !(await response.json()).ok) throw new Error('Lead not saved');
+    statusMessage.textContent = 'تم التسجيل. فيك تحمّل الدليل من الزر بالأسفل.';
+    download.hidden = false;
+    download.focus();
+  } catch {
+    statusMessage.textContent = 'ما قدرنا نسجّل طلبك حالياً. جرّب مرة تانية بعد شوي.';
+    button.disabled = false;
+  }
+});
