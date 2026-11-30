@@ -1,0 +1,12 @@
+:root {color:#141414;background:#fff7f8;font-family:system-ui,sans-serif}
+body {margin:0;line-height:1.85;font-size:17px}
+main {max-width:720px;margin:auto;padding:32px 20px 64px}
+h1 {line-height:1.35;font-size:clamp(2rem,6vw,3.5rem)}
+a {color:#ad161a}
+header {border-bottom:1px solid #edccd0;padding-bottom:12px}
+form,article {background:white;border:1px solid #edccd0;border-radius:18px;padding:clamp(16px,4vw,32px)}
+label {display:block;margin-top:12px}
+input:not([type=checkbox]),select {box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid #8c7074;border-radius:8px;background:white}
+button,.button {background:#b8151b;color:white;padding:10px 18px;border:0;border-radius:8px;font:inherit;text-decoration:none;display:inline-block;cursor:pointer;margin-top:16px}
+button:disabled {opacity:.55}
+[hidden] {display:none!important}

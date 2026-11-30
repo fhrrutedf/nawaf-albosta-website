@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="دليل نواف البوسطة العملي لتخطيط أول حملة وجمع العملاء المحتملين.">
+<title>دليل تخطيط أول حملة | نواف البوسطة</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><a href="../">نواف البوسطة</a></header>
+<h1>دليل تخطيط أول حملة</h1>
+<p>حدّد مين بدك توصل له، شو رح تقدّم له، وكيف تعرف إذا المنشور عم يجيب اهتمام حقيقي. الدليل فيه ورقة عمل ومثال تطبيقي.</p>
+<form id="lead">
+<label for="name">الاسم</label><input id="name" name="name" autocomplete="name" minlength="2" maxlength="100" required>
+<label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<label for="role">مجالك</label><select id="role" name="role" required><option value="">اختر مجالك</option><option>مسوّق</option><option>صاحب مشروع</option><option>صانع محتوى</option><option>أخرى</option></select>
+<div hidden><label>الموقع<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label><input type="checkbox" name="consent" required> أوافق على تسجيل بياناتي والتواصل معي بالبريد بخصوص الدليل والمحتوى المرتبط به.</label>
+<button>سجّل وحمّل الدليل</button>
+<p id="status" role="status"></p>
+<a id="download" class="button" href="guide.html" download hidden>تحميل الدليل للطباعة</a>
+</form>
+<p><a href="article.html">اقرأ: كيف تحوّل المنشور إلى فرصة تواصل؟</a></p>
+</main>
+<script src="lead.js" defer></script>
+</html>
