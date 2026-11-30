@@ -10,7 +10,7 @@ const page = (title, description, path, body, schema) => `<!doctype html>
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}">
 ${schema ? '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g,'\\u003c') + '</script>' : ''}
 <style>.article-text{white-space:pre-wrap;overflow-wrap:anywhere} article+article{margin-top:16px}</style>
-</head><body><main><header><a href="/">${author}</a> · <a href="/learn/">تعلّم مجاناً</a> · <a href="/courses/">الكورسات</a></header><h1>${escape(title)}</h1>${body}</main></body></html>`;
+</head><body><main><header><nav aria-label="التنقّل الرئيسي"><a href="/">نواف البوسطة</a> · <a href="/learn/">المقالات والأدلة</a> · <a href="/courses/">الكورسات</a> · <a href="/#/programs">تدريب المعاهد</a> · <a href="/#automation">أتمتة الشركات</a></nav></header><h1>${escape(title)}</h1>${body}</main></body></html>`;
 const groups = [['article','المقالات'],['guide','الأدلة والقوالب'],['course','الكورسات']];
 const card = item => `<article><h3><a href="${escape(item.path)}">${escape(item.title)}</a></h3><p>${escape(item.description)}</p></article>`;
 const featured = [
@@ -34,7 +34,7 @@ ${item.link && /^https:\/\//.test(item.link) ? `<a class="button" href="${escape
 }
 const list = type => [...entries,...featured].filter(item=>item.type===type).map(card).join('');
 fs.writeFileSync('learn/index.html', page('تعلّم مجاناً','مقالات وأدلة عملية عن الذكاء الاصطناعي في الشغل اليومي.','/learn/',
-  '<article><h2>ابدأ بالدليل العام</h2><p>خمسة برومبتات لتجربة الذكاء الاصطناعي في شغلك اليومي.</p><a class="button" href="/#guide">افتح الدليل العام</a></article>' +
+  '<article><h2>ابدأ بالدليل العام</h2><p>خمسة برومبتات لتجربة الذكاء الاصطناعي في شغلك اليومي.</p><a class="button" href="/#guide">حمّل الدليل العام</a></article>' +
   groups.slice(0,2).map(([type,label])=>`<section><h2>${label}</h2>${list(type)}</section>`).join('')));
 fs.mkdirSync('courses',{recursive:true});
 fs.writeFileSync('courses/index.html',page('الكورسات','تصفّح كورسات نواف البوسطة في الذكاء الاصطناعي.','/courses/',list('course')));

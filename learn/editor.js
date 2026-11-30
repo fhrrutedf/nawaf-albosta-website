@@ -20,8 +20,21 @@ form.addEventListener('submit', async event => {
     const data = await response.json();
     if (!response.ok) throw Error(data.error || 'تعذّر الحفظ.');
     status.textContent = 'انحفظ المحتوى. رح يظهر بعد ما يخلص النشر على Vercel.';
+    if (!/^\/learn\/[a-z0-9-]+\/$/.test(data.path || '')) return;
     result.href = data.path;
-    result.hidden = false;
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      await new Promise(resolve => setTimeout(resolve, 4000));
+      try {
+        const page = await fetch(data.path, {method:'HEAD', cache:'no-store'});
+        if (page.ok) {
+          status.textContent = 'المادة متاحة الآن على هذه النسخة من الموقع.';
+          result.textContent = 'افتح المادة';
+          result.hidden = false;
+          break;
+        }
+      } catch { /* إبقاء حالة الحفظ المعروضة عند تعذر التحقق */ }
+    }
+    if (result.hidden) status.textContent = 'انحفظ المحتوى. لسه ما قدرنا نتحقق من ظهوره على هذه النسخة. افحص قائمة المقالات بعد اكتمال نشر Vercel.';
     form.elements.password.value = '';
   } catch (error) {
     status.textContent = error.message;
