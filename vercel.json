@@ -1,1 +1,22 @@
-{"buildCommand":"node build-content.js","outputDirectory":"."}
+{
+  "buildCommand": "node build-content.js",
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/learn",
+      "destination": "/api/content-page?kind=listing"
+    },
+    {
+      "source": "/learn/:slug([a-z0-9-]+)",
+      "destination": "/api/content-page?kind=detail&slug=:slug"
+    },
+    {
+      "source": "/courses",
+      "destination": "/api/content-page?kind=courses"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/content-page?kind=sitemap"
+    }
+  ]
+}

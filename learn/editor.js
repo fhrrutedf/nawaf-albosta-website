@@ -19,11 +19,11 @@ form.addEventListener('submit', async event => {
     },body:JSON.stringify(content)});
     const data = await response.json();
     if (!response.ok) throw Error(data.error || 'تعذّر الحفظ.');
-    status.textContent = 'انحفظ المحتوى. رح يظهر بعد ما يخلص النشر على Vercel.';
+    status.textContent = 'انحفظ المحتوى. عم نتحقق من رابط المادة…';
     if (!/^\/learn\/[a-z0-9-]+\/$/.test(data.path || '')) return;
     result.href = data.path;
     for (let attempt = 0; attempt < 10; attempt += 1) {
-      await new Promise(resolve => setTimeout(resolve, 4000));
+      if (attempt > 0) await new Promise(resolve => setTimeout(resolve, 1500));
       try {
         const page = await fetch(data.path, {method:'HEAD', cache:'no-store'});
         if (page.ok) {
@@ -34,7 +34,7 @@ form.addEventListener('submit', async event => {
         }
       } catch { /* إبقاء حالة الحفظ المعروضة عند تعذر التحقق */ }
     }
-    if (result.hidden) status.textContent = 'انحفظ المحتوى. لسه ما قدرنا نتحقق من ظهوره على هذه النسخة. افحص قائمة المقالات بعد اكتمال نشر Vercel.';
+    if (result.hidden) status.textContent = 'انحفظ المحتوى. لسه ما قدرنا نتحقق من ظهوره على هذه النسخة. افتح قائمة المقالات بعد قليل.';
     form.elements.password.value = '';
   } catch (error) {
     status.textContent = error.message;
