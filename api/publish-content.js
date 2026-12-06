@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
   const headers = { Authorization:`Bearer ${CONTENT_GITHUB_TOKEN}`, Accept:'application/vnd.github+json', 'Content-Type':'application/json' };
   try {
     const current = await fetch(url+'?ref='+encodeURIComponent(CONTENT_BRANCH), {headers,signal:AbortSignal.timeout(8000)});
-    if (!current.ok) throw Error('read failed');
+    if (!current.ok) return res.status(502).json({error: 'تعذّرت قراءة ملف المقالات من GitHub (' + current.status + '). تحقّق من رمز GitHub، ومن أن فرع النشر هو main. النص بقي في النموذج.'});
     const file = await current.json();
     const entries = JSON.parse(Buffer.from(file.content,'base64').toString('utf8'));
     if (entries.some(entry=>entry.slug===slug)) return res.status(409).json({error:'الرابط مستخدم. اختر اسماً مختلفاً للرابط.'});
@@ -32,9 +32,9 @@ module.exports = async (req, res) => {
       content:Buffer.from(JSON.stringify(entries,null,2)+'\n','utf8').toString('base64')
     })});
     if (write.status===409) return res.status(409).json({error:'تغيّر المحتوى أثناء النشر. اضغط نشر مرة ثانية.'});
-    if (!write.ok) throw Error('write failed');
+    if (!write.ok) return res.status(502).json({error: 'GitHub رفض حفظ المقال (' + write.status + '). تحقّق من صلاحية Contents: Read and write لهذا المستودع ومن قواعد فرع main. النص بقي في النموذج.'});
     return res.status(201).json({path:`/learn/${slug}/`});
   } catch {
-    return res.status(502).json({error:'تعذّر الحفظ في GitHub. النص بقي في النموذج.'});
+    return res.status(502).json({error:'تعذّر إكمال الاتصال مع GitHub. النص بقي في النموذج.'});
   }
 };
