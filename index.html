@@ -1760,10 +1760,28 @@ window.SITE_CONFIG = {
     document.getElementById("wsFormWrap").style.display = "none";
     document.getElementById("wsDone").style.display = "block";
   }
+  function wsPersist(d, channel){
+    try {
+      fetch("/api/workshop-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({
+          organization_name: d.org,
+          teachers_count: d.teachers ? Number(d.teachers) : null,
+          city: d.city,
+          phone: d.whatsapp,
+          notes: d.email ? ("Email: " + d.email) : "",
+          channel: channel
+        })
+      }).catch(function(){});
+    } catch (err) {}
+  }
   wsForm.addEventListener("submit", function(e){
     e.preventDefault();
     var d = wsData();
     if (!wsValidate(d)) return;
+    wsPersist(d, "whatsapp");
     var url = "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(wsMessage(d));
     window.open(url, "_blank", "noopener");
     wsDone();
@@ -2260,6 +2278,14 @@ window.SITE_CONFIG = {
   function openTekramCheckout(){
     var orderId = "ORD-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8).toUpperCase();
     var returnUrl = TEKRAM.thankYou + "?order_id=" + orderId;
+    try {
+      fetch("/api/tekram-webhook", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({ merchant_order_id: orderId, amount: TEKRAM.amount, status: "pending" })
+      }).catch(function(){});
+    } catch (err) {}
     try {
       if (window.TekramPay && typeof window.TekramPay.checkout === "function") {
         window.TekramPay.checkout({

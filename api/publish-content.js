@@ -1,4 +1,7 @@
 const { createHash, timingSafeEqual } = require('node:crypto');
+const { supabaseFetch, getConfig } = require('../lib/supabase');
+const { dispatchAutomation } = require('../lib/automation');
+
 const digest = value => createHash('sha256').update(value).digest();
 const githubUrl = 'https://api.github.com/repos/fhrrutedf/nawaf-albosta-website/contents/learn/content.json';
 
@@ -10,15 +13,103 @@ function parseBody(body) {
   return body;
 }
 
+async function syncToSupabase(method, payload) {
+  if (!getConfig(true).hasSecret) return { skipped: true };
+  const { type, slug, title, description, body, link = '' } = payload;
+
+  if (method === 'POST') {
+    return supabaseFetch('contents', {
+      method: 'POST',
+      useSecret: true,
+      headers: { Prefer: 'return=representation' },
+      body: {
+        type, slug, title: title.trim(), description: description.trim(), body, link,
+        is_published: true,
+        published_at: new Date().toISOString().slice(0, 10)
+      }
+    });
+  }
+  if (method === 'PUT') {
+    return supabaseFetch(`contents?slug=eq.${encodeURIComponent(slug)}`, {
+      method: 'PATCH',
+      useSecret: true,
+      headers: { Prefer: 'return=representation' },
+      body: { type, title: title.trim(), description: description.trim(), body, link }
+    });
+  }
+  if (method === 'DELETE') {
+    return supabaseFetch(`contents?slug=eq.${encodeURIComponent(slug)}`, {
+      method: 'DELETE',
+      useSecret: true
+    });
+  }
+  return { ok: false };
+}
+
+async function syncToGitHub(method, payload) {
+  const { CONTENT_GITHUB_TOKEN, CONTENT_BRANCH = 'main' } = process.env;
+  if (!CONTENT_GITHUB_TOKEN) return { skipped: true };
+
+  const headers = {
+    Authorization: `Bearer ${CONTENT_GITHUB_TOKEN}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+
+  const current = await fetch(githubUrl + '?ref=' + encodeURIComponent(CONTENT_BRANCH), {
+    headers,
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!current.ok) return { ok: false, status: current.status };
+
+  const file = await current.json();
+  const entries = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
+  const { type, slug, title, description, body, link = '' } = payload;
+  const existingIndex = entries.findIndex(entry => entry.slug === slug);
+
+  let commitMessage = '';
+  if (method === 'POST') {
+    if (existingIndex !== -1) return { ok: false, status: 409, error: 'الرابط مستخدم. اختر اسماً مختلفاً للرابط.' };
+    entries.unshift({
+      type, slug, title: title.trim(), description: description.trim(), body, link,
+      date: new Date().toISOString().slice(0, 10)
+    });
+    commitMessage = `Publish content: ${slug}`;
+  } else if (method === 'PUT') {
+    if (existingIndex === -1) return { ok: false, status: 404, error: 'المادة المطلوب تعديلها غير موجودة.' };
+    entries[existingIndex] = { ...entries[existingIndex], type, title: title.trim(), description: description.trim(), body, link };
+    commitMessage = `Update content: ${slug}`;
+  } else if (method === 'DELETE') {
+    if (existingIndex === -1) return { ok: false, status: 404, error: 'المادة المطلوب حذفها غير موجودة.' };
+    entries.splice(existingIndex, 1);
+    commitMessage = `Delete content: ${slug}`;
+  }
+
+  const write = await fetch(githubUrl, {
+    method: 'PUT',
+    headers,
+    signal: AbortSignal.timeout(8000),
+    body: JSON.stringify({
+      branch: CONTENT_BRANCH,
+      sha: file.sha,
+      message: commitMessage,
+      content: Buffer.from(JSON.stringify(entries, null, 2) + '\n', 'utf8').toString('base64')
+    })
+  });
+  return { ok: write.ok, status: write.status };
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (!['POST', 'PUT', 'DELETE'].includes(req.method)) {
     return res.status(405).json({ error: 'طريقة الطلب غير مدعومة.' });
   }
-  const { CONTENT_EDITOR_PASSWORD, CONTENT_GITHUB_TOKEN, CONTENT_BRANCH } = process.env;
-  if (!CONTENT_EDITOR_PASSWORD || !CONTENT_GITHUB_TOKEN || !CONTENT_BRANCH) {
-    return res.status(503).json({ error: 'ربط لوحة النشر مع GitHub بحاجة لتفعيل المتغيرات البيئية في Vercel.' });
+
+  const { CONTENT_EDITOR_PASSWORD, CONTENT_GITHUB_TOKEN } = process.env;
+  if (!CONTENT_EDITOR_PASSWORD || (!CONTENT_GITHUB_TOKEN && !getConfig(true).hasSecret)) {
+    return res.status(503).json({ error: 'أضف CONTENT_EDITOR_PASSWORD و(SUPABASE_SECRET_KEY أو CONTENT_GITHUB_TOKEN) في Vercel.' });
   }
+
   const auth = req.headers.authorization || '';
   const password = auth.startsWith('Bearer ') ? auth.slice(7) : '';
   if (!auth.startsWith('Bearer ') || !timingSafeEqual(digest(password), digest(CONTENT_EDITOR_PASSWORD))) {
@@ -41,62 +132,24 @@ module.exports = async (req, res) => {
     }
   }
 
-  const headers = {
-    Authorization: `Bearer ${CONTENT_GITHUB_TOKEN}`,
-    Accept: 'application/vnd.github+json',
-    'Content-Type': 'application/json'
-  };
-
   try {
-    const current = await fetch(githubUrl + '?ref=' + encodeURIComponent(CONTENT_BRANCH), {
-      headers,
-      signal: AbortSignal.timeout(8000)
-    });
-    if (!current.ok) {
-      return res.status(502).json({ error: `تعذّرت قراءة ملف المقالات من GitHub (${current.status}).` });
-    }
-    const file = await current.json();
-    const entries = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
-    const existingIndex = entries.findIndex(entry => entry.slug === slug);
+    const dbResult = await syncToSupabase(req.method, payload);
+    const ghResult = await syncToGitHub(req.method, payload);
 
-    let commitMessage = '';
-    if (req.method === 'POST') {
-      if (existingIndex !== -1) return res.status(409).json({ error: 'الرابط مستخدم. اختر اسماً مختلفاً للرابط.' });
-      entries.unshift({
-        type, slug, title: title.trim(), description: description.trim(), body, link,
-        date: new Date().toISOString().slice(0, 10)
-      });
-      commitMessage = `Publish content: ${slug}`;
-    } else if (req.method === 'PUT') {
-      if (existingIndex === -1) return res.status(404).json({ error: 'المادة المطلوب تعديلها غير موجودة.' });
-      entries[existingIndex] = {
-        ...entries[existingIndex],
-        type, title: title.trim(), description: description.trim(), body, link
-      };
-      commitMessage = `Update content: ${slug}`;
-    } else if (req.method === 'DELETE') {
-      if (existingIndex === -1) return res.status(404).json({ error: 'المادة المطلوب حذفها غير موجودة.' });
-      entries.splice(existingIndex, 1);
-      commitMessage = `Delete content: ${slug}`;
+    if (dbResult.skipped && ghResult.skipped) {
+      return res.status(503).json({ error: 'لا يوجد مزود تخزين مفعّل.' });
+    }
+    if (!dbResult.ok && !ghResult.ok) {
+      return res.status(ghResult.status || 502).json({ error: ghResult.error || 'تعذّر حفظ المحتوى.' });
     }
 
-    const write = await fetch(githubUrl, {
-      method: 'PUT',
-      headers,
-      signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({
-        branch: CONTENT_BRANCH,
-        sha: file.sha,
-        message: commitMessage,
-        content: Buffer.from(JSON.stringify(entries, null, 2) + '\n', 'utf8').toString('base64')
-      })
-    });
-
-    if (write.status === 409) return res.status(409).json({ error: 'تغيّر المحتوى أثناء الحفظ. أعد المحاولة.' });
-    if (!write.ok) return res.status(502).json({ error: `GitHub رفض التحديث (${write.status}).` });
+    if (req.method === 'POST' && dbResult.ok) {
+      const saved = Array.isArray(dbResult.data) ? dbResult.data[0] : payload;
+      await dispatchAutomation('content.published', 'contents', saved);
+    }
 
     return res.status(req.method === 'POST' ? 201 : 200).json({ ok: true, path: `/learn/${slug}/` });
   } catch {
-    return res.status(502).json({ error: 'تعذّر إكمال الاتصال مع GitHub.' });
+    return res.status(502).json({ error: 'تعذّر إكمال الاتصال أثناء الحفظ.' });
   }
 };

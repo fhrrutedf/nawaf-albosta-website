@@ -189,6 +189,27 @@
       </div>
     </section>
   </div>
+
+  <section aria-labelledby="crmHeading" style="margin-top:36px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+      <div>
+        <h2 id="crmHeading" style="margin:0;">إدارة الطلبات والأتمتة الحية (Supabase)</h2>
+        <p style="margin:4px 0 0;font-size:14.5px;">أدخل كلمة مرور النشر أعلاه ثم اضغط «جلب بيانات Supabase» لعرض المسجلين وطلبات الورشات والمبيعات وسجل الأتمتة.</p>
+      </div>
+      <button type="button" id="loadCrmBtn" style="margin:0;">جلب بيانات Supabase</button>
+    </div>
+    <p id="crmStatus" role="status" style="font-weight:700;"></p>
+    <div class="quick-links" id="crmTabs">
+      <button type="button" class="secondary crm-tab" data-panel="crmLeads" style="margin:0;padding:8px 14px;font-size:14px;">العملاء المحتملون (<span id="cntLeads">0</span>)</button>
+      <button type="button" class="secondary crm-tab" data-panel="crmWorkshops" style="margin:0;padding:8px 14px;font-size:14px;">طلبات الورشات (<span id="cntWorkshops">0</span>)</button>
+      <button type="button" class="secondary crm-tab" data-panel="crmOrders" style="margin:0;padding:8px 14px;font-size:14px;">طلبات الكورسات (<span id="cntOrders">0</span>)</button>
+      <button type="button" class="secondary crm-tab" data-panel="crmEvents" style="margin:0;padding:8px 14px;font-size:14px;">سجل الأتمتة (<span id="cntEvents">0</span>)</button>
+    </div>
+    <div id="crmLeads" class="content-list crm-panel"></div>
+    <div id="crmWorkshops" class="content-list crm-panel" hidden></div>
+    <div id="crmOrders" class="content-list crm-panel" hidden></div>
+    <div id="crmEvents" class="content-list crm-panel" hidden></div>
+  </section>
 </main>
 
 <script src="/learn/editor.js" defer></script>

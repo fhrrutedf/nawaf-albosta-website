@@ -9,10 +9,12 @@ const editBannerText = document.querySelector('#editBannerText');
 const cancelEditBtn = document.querySelector('#cancelEdit');
 const contentList = document.querySelector('#contentList');
 const refreshBtn = document.querySelector('#refreshList');
+const loadCrmBtn = document.querySelector('#loadCrmBtn');
+const crmStatus = document.querySelector('#crmStatus');
 
 const typeLabels = { article: 'مقال', guide: 'دليل', course: 'كورس' };
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let editingSlug = null;
-let loadedEntries = [];
 
 function updateStats(entries) {
   document.querySelector('#statTotal').textContent = entries.length;
@@ -47,7 +49,6 @@ function setEditMode(entry) {
 }
 
 function renderList(entries) {
-  loadedEntries = entries;
   updateStats(entries);
   if (!entries.length) {
     contentList.innerHTML = '<p>لا يوجد محتوى منشور بعد.</p>';
@@ -119,10 +120,7 @@ async function deleteEntry(slug, title) {
   try {
     const response = await fetch('/api/publish-content', {
       method: 'DELETE',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + password
-      },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + password },
       body: JSON.stringify({ slug })
     });
     const data = await response.json();
@@ -134,6 +132,106 @@ async function deleteEntry(slug, title) {
     statusEl.textContent = err.message;
   }
 }
+
+function makeStatusSelect(table, id, current, options) {
+  const sel = document.createElement('select');
+  sel.style.width = 'auto';
+  sel.style.padding = '5px 10px';
+  sel.style.fontSize = '13px';
+  options.forEach(opt => {
+    const o = document.createElement('option');
+    o.value = opt;
+    o.textContent = opt;
+    if (opt === current) o.selected = true;
+    sel.append(o);
+  });
+  sel.addEventListener('change', async () => {
+    const password = form.elements.password.value;
+    if (!password) { crmStatus.textContent = 'أدخل كلمة المرور أولاً.'; return; }
+    const res = await fetch('/api/admin-data', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + password },
+      body: JSON.stringify({ table, id, status: sel.value })
+    });
+    crmStatus.textContent = res.ok ? 'تم تحديث الحالة في Supabase.' : 'تعذّر تحديث الحالة.';
+  });
+  return sel;
+}
+
+function renderCrm(data) {
+  const leadsBox = document.querySelector('#crmLeads');
+  const wsBox = document.querySelector('#crmWorkshops');
+  const ordBox = document.querySelector('#crmOrders');
+  const evBox = document.querySelector('#crmEvents');
+
+  document.querySelector('#cntLeads').textContent = data.leads.length;
+  document.querySelector('#cntWorkshops').textContent = data.workshops.length;
+  document.querySelector('#cntOrders').textContent = data.orders.length;
+  document.querySelector('#cntEvents').textContent = data.events.length;
+
+  leadsBox.innerHTML = data.leads.length ? '' : '<p>لا يوجد مسجلون بعد.</p>';
+  data.leads.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'content-item';
+    card.innerHTML = `<span class="badge">${esc(item.role)} · ${esc(item.source)}</span><h3>${esc(item.name)}</h3><p dir="ltr" style="text-align:right">${esc(item.email)}</p>`;
+    card.append(makeStatusSelect('leads', item.id, item.status, ['new', 'contacted', 'qualified', 'archived']));
+    leadsBox.append(card);
+  });
+
+  wsBox.innerHTML = data.workshops.length ? '' : '<p>لا توجد طلبات ورشات بعد.</p>';
+  data.workshops.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'content-item';
+    card.innerHTML = `<span class="badge">${esc(item.city || 'بدون مدينة')} · ${esc(item.teachers_count || '—')} معلّم</span><h3>${esc(item.organization_name)}</h3><p>${esc(item.phone)} ${esc(item.notes)}</p>`;
+    card.append(makeStatusSelect('workshop_requests', item.id, item.status, ['new', 'contacted', 'scheduled', 'completed', 'cancelled']));
+    wsBox.append(card);
+  });
+
+  ordBox.innerHTML = data.orders.length ? '' : '<p>لا توجد طلبات كورسات بعد.</p>';
+  data.orders.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'content-item';
+    card.innerHTML = `<span class="badge">${esc(item.payment_status)} · ${esc(item.amount)} ${esc(item.currency)}</span><h3 dir="ltr" style="text-align:right">${esc(item.merchant_order_id)}</h3><p>${esc(item.customer_name)} ${esc(item.customer_email)}</p>`;
+    ordBox.append(card);
+  });
+
+  evBox.innerHTML = data.events.length ? '' : '<p>لا توجد أحداث أتمتة مسجلة بعد.</p>';
+  data.events.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'content-item';
+    card.innerHTML = `<span class="badge">${esc(item.event_type)} · ${esc(item.webhook_status)}</span><p>الجدول: ${esc(item.entity_table)} (#${esc(item.entity_id)}) — ${esc(new Date(item.created_at).toLocaleString('ar'))}</p>`;
+    evBox.append(card);
+  });
+}
+
+document.querySelectorAll('.crm-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('data-panel');
+    document.querySelectorAll('.crm-panel').forEach(p => { p.hidden = p.id !== target; });
+  });
+});
+
+loadCrmBtn.addEventListener('click', async () => {
+  const password = form.elements.password.value;
+  if (!password) {
+    crmStatus.textContent = 'أدخل كلمة مرور النشر في النموذج أعلاه أولاً.';
+    form.elements.password.focus();
+    return;
+  }
+  crmStatus.textContent = 'جاري جلب البيانات من Supabase…';
+  try {
+    const res = await fetch('/api/admin-data', {
+      headers: { Authorization: 'Bearer ' + password },
+      cache: 'no-store'
+    });
+    const data = await res.json();
+    if (!res.ok) throw Error(data.error || 'تعذّر الجلب.');
+    crmStatus.textContent = 'تم تحديث البيانات الحية.';
+    renderCrm(data);
+  } catch (err) {
+    crmStatus.textContent = err.message;
+  }
+});
 
 document.querySelector('#show').addEventListener('click', () => {
   preview.textContent = form.elements.body.value;
@@ -153,10 +251,7 @@ form.addEventListener('submit', async event => {
     const method = editingSlug ? 'PUT' : 'POST';
     const response = await fetch('/api/publish-content', {
       method,
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + password
-      },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + password },
       body: JSON.stringify(content)
     });
     const data = await response.json();

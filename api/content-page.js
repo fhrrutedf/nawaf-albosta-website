@@ -1,8 +1,33 @@
 const fallback = require('../learn/content.json');
 const { detail, listing, withPaths, cards, page, origin } = require('../lib/content-render');
+const { supabaseFetch } = require('../lib/supabase');
 const source = 'https://api.github.com/repos/fhrrutedf/nawaf-albosta-website/contents/learn/content.json';
 
+async function readFromSupabase() {
+  try {
+    const res = await supabaseFetch(
+      'contents?select=type,slug,title,description,body,link,published_at&is_published=eq.true&order=published_at.desc,id.desc',
+      { timeoutMs: 3500 }
+    );
+    if (!res.ok || !Array.isArray(res.data) || res.data.length === 0) return null;
+    return res.data.map(row => ({
+      type: row.type,
+      slug: row.slug,
+      title: row.title,
+      description: row.description,
+      body: row.body,
+      link: row.link || '',
+      date: row.published_at || ''
+    }));
+  } catch {
+    return null;
+  }
+}
+
 async function readPublished() {
+  const fromDb = await readFromSupabase();
+  if (fromDb) return { entries: fromDb, fresh: true, source: 'supabase' };
+
   const token = process.env.CONTENT_GITHUB_TOKEN;
   const ref = process.env.CONTENT_BRANCH || 'main';
   try {
@@ -10,12 +35,12 @@ async function readPublished() {
       headers: { Accept: 'application/vnd.github.raw+json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
       signal: AbortSignal.timeout(3500)
     });
-    if (!response.ok) return { entries: fallback, fresh: false };
+    if (!response.ok) return { entries: fallback, fresh: false, source: 'fallback' };
     const entries = await response.json();
-    if (!Array.isArray(entries)) return { entries: fallback, fresh: false };
-    return { entries, fresh: true };
+    if (!Array.isArray(entries)) return { entries: fallback, fresh: false, source: 'fallback' };
+    return { entries, fresh: true, source: 'github' };
   } catch {
-    return { entries: fallback, fresh: false };
+    return { entries: fallback, fresh: false, source: 'fallback' };
   }
 }
 
@@ -28,7 +53,7 @@ module.exports = async function handler(req, res) {
   if (kind === 'json') {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    return res.status(200).json({ ok: true, fresh: content.fresh, entries });
+    return res.status(200).json({ ok: true, fresh: content.fresh, source: content.source, entries });
   }
 
   res.setHeader('Cache-Control', 'public, s-maxage=15, stale-while-revalidate=60');
