@@ -1,25 +1,40 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="دليل نواف البوسطة العملي لتخطيط أول حملة وجمع العملاء المحتملين.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <title>دليل تخطيط أول حملة | نواف البوسطة</title>
 <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><span class="brand-mark">ن</span><span class="brand-text"><b>نواف البوسطة</b><span>مدرّب ذكاء اصطناعي</span></span></a>
+<nav aria-label="التنقّل الرئيسي"><a href="/">الرئيسية</a><a href="/learn/">المقالات والأدلة</a><a href="/courses/">الكورسات</a><a href="/#/programs">تدريب المعاهد</a><a href="/#automation">أتمتة الشركات</a></nav>
+</div></header>
 <main>
-<header><nav aria-label="التنقّل الرئيسي"><a href="/">نواف البوسطة</a> · <a href="/learn/">المقالات والأدلة</a> · <a href="/courses/">الكورسات</a> · <a href="/#/programs">تدريب المعاهد</a> · <a href="/#automation">أتمتة الشركات</a></nav></header>
+<div class="page-intro">
+<span class="kicker">دليل وورقة عمل مجانية</span>
 <h1>دليل تخطيط أول حملة</h1>
 <p>حدّد مين بدك توصل له، شو رح تقدّم له، وكيف تعرف إذا المنشور عم يجيب اهتمام حقيقي. الدليل فيه ورقة عمل ومثال تطبيقي.</p>
+</div>
 <form id="lead">
 <label for="name">الاسم</label><input id="name" name="name" autocomplete="name" minlength="2" maxlength="100" required>
 <label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
 <label for="role">مجالك</label><select id="role" name="role" required><option value="">اختر مجالك</option><option>مسوّق</option><option>صاحب مشروع</option><option>صانع محتوى</option><option>أخرى</option></select>
 <div hidden><label>الموقع<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<label><input type="checkbox" name="consent" required> أوافق على تسجيل بياناتي والتواصل معي بالبريد بخصوص الدليل والمحتوى المرتبط به.</label>
-<button>سجّل وحمّل الدليل</button>
+<label style="display:flex;align-items:flex-start;gap:8px;font-weight:400;"><input type="checkbox" name="consent" required style="margin-top:6px;"> <span>أوافق على تسجيل بياناتي والتواصل معي بالبريد بخصوص الدليل والمحتوى المرتبط به.</span></label>
+<button type="submit">سجّل وحمّل الدليل</button>
 <p id="status" role="status"></p>
 <a id="download" class="button" href="guide.html" download hidden>تحميل الدليل للطباعة</a>
 </form>
-<p><a href="article.html">اقرأ: كيف تحوّل المنشور إلى فرصة تواصل؟</a></p>
+<p style="margin-top:20px;"><a href="article.html">اقرأ: كيف تحوّل المنشور إلى فرصة تواصل؟ ←</a></p>
 </main>
+<footer class="site-footer"><div class="wrap">
+<span>© 2026 نواف البوسطة — جميع الحقوق محفوظة</span>
+<span><a href="/learn/">تعلّم مجاناً</a> · <a href="/courses/">الكورسات</a> · <a href="https://wa.me/963985323170" target="_blank" rel="noopener">واتساب</a></span>
+</div></footer>
 <script src="lead.js" defer></script>
+</body>
 </html>

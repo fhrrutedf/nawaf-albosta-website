@@ -1,16 +1,196 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>نشر المحتوى | نواف البوسطة</title>
-<link rel="stylesheet" href="/campaign/style.css"><style>textarea{box-sizing:border-box;width:100%;font:inherit;padding:12px} #preview{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
-<body><main><header><a href="/learn/">تعلّم مجاناً</a></header><h1>نشر المحتوى</h1>
-<form id="publish">
-<label>النوع <select name="type"><option value="article">مقال</option><option value="guide">دليل</option><option value="course">كورس</option></select></label>
-<label>العنوان <input name="title" required maxlength="140"></label>
-<label>رابط مختصر بالإنجليزية، مثل ai-for-teachers <input name="slug" dir="ltr" required maxlength="80" pattern="[a-z0-9]+(?:\x2d[a-z0-9]+)*"></label>
-<label>وصف مختصر يظهر بمحركات البحث <input name="description" required maxlength="220"></label>
-<label>النص <textarea name="body" rows="12" required maxlength="40000" dir="rtl"></textarea></label>
-<label>رابط تحميل الدليل أو التسجيل بالكورس <input name="link" type="url" dir="ltr"></label>
-<label>كلمة مرور النشر <input name="password" type="password" autocomplete="current-password" required></label>
-<button type="button" id="show">معاينة النص</button> <button type="submit">نشر</button>
-<p id="status" role="status"></p><a id="result" hidden>افتح رابط المادة بعد اكتمال النشر</a>
-</form><article id="preview" hidden></article></main>
-<script src="/learn/editor.js" defer></script></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<title>لوحة إدارة المحتوى | نواف البوسطة</title>
+<link rel="stylesheet" href="/campaign/style.css">
+<style>
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+}
+.stat-card b {
+  display: block;
+  font-family: var(--head);
+  font-size: 2rem;
+  color: var(--red);
+  line-height: 1.1;
+}
+.stat-card span { font-size: 14px; color: var(--muted); font-weight: 700; }
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.quick-links a {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.quick-links a:hover { border-color: var(--red); color: var(--red-deep); text-decoration: none; }
+
+.dash-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 880px) { .dash-layout { grid-template-columns: 1fr; } }
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
+
+.content-list { display: flex; flex-direction: column; gap: 12px; }
+.content-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+.content-item h3 { font-size: 16.5px; margin: 4px 0 6px; }
+.content-item p { font-size: 14px; margin: 0 0 10px; }
+.item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.item-actions button, .item-actions a {
+  margin-top: 0;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+#preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 18px;
+  background: var(--bg-soft);
+}
+.mode-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><span class="brand-mark">ن</span><span class="brand-text"><b>نواف البوسطة</b><span>لوحة إدارة المحتوى</span></span></a>
+<nav aria-label="التنقّل الرئيسي"><a href="/">الموقع الرئيسي</a><a href="/learn/">تعلّم مجاناً</a><a href="/courses/">الكورسات</a><a href="/campaign/">صفحة الحملة</a></nav>
+</div></header>
+
+<main class="wide">
+  <div class="page-intro">
+    <span class="kicker">لوحة تحكم المالك — CMS</span>
+    <h1>إدارة ونشر المحتوى</h1>
+    <p>أضف، عدّل، أو احذف المقالات والأدلة والكورسات مباشرة. كل تغيير يُحفظ في المستودع ويظهر في الموقع وخريطة السيو تلقائياً.</p>
+  </div>
+
+  <div class="dash-stats">
+    <div class="stat-card"><b id="statTotal">—</b><span>إجمالي المواد</span></div>
+    <div class="stat-card"><b id="statArticles">—</b><span>مقال</span></div>
+    <div class="stat-card"><b id="statGuides">—</b><span>دليل</span></div>
+    <div class="stat-card"><b id="statCourses">—</b><span>كورس</span></div>
+  </div>
+
+  <div class="quick-links">
+    <a href="/" target="_blank" rel="noopener">معاينة الرئيسية ↗</a>
+    <a href="/learn/" target="_blank" rel="noopener">صفحة المقالات والأدلة ↗</a>
+    <a href="/courses/" target="_blank" rel="noopener">صفحة الكورسات ↗</a>
+    <a href="/campaign/" target="_blank" rel="noopener">نموذج الحملة ↗</a>
+    <a href="/sitemap.xml" target="_blank" rel="noopener">خريطة الموقع XML ↗</a>
+  </div>
+
+  <div class="dash-layout">
+    <section aria-labelledby="editorHeading">
+      <form id="publish">
+        <h2 id="editorHeading" style="margin-top:0;">نشر مادة جديدة</h2>
+        <div id="editBanner" class="mode-banner" hidden>
+          <span id="editBannerText">وضع التعديل</span>
+          <button type="button" id="cancelEdit" class="secondary" style="margin:0;padding:5px 12px;font-size:13px;">إلغاء التعديل</button>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="fType">النوع</label>
+            <select id="fType" name="type">
+              <option value="article">مقال</option>
+              <option value="guide">دليل</option>
+              <option value="course">كورس</option>
+            </select>
+          </div>
+          <div>
+            <label for="fSlug">الرابط المختصر (إنجليزي)</label>
+            <input id="fSlug" name="slug" dir="ltr" required maxlength="80" pattern="[a-z0-9]+(?:\x2d[a-z0-9]+)*" placeholder="ai-for-teachers">
+          </div>
+        </div>
+        <label for="fTitle">العنوان</label>
+        <input id="fTitle" name="title" required maxlength="140" placeholder="مثال: كيف تستخدم الذكاء الاصطناعي في تحضير الدروس؟">
+
+        <label for="fDesc">وصف مختصر لمحركات البحث (Meta Description)</label>
+        <input id="fDesc" name="description" required maxlength="220" placeholder="سطر واضح يلخص فائدة المادة للزائر ومحركات البحث">
+
+        <label for="fBody">النص</label>
+        <textarea id="fBody" name="body" rows="12" required maxlength="40000" dir="rtl" placeholder="اكتب النص هنا مع فقراته..."></textarea>
+
+        <div class="row2">
+          <div>
+            <label for="fLink">رابط الدليل أو التسجيل (HTTPS، اختياري للمقال)</label>
+            <input id="fLink" name="link" type="url" dir="ltr" placeholder="https://...">
+          </div>
+          <div>
+            <label for="fPass">كلمة مرور النشر</label>
+            <input id="fPass" name="password" type="password" autocomplete="current-password" required>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="submit" id="submitBtn">نشر المادة</button>
+          <button type="button" id="show" class="secondary">معاينة النص</button>
+        </div>
+        <p id="status" role="status" style="margin-top:12px;font-weight:700;"></p>
+        <a id="result" class="button secondary" hidden target="_blank" rel="noopener">افتح المادة</a>
+      </form>
+      <article id="preview" hidden></article>
+    </section>
+
+    <section aria-labelledby="listHeading">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h2 id="listHeading" style="margin:0;">المحتوى المنشور</h2>
+        <button type="button" id="refreshList" class="secondary" style="margin:0;padding:6px 14px;font-size:13px;">تحديث</button>
+      </div>
+      <div id="contentList" class="content-list">
+        <p>جاري تحميل المحتوى…</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/learn/editor.js" defer></script>
+</body>
+</html>
