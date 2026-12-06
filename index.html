@@ -710,26 +710,35 @@ window.SITE_CONFIG = {
 
   <section id="audience" aria-labelledby="work-heading">
     <div class="wrap">
-      <div class="sec-head center"><h2 id="work-heading">شوف كيف بطبّق الذكاء الاصطناعي</h2></div>
+      <div class="sec-head"><h2 id="work-heading">شوف شغلي</h2><p>أمثلة من التدريب وتطبيقات الذكاء الاصطناعي بالشغل اليومي.</p></div>
       <div class="auds">
         <article class="aud">
-          <h3>مقالات وأدلة</h3>
-          <p>كيف تحوّل المنشور إلى فرصة تواصل؟ اقرأ المقال، وطبّق الفكرة بورقة عمل دليل الحملات.</p>
-          <a class="btn btn-ghost" href="/campaign/article.html">اقرأ المقال</a>
+          <h3>ورشة إعداد معلم رقمي</h3>
+          <p>تدريب للمعلمين على تطبيقات الذكاء الاصطناعي في التعليم.</p>
+          <a class="btn btn-ghost" href="https://course.manasadigital.com/images/training/digital-teacher-01.png">شاهد صورة من الورشة</a>
         </article>
         <article class="aud">
-          <h3>كورسات وتدريب للمعاهد</h3>
-          <p>في تدريب «إعداد معلم رقمي»، اشتغلنا على تطبيقات الذكاء الاصطناعي في التعليم. شوف نموذج من التدريب أو اختَر المسار المناسب إلك.</p>
-          <a class="btn btn-ghost" href="https://course.manasadigital.com/images/training/digital-teacher-01.png">شاهد صورة من التدريب</a>
-          <a class="btn btn-ghost" href="/courses/">الكورسات</a>
-          <a class="btn btn-ghost" href="#/programs">برامج المعاهد</a>
+          <h3>نموذج عملي لتحضير درس</h3>
+          <p>برومبت قابل للتعديل لدرس دورة الماء، يحدّد الهدف والنشاط وأسئلة التقييم.</p>
+          <a class="btn btn-ghost" href="/learn/ai-lesson-plan/">افتح نموذج الدرس</a>
         </article>
         <article class="aud">
-          <h3>أتمتة للشركات</h3>
-          <p>مثال تطبيقي: بدل ما ينسخ فريقك طلبات الموقع واحداً واحداً، ينضاف كل طلب إلى جدول المتابعة ويتلقى المسؤول إشعاراً.</p>
-          <a class="btn btn-ghost" href="#automation">تعرّف على حلول الأتمتة</a>
+          <h3>أتمتة المهام الزراعية</h3>
+          <p>تجربة تدريبية في جامعة حمص عن استخدام الأتمتة في شغل المهندسين الزراعيين.</p>
+          <a class="btn btn-ghost" href="https://course.manasadigital.com/images/training/agri-automation-01.png">شاهد صورة من التدريب</a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="latest-articles" aria-labelledby="latest-articles-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="latest-articles-title">آخر المقالات</h2></div>
+      <div class="auds" id="latest-article-cards">
+        <article class="aud"><h3><a href="/learn/ai-lesson-plan/">كيف تكتب برومبت يعطيك خطة درس واضحة؟</a></h3><p>مثال للمعلمين على تحديد الهدف والنشاط والتقييم.</p></article>
+        <article class="aud"><h3><a href="/campaign/article.html">كيف تحوّل المنشور إلى فرصة تواصل؟</a></h3><p>من كتابة المنشور إلى قياس التسجيلات.</p></article>
+      </div>
+      <p style="margin-top:16px"><a class="btn btn-ghost" href="/learn/">كل المقالات والأدلة</a></p>
     </div>
   </section>
 
@@ -2280,6 +2289,44 @@ window.SITE_CONFIG = {
     closeReg();
     openTekramCheckout();
   });
+})();
+</script>
+<script>
+(function () {
+  var grid = document.getElementById('latest-article-cards');
+  fetch('/learn/').then(function (response) {
+    if (!response.ok) return null;
+    return response.text();
+  }).then(function (html) {
+    if (!html) return;
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var section = Array.from(doc.querySelectorAll('main section')).find(function (node) {
+      var heading = node.querySelector('h2');
+      return heading && heading.textContent.trim() === 'المقالات';
+    });
+    if (!section) return;
+    var cards = Array.from(section.querySelectorAll('article')).slice(0, 3).map(function (item) {
+      var source = item.querySelector('h3 a');
+      var description = item.querySelector('p');
+      var href = source && source.getAttribute('href');
+      if (!href || !/^(?:\/learn\/[a-z0-9-]+\/|\/campaign\/article\.html)$/.test(href)) return null;
+      var card = document.createElement('article');
+      card.className = 'aud';
+      var title = document.createElement('h3');
+      var link = document.createElement('a');
+      link.href = href;
+      link.textContent = source.textContent;
+      title.append(link);
+      card.append(title);
+      if (description) {
+        var summary = document.createElement('p');
+        summary.textContent = description.textContent;
+        card.append(summary);
+      }
+      return card;
+    }).filter(Boolean);
+    if (cards.length) grid.replaceChildren.apply(grid, cards);
+  }).catch(function () { /* Keep the initial article links. */ });
 })();
 </script>
 </body>
