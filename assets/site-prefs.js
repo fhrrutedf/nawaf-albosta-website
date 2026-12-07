@@ -4,7 +4,58 @@
 
   var dict = {
     'نواف البوسطة': 'Nawaf Albosta',
+    'تدريب وأتمتة AI': 'AI Training & Automation',
     'مدرّب ذكاء اصطناعي': 'AI Trainer',
+    'للمعاهد والمدارس': 'For Institutes',
+    'للشركات والأتمتة': 'For Companies & AI',
+    'اطلب عرض سعر / ورشة': 'Request Quote / Workshop',
+    'خدمات المعاهد والشركات': 'Institute & Company Services',
+    'للمتعلمين والكورسات': 'For Learners & Courses',
+    'معاهد · شركات · أفراد ومعلمون': 'Institutes · Companies · Individuals',
+    'اختر مسارك': 'Choose Your Path',
+    'حلول للمؤسسات': 'Solutions for Teams',
+    'ومسار للأفراد': '& Tracks for Individuals',
+    'حدد المسار المناسب لاحتياجك الآن للوصول مباشرة للخدمة أو التدريب المناسب.': 'Pick the track that fits your needs to jump straight to the right service or training.',
+    '١. للمعاهد والمدارس والشركات': '1. For Institutes, Schools & Companies',
+    'تدريب الكوادر التعليمية وفرق العمل على الذكاء الاصطناعي، وبناء أنظمة أتمتة تختصر المهام المتكررة وتضاعف الإنتاجية.': 'Train teaching staff and company teams on AI, and build workflow automations that cut repetitive tasks and multiply productivity.',
+    '٢. للأفراد والمعلمين': '2. For Individuals & Teachers',
+    'كورس «الذكاء الاصطناعي للمعلمين» (22$) والدليل المجاني بـ 5 برومبتات عملية لتطوير شغلك اليومي من هاتفك.': '"AI for Teachers" course ($22) and the free 5-prompt guide to upgrade your daily work from mobile.',
+    'ابدأ الكورس الآن': 'Start Course Now',
+    'احجز مقعدك الآن': 'Reserve Your Seat Now',
+    'تأهيل طلبات المؤسسات': 'B2B Lead Qualification',
+    'اطلب عرض سعر أو': 'Request a Quote or',
+    'جلسة تشخيص': 'Diagnostic Session',
+    'عبّئ بيانات جهتك ليتم حفظ الطلب في نظامنا ويظهر لك زر إرسال التفاصيل مباشرة إلى واتساب برسالة منسقة.': 'Fill in your organization details to save your request and get a pre-formatted WhatsApp message button.',
+    'الاسم والصفة': 'Name & Role',
+    'مثال: أحمد — مدير المعهد': 'e.g. Ahmad — Institute Director',
+    'اسم الجهة (المعهد / الشركة)': 'Organization Name',
+    'مثال: معهد النور / شركة الأفق': 'e.g. Al-Noor Institute / Horizon Co.',
+    'نوع الخدمة': 'Service Type',
+    'تدريب معلمين': 'Teacher Training',
+    'تدريب شركة': 'Company Team Training',
+    'أتمتة': 'Workflow Automation',
+    'استشارة': 'Consultation',
+    'حجم الفريق': 'Team Size',
+    'مثال: 15 معلماً / 20 موظفاً': 'e.g. 15 teachers / 20 employees',
+    'رقم الواتساب': 'WhatsApp Number',
+    'إرسال الطلب': 'Submit Request',
+    'تم استلام طلبك بنجاح': 'Request Received Successfully',
+    'يمكنك الآن إرسال التفاصيل مباشرة إلى واتساب برسالة منسقة أو انتظار تواصلنا معك:': 'You can now send the details directly to WhatsApp or wait for our reply:',
+    'إرسال التفاصيل مباشرة إلى واتساب ←': 'Send Details Directly on WhatsApp →',
+    'أساعد أي شخص — معلماً أو مدير مشاريع أو مسوّقاً أو صانع محتوى — على توظيف الذكاء الاصطناعي عملياً في شغله: وقت أقل في المهام المتكررة، وجودة أعلى في الناتج. من سوريا إلى الخليج، بالعربية، ومن الهاتف.': 'I help teachers, project managers, marketers, and creators apply AI practically in daily work: less time on repetitive tasks, higher quality output — from mobile.',
+    'البرامج التدريبية': 'Training Programs',
+    'واتساب:': 'WhatsApp:',
+    'إنستغرام: noaf.ai@': 'Instagram: @noaf.ai',
+    'فيسبوك: صفحة noaf.ai': 'Facebook: noaf.ai Page',
+    'منصة Manasa Digital': 'Manasa Digital Platform',
+    'حلول التعليم · B2B': 'Education Solutions · B2B',
+    'تأهيل كوادر المعاهد والمدارس بالذكاء الاصطناعي': 'AI Upskilling for Institutes & Schools',
+    'نساعد المدارس والمعاهد على تحويل الذكاء الاصطناعي إلى مهارة يومية عملية لدى المعلمين — دون تعقيد تقني ومن الهاتف.': 'We help schools and institutes turn AI into a practical daily skill for teachers — from mobile, with zero tech friction.',
+    'تحميل الملف التعريفي للمعاهد (PDF)': 'Download Institutes Brochure (PDF)',
+    'حلول الشركات والأتمتة · B2B': 'Business & Automation · B2B',
+    'تدريب فرق العمل وأتمتة المهام المتكررة': 'Team AI Training & Workflow Automation',
+    'احجز جلسة تشخيص مجانية': 'Book a Free Diagnostic Session',
+    'أمثلة قبل وبعد (Case Studies)': 'Before & After Case Studies',
     'المحتوى': 'Articles',
     'الكورسات': 'Courses',
     'عني': 'About',
@@ -205,7 +256,7 @@
     if (h1) {
       if (isEn) {
         h1.dataset.arHtml = h1.dataset.arHtml || h1.innerHTML;
-        h1.innerHTML = 'Nawaf Albosta<br><span class="red">AI in Your Daily Work</span>';
+        h1.innerHTML = 'AI Training for Institutes & Companies<br><span class="red">and Daily Workflow Automation</span>';
       } else if (h1.dataset.arHtml) {
         h1.innerHTML = h1.dataset.arHtml;
       }
@@ -214,7 +265,7 @@
     if (lead) {
       if (isEn) {
         lead.dataset.arText = lead.dataset.arText || lead.textContent;
-        lead.textContent = 'Practical Arabic AI content, hands-on training for educators & teams, and business workflow automation.';
+        lead.textContent = 'We turn AI from scattered tools into measurable daily productivity for education and business teams, plus a complete track for individuals.';
       } else if (lead.dataset.arText) {
         lead.textContent = lead.dataset.arText;
       }
