@@ -15,6 +15,67 @@ const crmStatus = document.querySelector('#crmStatus');
 const typeLabels = { article: 'مقال', guide: 'دليل', course: 'كورس' };
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let editingSlug = null;
+let slugTouched = false;
+
+const faqBuilder = document.querySelector('#faqBuilder');
+const addFaqBtn = document.querySelector('#addFaqBtn');
+const metaTitleInput = document.querySelector('#fMetaTitle');
+const metaDescInput = document.querySelector('#fMetaDesc');
+
+function updateCounters() {
+  const mt = document.querySelector('#cntMetaTitle');
+  const md = document.querySelector('#cntMetaDesc');
+  if (mt && metaTitleInput) mt.textContent = `(${metaTitleInput.value.length} / 60)`;
+  if (md && metaDescInput) md.textContent = `(${metaDescInput.value.length} / 160)`;
+}
+
+function addFaqRow(q = '', a = '') {
+  if (!faqBuilder) return;
+  const row = document.createElement('div');
+  row.className = 'faq-row';
+  row.style.cssText = 'background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:8px;';
+
+  const qInput = document.createElement('input');
+  qInput.type = 'text';
+  qInput.placeholder = 'السؤال';
+  qInput.value = q;
+  qInput.className = 'faq-q';
+
+  const aInput = document.createElement('textarea');
+  aInput.rows = 2;
+  aInput.placeholder = 'الإجابة';
+  aInput.value = a;
+  aInput.className = 'faq-a';
+
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.className = 'danger';
+  delBtn.textContent = 'حذف السؤال';
+  delBtn.style.cssText = 'margin:0;padding:5px 10px;font-size:12.5px;justify-self:start;';
+  delBtn.addEventListener('click', () => row.remove());
+
+  row.append(qInput, aInput, delBtn);
+  faqBuilder.append(row);
+}
+
+function collectFaqs() {
+  if (!faqBuilder) return [];
+  return Array.from(faqBuilder.querySelectorAll('.faq-row')).map(row => ({
+    q: row.querySelector('.faq-q').value.trim(),
+    a: row.querySelector('.faq-a').value.trim()
+  })).filter(f => f.q && f.a);
+}
+
+if (addFaqBtn) addFaqBtn.addEventListener('click', () => addFaqRow());
+if (metaTitleInput) metaTitleInput.addEventListener('input', updateCounters);
+if (metaDescInput) metaDescInput.addEventListener('input', updateCounters);
+
+form.elements.slug.addEventListener('input', () => { slugTouched = true; });
+form.elements.title.addEventListener('input', () => {
+  if (editingSlug || slugTouched) return;
+  const ascii = form.elements.title.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  if (ascii) form.elements.slug.value = ascii;
+});
 
 function updateStats(entries) {
   document.querySelector('#statTotal').textContent = entries.length;
@@ -26,11 +87,14 @@ function updateStats(entries) {
 function setEditMode(entry) {
   if (!entry) {
     editingSlug = null;
+    slugTouched = false;
     form.elements.slug.readOnly = false;
     editorHeading.textContent = 'نشر مادة جديدة';
     submitBtn.textContent = 'نشر المادة';
     editBanner.hidden = true;
     form.reset();
+    if (faqBuilder) faqBuilder.innerHTML = '';
+    updateCounters();
     return;
   }
   editingSlug = entry.slug;
@@ -42,6 +106,17 @@ function setEditMode(entry) {
   form.elements.body.value = entry.body || '';
   form.elements.link.value = entry.link || '';
   if (form.elements.cover_image) form.elements.cover_image.value = entry.cover_image || '';
+  if (form.elements.cover_alt) form.elements.cover_alt.value = entry.cover_alt || '';
+  if (form.elements.og_image) form.elements.og_image.value = entry.og_image || '';
+  if (form.elements.meta_title) form.elements.meta_title.value = entry.meta_title || '';
+  if (form.elements.meta_description) form.elements.meta_description.value = entry.meta_description || '';
+  if (form.elements.tldr) form.elements.tldr.value = entry.tldr || '';
+  if (form.elements.price) form.elements.price.value = entry.price || '';
+  if (faqBuilder) {
+    faqBuilder.innerHTML = '';
+    (Array.isArray(entry.faqs) ? entry.faqs : []).forEach(f => addFaqRow(f.q, f.a));
+  }
+  updateCounters();
   editorHeading.textContent = 'تعديل المادة';
   submitBtn.textContent = 'حفظ التعديلات';
   editBannerText.textContent = `جاري تعديل: ${entry.slug}`;
@@ -268,6 +343,7 @@ refreshBtn.addEventListener('click', loadContent);
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const { password, ...content } = Object.fromEntries(new FormData(form));
+  content.faqs = collectFaqs();
   submitBtn.disabled = true;
   result.hidden = true;
   statusEl.textContent = editingSlug ? 'جاري حفظ التعديلات…' : 'جاري نشر المادة…';
@@ -281,7 +357,7 @@ form.addEventListener('submit', async event => {
     const data = await response.json();
     if (!response.ok) throw Error(data.error || 'تعذّر الحفظ.');
     statusEl.textContent = editingSlug ? 'تم تحديث المادة بنجاح.' : 'تم نشر المادة وحفظها بنجاح.';
-    if (/^\/learn\/[a-z0-9-]+\/$/.test(data.path || '')) {
+    if (/^\/(?:learn|blog|courses)\/[a-z0-9-]+\/?$/.test(data.path || '')) {
       result.href = data.path;
       result.hidden = false;
     }

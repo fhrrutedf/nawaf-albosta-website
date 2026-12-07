@@ -13,9 +13,32 @@ function parseBody(body) {
   return body;
 }
 
+function sanitizeFaqs(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter(item => item && typeof item.q === 'string' && typeof item.a === 'string' && item.q.trim() && item.a.trim())
+    .slice(0, 20)
+    .map(item => ({ q: item.q.trim().slice(0, 300), a: item.a.trim().slice(0, 1500) }));
+}
+
 async function syncToSupabase(method, payload) {
   if (!getConfig(true).hasSecret) return { skipped: true };
-  const { type, slug, title, description, body, link = '', cover_image = '' } = payload;
+  const {
+    type, slug, title, description, body, link = '', cover_image = '',
+    meta_title = '', meta_description = '', tldr = '', faqs = [],
+    cover_alt = '', og_image = '', price = ''
+  } = payload;
+
+  const extraFields = {
+    cover_image: String(cover_image).trim().slice(0, 2000),
+    meta_title: String(meta_title).trim().slice(0, 140),
+    meta_description: String(meta_description).trim().slice(0, 220),
+    tldr: String(tldr).trim().slice(0, 1200),
+    faqs: sanitizeFaqs(faqs),
+    cover_alt: String(cover_alt).trim().slice(0, 200),
+    og_image: String(og_image).trim().slice(0, 2000),
+    price: String(price).trim().slice(0, 30)
+  };
 
   if (method === 'POST') {
     return supabaseFetch('contents', {
@@ -23,7 +46,8 @@ async function syncToSupabase(method, payload) {
       useSecret: true,
       headers: { Prefer: 'return=representation' },
       body: {
-        type, slug, title: title.trim(), description: description.trim(), body, link, cover_image: cover_image.trim(),
+        type, slug, title: title.trim(), description: description.trim(), body, link,
+        ...extraFields,
         is_published: true,
         published_at: new Date().toISOString().slice(0, 10)
       }
@@ -34,7 +58,7 @@ async function syncToSupabase(method, payload) {
       method: 'PATCH',
       useSecret: true,
       headers: { Prefer: 'return=representation' },
-      body: { type, title: title.trim(), description: description.trim(), body, link, cover_image: cover_image.trim() }
+      body: { type, title: title.trim(), description: description.trim(), body, link, ...extraFields }
     });
   }
   if (method === 'DELETE') {
@@ -164,7 +188,8 @@ module.exports = async (req, res) => {
       await dispatchAutomation('content.published', 'contents', saved);
     }
 
-    return res.status(req.method === 'POST' ? 201 : 200).json({ ok: true, path: `/learn/${slug}/` });
+    const publicPath = type === 'article' ? `/blog/${slug}` : type === 'course' ? `/courses/${slug}` : `/learn/${slug}/`;
+    return res.status(req.method === 'POST' ? 201 : 200).json({ ok: true, path: publicPath });
   } catch {
     return res.status(502).json({ error: 'تعذّر إكمال الاتصال أثناء الحفظ.' });
   }

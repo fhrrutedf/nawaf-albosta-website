@@ -19,12 +19,40 @@
       "destination": "/api/content-page?kind=detail&slug=:slug"
     },
     {
+      "source": "/blog",
+      "destination": "/api/content-page?kind=listing"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/api/content-page?kind=listing"
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+)",
+      "destination": "/api/content-page?kind=detail&slug=:slug"
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+)/",
+      "destination": "/api/content-page?kind=detail&slug=:slug"
+    },
+    {
       "source": "/courses",
       "destination": "/api/content-page?kind=courses"
     },
     {
       "source": "/courses/",
       "destination": "/api/content-page?kind=courses"
+    },
+    {
+      "source": "/courses/:slug([a-z0-9-]+)",
+      "destination": "/api/content-page?kind=detail&slug=:slug"
+    },
+    {
+      "source": "/courses/:slug([a-z0-9-]+)/",
+      "destination": "/api/content-page?kind=detail&slug=:slug"
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "/api/content-page?kind=llms"
     },
     {
       "source": "/links",

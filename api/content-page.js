@@ -1,12 +1,12 @@
 const fallback = require('../learn/content.json');
-const { detail, listing, withPaths, cards, page, origin } = require('../lib/content-render');
+const { detail, listing, withPaths, cards, page, origin, renderLlmsTxt } = require('../lib/content-render');
 const { supabaseFetch } = require('../lib/supabase');
 const source = 'https://api.github.com/repos/fhrrutedf/nawaf-albosta-website/contents/learn/content.json';
 
 async function readFromSupabase() {
   try {
     const res = await supabaseFetch(
-      'contents?select=type,slug,title,description,body,link,cover_image,published_at&is_published=eq.true&order=published_at.desc,id.desc',
+      'contents?select=type,slug,title,description,body,link,cover_image,cover_alt,og_image,meta_title,meta_description,tldr,faqs,price,published_at,updated_at&is_published=eq.true&order=published_at.desc,id.desc',
       { timeoutMs: 3500 }
     );
     if (!res.ok || !Array.isArray(res.data) || res.data.length === 0) return null;
@@ -18,7 +18,15 @@ async function readFromSupabase() {
       body: row.body,
       link: row.link || '',
       cover_image: row.cover_image || '',
-      date: row.published_at || ''
+      cover_alt: row.cover_alt || '',
+      og_image: row.og_image || '',
+      meta_title: row.meta_title || '',
+      meta_description: row.meta_description || '',
+      tldr: row.tldr || '',
+      faqs: Array.isArray(row.faqs) ? row.faqs : [],
+      price: row.price || '',
+      date: row.published_at || '',
+      updated_at: row.updated_at ? String(row.updated_at).slice(0, 10) : (row.published_at || '')
     }));
   } catch {
     return null;
@@ -58,11 +66,19 @@ module.exports = async function handler(req, res) {
   }
 
   res.setHeader('Cache-Control', 'public, s-maxage=15, stale-while-revalidate=60');
+
+  if (kind === 'llms') {
+    res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+    return res.status(200).send(renderLlmsTxt(entries));
+  }
+
   if (kind === 'sitemap') {
-    const urls = ['/', '/about', '/work-with-me', '/contact', '/links/', '/learn/', '/courses/', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html', ...entries.map(item => item.path)];
+    const staticUrls = ['/', '/about', '/work-with-me', '/contact', '/links/', '/learn/', '/blog/', '/courses/', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
+    const staticXml = staticUrls.map(path => `<url><loc>${origin}${path}</loc></url>`);
+    const dynamicXml = entries.map(item => `<url><loc>${origin}${item.path}</loc>${item.updated_at || item.date ? `<lastmod>${item.updated_at || item.date}</lastmod>` : ''}</url>`);
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     return res.status(200).send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-      urls.map(path => '<url><loc>' + origin + path + '</loc></url>').join('') + '</urlset>');
+      [...staticXml, ...dynamicXml].join('') + '</urlset>');
   }
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

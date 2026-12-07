@@ -156,14 +156,50 @@
         <label for="fTitle">العنوان</label>
         <input id="fTitle" name="title" required maxlength="140" placeholder="مثال: كيف تستخدم الذكاء الاصطناعي في تحضير الدروس؟">
 
-        <label for="fDesc">وصف مختصر لمحركات البحث (Meta Description)</label>
-        <input id="fDesc" name="description" required maxlength="220" placeholder="سطر واضح يلخص فائدة المادة للزائر ومحركات البحث">
+        <label for="fDesc">وصف مختصر يظهر في البطاقات</label>
+        <input id="fDesc" name="description" required maxlength="220" placeholder="سطر واضح يلخص فائدة المادة للزائر">
 
-        <label for="fBody">النص</label>
-        <textarea id="fBody" name="body" rows="12" required maxlength="40000" dir="rtl" placeholder="اكتب النص هنا مع فقراته..."></textarea>
+        <label for="fTldr">الإجابة المباشرة / الخلاصة (Direct Answer / TL;DR — لاقتباس الذكاء الاصطناعي)</label>
+        <textarea id="fTldr" name="tldr" rows="3" maxlength="1200" dir="rtl" placeholder="ملخص مباشر في 2-3 جمل يجيب على السؤال الرئيسي للمقال أو الكورس..."></textarea>
 
-        <label for="fCover">رابط الصورة المصغرة / الغلاف (اختياري — HTTPS)</label>
-        <input id="fCover" name="cover_image" type="url" dir="ltr" placeholder="https://... (يُستخدم غلاف افتراضي إن تُرك فارغاً)">
+        <div class="row2">
+          <div>
+            <label for="fMetaTitle">Meta Title <small id="cntMetaTitle" style="color:var(--faint);">(0 / 60)</small></label>
+            <input id="fMetaTitle" name="meta_title" maxlength="140" placeholder="عنوان السيو (اتركه فارغاً لاستخدام العنوان الرئيسي)">
+          </div>
+          <div>
+            <label for="fPrice">السعر ($ — اختياري للكورس)</label>
+            <input id="fPrice" name="price" dir="ltr" maxlength="30" placeholder="22">
+          </div>
+        </div>
+
+        <label for="fMetaDesc">Meta Description <small id="cntMetaDesc" style="color:var(--faint);">(0 / 160)</small></label>
+        <input id="fMetaDesc" name="meta_description" maxlength="220" placeholder="وصف محركات البحث (المثالي 120–160 حرفاً)">
+
+        <label for="fBody">النص (استخدم ## للعناوين الفرعية)</label>
+        <textarea id="fBody" name="body" rows="10" required maxlength="40000" dir="rtl" placeholder="اكتب النص هنا..."></textarea>
+
+        <div class="row2">
+          <div>
+            <label for="fCover">رابط الصورة المصغرة / الغلاف (اختياري — HTTPS)</label>
+            <input id="fCover" name="cover_image" type="url" dir="ltr" placeholder="https://...">
+          </div>
+          <div>
+            <label for="fCoverAlt">النص البديل للصورة (Alt Text)</label>
+            <input id="fCoverAlt" name="cover_alt" maxlength="200" placeholder="وصف دقيق للصورة لمحركات البحث">
+          </div>
+        </div>
+
+        <label for="fOgImage">صورة مخصصة للمشاركة (OG Image — اختياري HTTPS)</label>
+        <input id="fOgImage" name="og_image" type="url" dir="ltr" placeholder="https://... (تُستخدم صورة الغلاف إن تُركت فارغة)">
+
+        <div style="margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg-soft);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+            <strong style="font-family:var(--head);font-size:15px;">الأسئلة الشائعة (FAQ Builder — تُحقن تلقائياً في FAQPage Schema)</strong>
+            <button type="button" id="addFaqBtn" class="secondary" style="margin:0;padding:6px 12px;font-size:13px;">+ إضافة سؤال</button>
+          </div>
+          <div id="faqBuilder" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
 
         <div class="row2">
           <div>
