@@ -34,14 +34,15 @@ module.exports = async function handler(req, res) {
     const dbRes = await supabaseFetch('leads', {
       method: 'POST',
       useSecret: true,
-      headers: { Prefer: 'return=minimal' },
+      headers: { Prefer: 'return=representation' },
       body: cleanPayload
     });
     if (!dbRes.ok) {
       return res.status(502).json({ ok: false, error: 'تعذّر حفظ البيانات حالياً.' });
     }
 
-    await dispatchAutomation('lead.created', 'leads', cleanPayload);
+    const saved = Array.isArray(dbRes.data) ? dbRes.data[0] : cleanPayload;
+    await dispatchAutomation('lead.created', 'leads', saved);
     return res.status(200).json({ ok: true });
   } catch {
     return res.status(502).json({ ok: false });

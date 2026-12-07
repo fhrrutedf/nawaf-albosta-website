@@ -39,12 +39,13 @@ module.exports = async function handler(req, res) {
     const dbRes = await supabaseFetch('workshop_requests', {
       method: 'POST',
       useSecret: true,
-      headers: { Prefer: 'return=minimal' },
+      headers: { Prefer: 'return=representation' },
       body: record
     });
     if (!dbRes.ok) return res.status(502).json({ ok: false });
 
-    await dispatchAutomation('workshop.requested', 'workshop_requests', record);
+    const saved = Array.isArray(dbRes.data) ? dbRes.data[0] : record;
+    await dispatchAutomation('workshop.requested', 'workshop_requests', saved);
     return res.status(200).json({ ok: true });
   } catch {
     return res.status(502).json({ ok: false });

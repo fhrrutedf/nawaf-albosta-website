@@ -234,6 +234,28 @@ loadCrmBtn.addEventListener('click', async () => {
   }
 });
 
+document.querySelector('#digestBtn').addEventListener('click', async () => {
+  const password = form.elements.password.value;
+  if (!password) {
+    crmStatus.textContent = 'أدخل كلمة مرور النشر في النموذج أعلاه أولاً.';
+    form.elements.password.focus();
+    return;
+  }
+  crmStatus.textContent = 'جاري تشغيل الملخص اليومي…';
+  try {
+    const res = await fetch('/api/daily-digest', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + password }
+    });
+    const data = await res.json();
+    if (!res.ok) throw Error(data.error || 'تعذّر التشغيل.');
+    const s = data.summary;
+    crmStatus.textContent = `ملخص آخر 24 ساعة — عملاء: ${s.leads24h} | ورشات: ${s.workshops24h} | طلبات: ${s.orders24h} | أحداث: ${s.events24h} (${data.telegram})`;
+  } catch (err) {
+    crmStatus.textContent = err.message;
+  }
+});
+
 document.querySelector('#show').addEventListener('click', () => {
   preview.textContent = form.elements.body.value;
   preview.hidden = !form.elements.body.value;

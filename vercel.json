@@ -30,5 +30,11 @@
       "source": "/sitemap.xml",
       "destination": "/api/content-page?kind=sitemap"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/daily-digest",
+      "schedule": "0 8 * * *"
+    }
   ]
 }
