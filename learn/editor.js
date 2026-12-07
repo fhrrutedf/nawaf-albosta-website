@@ -21,6 +21,237 @@ const faqBuilder = document.querySelector('#faqBuilder');
 const addFaqBtn = document.querySelector('#addFaqBtn');
 const metaTitleInput = document.querySelector('#fMetaTitle');
 const metaDescInput = document.querySelector('#fMetaDesc');
+const courseBuilderWrap = document.querySelector('#courseBuilderWrap');
+const titleHelp = document.querySelector('#titleHelp');
+const curriculumBuilder = document.querySelector('#curriculumBuilder');
+const testimonialsBuilder = document.querySelector('#testimonialsBuilder');
+
+const splitLines = val => String(val || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+
+function toggleCourseBuilder() {
+  const isCourse = form.elements.type.value === 'course';
+  if (courseBuilderWrap) courseBuilderWrap.hidden = !isCourse;
+  if (titleHelp) titleHelp.hidden = !isCourse;
+  if (isCourse) updateCourseScore();
+}
+
+function addModuleRow(modTitle = '', lessons = []) {
+  if (!curriculumBuilder) return;
+  const box = document.createElement('div');
+  box.className = 'cb-box cb-module';
+
+  const head = document.createElement('div');
+  head.style.cssText = 'display:flex;gap:8px;align-items:center;';
+  const mInput = document.createElement('input');
+  mInput.type = 'text';
+  mInput.placeholder = 'عنوان الوحدة (مثال: الوحدة 1 — الأساس العملي)';
+  mInput.value = modTitle;
+  mInput.className = 'cb-mod-title';
+
+  const delMod = document.createElement('button');
+  delMod.type = 'button';
+  delMod.className = 'danger';
+  delMod.textContent = 'حذف';
+  delMod.style.cssText = 'margin:0;padding:6px 10px;font-size:12px;';
+  delMod.addEventListener('click', () => { box.remove(); updateCourseScore(); });
+  head.append(mInput, delMod);
+
+  const lessonsList = document.createElement('div');
+  lessonsList.className = 'cb-lessons';
+  lessonsList.style.cssText = 'display:grid;gap:6px;padding-inline-start:12px;';
+
+  const addLesson = (lTitle = '', isFree = false) => {
+    const lRow = document.createElement('div');
+    lRow.className = 'cb-lesson';
+    lRow.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;';
+    const lInput = document.createElement('input');
+    lInput.type = 'text';
+    lInput.placeholder = 'اسم الدرس';
+    lInput.value = lTitle;
+    lInput.className = 'cb-lesson-title';
+    lInput.style.flex = '1';
+
+    const chkLbl = document.createElement('label');
+    chkLbl.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin:0;font-size:12.5px;font-weight:700;';
+    const chk = document.createElement('input');
+    chk.type = 'checkbox';
+    chk.className = 'cb-lesson-free';
+    chk.checked = Boolean(isFree);
+    chkLbl.append(chk, 'درس مجاني للمعاينة');
+
+    const delL = document.createElement('button');
+    delL.type = 'button';
+    delL.className = 'secondary';
+    delL.textContent = '✕';
+    delL.style.cssText = 'margin:0;padding:4px 8px;font-size:12px;';
+    delL.addEventListener('click', () => { lRow.remove(); updateCourseScore(); });
+
+    lRow.append(lInput, chkLbl, delL);
+    lessonsList.append(lRow);
+  };
+
+  (lessons.length ? lessons : [{ title: '', free_preview: false }]).forEach(l => addLesson(l.title || '', l.free_preview));
+
+  const addLBtn = document.createElement('button');
+  addLBtn.type = 'button';
+  addLBtn.className = 'secondary';
+  addLBtn.textContent = '+ إضافة درس للوحدة';
+  addLBtn.style.cssText = 'margin:0;padding:5px 10px;font-size:12.5px;justify-self:start;';
+  addLBtn.addEventListener('click', () => addLesson());
+
+  box.append(head, lessonsList, addLBtn);
+  curriculumBuilder.append(box);
+}
+
+function addTestimonialRow(t = {}) {
+  if (!testimonialsBuilder) return;
+  const box = document.createElement('div');
+  box.className = 'cb-box cb-testi';
+
+  const row = document.createElement('div');
+  row.className = 'row2';
+  const nameIn = document.createElement('input');
+  nameIn.placeholder = 'اسم الطالب';
+  nameIn.value = t.name || '';
+  nameIn.className = 'cb-t-name';
+  const roleIn = document.createElement('input');
+  roleIn.placeholder = 'الصفة (مثال: معلّمة رياضيات)';
+  roleIn.value = t.role || '';
+  roleIn.className = 'cb-t-role';
+  row.append(nameIn, roleIn);
+
+  const quoteIn = document.createElement('textarea');
+  quoteIn.rows = 2;
+  quoteIn.placeholder = 'النتيجة التي حققها الطالب...';
+  quoteIn.value = t.quote || '';
+  quoteIn.className = 'cb-t-quote';
+
+  const avatarIn = document.createElement('input');
+  avatarIn.type = 'url';
+  avatarIn.dir = 'ltr';
+  avatarIn.placeholder = 'رابط صورة الطالب (اختياري HTTPS)';
+  avatarIn.value = t.avatar || '';
+  avatarIn.className = 'cb-t-avatar';
+
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.className = 'danger';
+  delBtn.textContent = 'حذف الشهادة';
+  delBtn.style.cssText = 'margin:0;padding:5px 10px;font-size:12px;justify-self:start;';
+  delBtn.addEventListener('click', () => { box.remove(); updateCourseScore(); });
+
+  box.append(row, quoteIn, avatarIn, delBtn);
+  testimonialsBuilder.append(box);
+}
+
+function collectCourseData() {
+  const curriculum = curriculumBuilder ? Array.from(curriculumBuilder.querySelectorAll('.cb-module')).map(mod => ({
+    title: mod.querySelector('.cb-mod-title').value.trim(),
+    lessons: Array.from(mod.querySelectorAll('.cb-lesson')).map(l => ({
+      title: l.querySelector('.cb-lesson-title').value.trim(),
+      free_preview: l.querySelector('.cb-lesson-free').checked
+    })).filter(l => l.title)
+  })).filter(m => m.title || m.lessons.length) : [];
+
+  const testimonials = testimonialsBuilder ? Array.from(testimonialsBuilder.querySelectorAll('.cb-testi')).map(t => ({
+    name: t.querySelector('.cb-t-name').value.trim(),
+    role: t.querySelector('.cb-t-role').value.trim(),
+    quote: t.querySelector('.cb-t-quote').value.trim(),
+    avatar: t.querySelector('.cb-t-avatar').value.trim()
+  })).filter(t => t.name && t.quote) : [];
+
+  const quick_stats = [
+    { value: document.querySelector('#cbStat1Val')?.value.trim() || '', label: document.querySelector('#cbStat1Lbl')?.value.trim() || '' },
+    { value: document.querySelector('#cbStat2Val')?.value.trim() || '', label: document.querySelector('#cbStat2Lbl')?.value.trim() || '' },
+    { value: document.querySelector('#cbStat3Val')?.value.trim() || '', label: document.querySelector('#cbStat3Lbl')?.value.trim() || '' }
+  ].filter(s => s.value && s.label);
+
+  return {
+    subtitle: document.querySelector('#cbSubtitle')?.value.trim() || '',
+    promo_video: document.querySelector('#cbVideo')?.value.trim() || '',
+    cta_text: document.querySelector('#cbCta')?.value.trim() || '',
+    pain_points: splitLines(document.querySelector('#cbPain')?.value),
+    who_for: splitLines(document.querySelector('#cbWhoFor')?.value),
+    who_not_for: splitLines(document.querySelector('#cbWhoNot')?.value),
+    outcomes: splitLines(document.querySelector('#cbOutcomes')?.value),
+    curriculum,
+    quick_stats,
+    testimonials,
+    compare_price: document.querySelector('#cbComparePrice')?.value.trim() || '',
+    included: splitLines(document.querySelector('#cbIncluded')?.value),
+    guarantee: document.querySelector('#cbGuarantee')?.value.trim() || ''
+  };
+}
+
+function hydrateCourseData(cd = {}) {
+  if (document.querySelector('#cbSubtitle')) document.querySelector('#cbSubtitle').value = cd.subtitle || '';
+  if (document.querySelector('#cbVideo')) document.querySelector('#cbVideo').value = cd.promo_video || '';
+  if (document.querySelector('#cbCta')) document.querySelector('#cbCta').value = cd.cta_text || '';
+  if (document.querySelector('#cbPain')) document.querySelector('#cbPain').value = (cd.pain_points || []).join('\n');
+  if (document.querySelector('#cbWhoFor')) document.querySelector('#cbWhoFor').value = (cd.who_for || []).join('\n');
+  if (document.querySelector('#cbWhoNot')) document.querySelector('#cbWhoNot').value = (cd.who_not_for || []).join('\n');
+  if (document.querySelector('#cbOutcomes')) document.querySelector('#cbOutcomes').value = (cd.outcomes || []).join('\n');
+  if (document.querySelector('#cbComparePrice')) document.querySelector('#cbComparePrice').value = cd.compare_price || '';
+  if (document.querySelector('#cbIncluded')) document.querySelector('#cbIncluded').value = (cd.included || []).join('\n');
+  if (document.querySelector('#cbGuarantee')) document.querySelector('#cbGuarantee').value = cd.guarantee || '';
+
+  const stats = Array.isArray(cd.quick_stats) ? cd.quick_stats : [];
+  [1, 2, 3].forEach((n, idx) => {
+    const v = document.querySelector(`#cbStat${n}Val`);
+    const l = document.querySelector(`#cbStat${n}Lbl`);
+    if (v) v.value = stats[idx]?.value || '';
+    if (l) l.value = stats[idx]?.label || '';
+  });
+
+  if (curriculumBuilder) {
+    curriculumBuilder.innerHTML = '';
+    (Array.isArray(cd.curriculum) ? cd.curriculum : []).forEach(m => addModuleRow(m.title, m.lessons || []));
+  }
+  if (testimonialsBuilder) {
+    testimonialsBuilder.innerHTML = '';
+    (Array.isArray(cd.testimonials) ? cd.testimonials : []).forEach(t => addTestimonialRow(t));
+  }
+  updateCourseScore();
+}
+
+function updateCourseScore() {
+  const bar = document.querySelector('#courseScoreBar');
+  const pct = document.querySelector('#courseScorePct');
+  if (!bar || !pct) return;
+  const cd = collectCourseData();
+  const checks = [
+    Boolean(form.elements.title.value.trim()),
+    Boolean(cd.subtitle),
+    Boolean(cd.promo_video || form.elements.cover_image?.value.trim()),
+    Boolean(cd.cta_text),
+    cd.pain_points.length >= 2,
+    cd.who_for.length >= 1,
+    cd.outcomes.length >= 2,
+    cd.curriculum.length >= 1,
+    cd.quick_stats.length >= 2,
+    cd.testimonials.length >= 1,
+    Boolean(form.elements.price?.value.trim()),
+    cd.included.length >= 2,
+    Boolean(cd.guarantee),
+    collectFaqs().length >= 2
+  ];
+  const score = Math.round((checks.filter(Boolean).length / checks.length) * 100);
+  bar.style.width = `${score}%`;
+  pct.textContent = `${score}%`;
+}
+
+document.querySelectorAll('.cb-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('data-cb');
+    document.querySelectorAll('.cb-tab').forEach(b => b.classList.toggle('secondary', b !== btn));
+    document.querySelectorAll('.cb-panel').forEach(p => { p.hidden = p.id !== target; });
+  });
+});
+
+document.querySelector('#addModuleBtn')?.addEventListener('click', () => addModuleRow());
+document.querySelector('#addTestiBtn')?.addEventListener('click', () => addTestimonialRow());
+form.elements.type.addEventListener('change', toggleCourseBuilder);
+form.addEventListener('input', () => { if (form.elements.type.value === 'course') updateCourseScore(); });
 
 function updateCounters() {
   const mt = document.querySelector('#cntMetaTitle');
@@ -94,11 +325,14 @@ function setEditMode(entry) {
     editBanner.hidden = true;
     form.reset();
     if (faqBuilder) faqBuilder.innerHTML = '';
+    hydrateCourseData({});
+    toggleCourseBuilder();
     updateCounters();
     return;
   }
   editingSlug = entry.slug;
   form.elements.type.value = entry.type || 'article';
+  toggleCourseBuilder();
   form.elements.slug.value = entry.slug;
   form.elements.slug.readOnly = true;
   form.elements.title.value = entry.title || '';
@@ -116,6 +350,7 @@ function setEditMode(entry) {
     faqBuilder.innerHTML = '';
     (Array.isArray(entry.faqs) ? entry.faqs : []).forEach(f => addFaqRow(f.q, f.a));
   }
+  hydrateCourseData(entry.course_data || {});
   updateCounters();
   editorHeading.textContent = 'تعديل المادة';
   submitBtn.textContent = 'حفظ التعديلات';
@@ -344,6 +579,9 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   const { password, ...content } = Object.fromEntries(new FormData(form));
   content.faqs = collectFaqs();
+  if (content.type === 'course') {
+    content.course_data = collectCourseData();
+  }
   submitBtn.disabled = true;
   result.hidden = true;
   statusEl.textContent = editingSlug ? 'جاري حفظ التعديلات…' : 'جاري نشر المادة…';

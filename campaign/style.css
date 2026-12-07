@@ -492,3 +492,26 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   color: var(--ink);
 }
 .faq-box details p { margin: 10px 0 0; font-size: 15.5px; }
+
+/* High-Converting Course Landing Page */
+.course-section { margin-top: 26px; }
+.compare-price { text-decoration: line-through; color: var(--faint); font-size: 1.05rem; margin-inline-end: 8px; }
+.video-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; display: block; background: #000; }
+.curr-mod { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 10px; }
+.curr-mod summary { font-family: var(--head); font-weight: 800; cursor: pointer; }
+.curr-lessons { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.curr-lessons li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: var(--bg-soft); border-radius: 10px; font-size: 14.5px; }
+.free-pill { background: var(--red); color: #fff; font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; flex-shrink: 0; }
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+.testi-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.guarantee-badge { background: var(--bg-soft); border: 1px dashed var(--red); border-radius: 14px; padding: 14px 18px; margin-top: 14px; font-weight: 700; color: var(--ink); }
+.sticky-cta { display: none; }
+@media (max-width: 768px) {
+  .sticky-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: var(--surface); border-top: 1px solid var(--line-strong);
+    padding: 10px 16px; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+  }
+  body.has-sticky-cta { padding-bottom: 74px; }
+}

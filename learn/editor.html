@@ -97,6 +97,68 @@
   font-size: 14px;
   font-weight: 700;
 }
+.field-help {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.course-builder {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--bg-soft);
+}
+.score-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.score-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.score-track {
+  height: 10px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.score-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--red);
+  transition: width 0.25s ease;
+}
+.cb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.cb-tab {
+  margin: 0 !important;
+  padding: 7px 12px !important;
+  font-size: 13px !important;
+  border-radius: 10px !important;
+}
+.cb-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 8px;
+  display: grid;
+  gap: 8px;
+}
 </style>
 <script src="/assets/site-prefs.js" defer></script>
 </head>
@@ -154,7 +216,115 @@
           </div>
         </div>
         <label for="fTitle">العنوان</label>
-        <input id="fTitle" name="title" required maxlength="140" placeholder="مثال: كيف تستخدم الذكاء الاصطناعي في تحضير الدروس؟">
+        <input id="fTitle" name="title" required maxlength="140" placeholder="مثال: ابنِ نظامك الخاص بالذكاء الاصطناعي في 7 أيام">
+        <small class="field-help" id="titleHelp" hidden>اكتب النتيجة النهائية التي سيحصل عليها الطالب، لا تكتب اسم الموضوع فقط. (مثال: ابنِ نظامك الخاص بالذكاء الاصطناعي في 7 أيام).</small>
+
+        <div id="courseBuilderWrap" class="course-builder" hidden>
+          <div class="score-wrap">
+            <div class="score-head">
+              <span>اكتمال صفحة الكورس (Conversion Readiness Score)</span>
+              <span id="courseScorePct">0%</span>
+            </div>
+            <div class="score-track"><div class="score-fill" id="courseScoreBar"></div></div>
+          </div>
+
+          <div class="cb-tabs" role="tablist" aria-label="أقسام بناء الكورس">
+            <button type="button" class="cb-tab" data-cb="cb1">1. الواجهة والخطاف</button>
+            <button type="button" class="cb-tab secondary" data-cb="cb2">2. الجمهور والمشكلة</button>
+            <button type="button" class="cb-tab secondary" data-cb="cb3">3. النتائج والمنهج</button>
+            <button type="button" class="cb-tab secondary" data-cb="cb4">4. الإثبات الاجتماعي</button>
+            <button type="button" class="cb-tab secondary" data-cb="cb5">5. العرض والتسعير</button>
+          </div>
+
+          <!-- Step 1: Hero -->
+          <div class="cb-panel" id="cb1">
+            <label for="cbSubtitle">العنوان الفرعي (Subtitle / Value Proposition)</label>
+            <textarea id="cbSubtitle" rows="2" maxlength="300" placeholder="للمعلمين وصنّاع المحتوى — حقّق النتيجة في دقائق يومياً بدون خبرة برمجية."></textarea>
+            <small class="field-help">وضّح لمن هذا الكورس + كيف سيحقق النتيجة + بدون أي تعقيد (في سطرين كحد أقصى).</small>
+
+            <label for="cbVideo">رابط الفيديو التعريفي (Promo Video URL)</label>
+            <input id="cbVideo" type="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=...">
+            <small class="field-help">فيديو قصير (60-90 ثانية) تشرح فيه المشكلة والحل وما بداخل الكورس؛ يرفع نسبة التحويل بشكل كبير.</small>
+
+            <label for="cbCta">نص زر الاشتراك (CTA Button Text)</label>
+            <input id="cbCta" maxlength="60" placeholder="ابدأ التعلم الآن">
+            <small class="field-help">استخدم عبارة تحفّز على الفعل بدل كلمة (شراء)، مثل: ابدأ التعلم الآن، أو احجز مقعدك.</small>
+          </div>
+
+          <!-- Step 2: Pain Points & Audience -->
+          <div class="cb-panel" id="cb2" hidden>
+            <label for="cbPain">نقاط الألم / المشاكل التي يحلها الكورس (كل مشكلة في سطر)</label>
+            <textarea id="cbPain" rows="4" placeholder="تضييع ساعات في التحضير اليدوي&#10;نتائج عامة غير دقيقة من الذكاء الاصطناعي&#10;تشتت بين عشرات الأدوات"></textarea>
+            <small class="field-help">اذكر 3 إلى 5 مشاكل حقيقية يعاني منها جمهورك الآن ليشعر القارئ أنك تفهمه.</small>
+
+            <label for="cbWhoFor">لمن هذا الكورس؟ (كل فئة في سطر)</label>
+            <textarea id="cbWhoFor" rows="3" placeholder="المعلّم الذي يريد توفير نصف وقت التحضير&#10;صانع المحتوى الذي يبحث عن أفكار يومية"></textarea>
+            <small class="field-help">حدد 3 فئات مستهدفة بوضوح (مثال: المبتدئ الذي يريد...، صاحب العمل الذي يحتاج...).</small>
+
+            <label for="cbWhoNot">لمن ليس هذا الكورس؟ (اختياري — كل بند في سطر)</label>
+            <textarea id="cbWhoNot" rows="2" placeholder="من يبحث عن شهادة نظرية بدون تطبيق عملي"></textarea>
+            <small class="field-help">تحديد من لا يناسبه الكورس يرفع المصداقية ويقلل الاستفسارات غير الجادة.</small>
+          </div>
+
+          <!-- Step 3: Outcomes & Curriculum -->
+          <div class="cb-panel" id="cb3" hidden>
+            <label for="cbOutcomes">ماذا ستحقق بعد الكورس؟ (كل نتيجة في سطر)</label>
+            <textarea id="cbOutcomes" rows="4" placeholder="بناء خطة درس كاملة خلال 5 دقائق&#10;إنشاء اختبارات متوازنة مع مفاتيح الإجابة"></textarea>
+            <small class="field-help">ركز على المهارات والنتائج العملية القابلة للتطبيق، وليس عدد الساعات أو الفيديوهات.</small>
+
+            <div style="margin-top:14px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <strong style="font-family:var(--head);font-size:15px;">بناء المنهج (وحدات ودروس)</strong>
+                <button type="button" id="addModuleBtn" class="secondary" style="margin:0;padding:6px 12px;font-size:13px;">+ إضافة وحدة</button>
+              </div>
+              <small class="field-help">اجعل عناوين الوحدات مشوقة وتوضح الفائدة، وفعّل خيار (درس مجاني للمعاينة) لدرس أو درسين لرفع الثقة.</small>
+              <div id="curriculumBuilder"></div>
+            </div>
+          </div>
+
+          <!-- Step 4: Social Proof -->
+          <div class="cb-panel" id="cb4" hidden>
+            <label>أرقام سريعة (3 أرقام تلخّص قيمة الكورس)</label>
+            <div class="row2">
+              <input id="cbStat1Val" placeholder="مثال: +500" maxlength="20">
+              <input id="cbStat1Lbl" placeholder="مثال: طالب متدرّب" maxlength="40">
+            </div>
+            <div class="row2" style="margin-top:8px;">
+              <input id="cbStat2Val" placeholder="مثال: 18 درساً" maxlength="20">
+              <input id="cbStat2Lbl" placeholder="مثال: تطبيقاً عملياً" maxlength="40">
+            </div>
+            <div class="row2" style="margin-top:8px;">
+              <input id="cbStat3Val" placeholder="مثال: 25 قالباً" maxlength="20">
+              <input id="cbStat3Lbl" placeholder="مثال: جاهزاً للنسخ" maxlength="40">
+            </div>
+            <small class="field-help">أضف 3 أرقام ملموسة تلخّص قيمة الكورس.</small>
+
+            <div style="margin-top:14px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <strong style="font-family:var(--head);font-size:15px;">آراء الطلاب / الشهادات</strong>
+                <button type="button" id="addTestiBtn" class="secondary" style="margin:0;padding:6px 12px;font-size:13px;">+ إضافة شهادة</button>
+              </div>
+              <small class="field-help">اختر آراء تذكر نتيجة محددة حققها الطالب بعد الكورس، وليس مجرد مديح عام.</small>
+              <div id="testimonialsBuilder"></div>
+            </div>
+          </div>
+
+          <!-- Step 5: Offer & Guarantee -->
+          <div class="cb-panel" id="cb5" hidden>
+            <label for="cbComparePrice">السعر قبل الخصم ($ — اختياري ليظهر مشطوباً بجانب السعر الحالي أدناه)</label>
+            <input id="cbComparePrice" dir="ltr" maxlength="30" placeholder="45">
+            <small class="field-help">أضف السعر الأصلي ليظهر مشطوباً بجانب السعر الحالي في حال وجود عرض إطلاق.</small>
+
+            <label for="cbIncluded">ماذا يشمل الاشتراك؟ (كل ميزة في سطر)</label>
+            <textarea id="cbIncluded" rows="4" placeholder="وصول فوري ومدى الحياة&#10;قوالب برومبتات جاهزة للنسخ&#10;تحديثات مجانية&#10;مجموعة دعم وتطبيق"></textarea>
+            <small class="field-help">اذكر كل ما سيحصل عليه (وصول مدى الحياة، قوالب جاهزة، تحديثات، شهادة، مجموعة دعم).</small>
+
+            <label for="cbGuarantee">نص الضمان أو إزالة المخاطرة</label>
+            <input id="cbGuarantee" maxlength="200" placeholder="ضمان استرجاع كامل المبلغ خلال 7 أيام + معاينة مجانية قبل الدفع">
+            <small class="field-help">مثال: دعم فني مباشر، أو ضمان استرداد، أو معاينة مجانية قبل الدفع لتقليل تردد المشتري.</small>
+            <small class="field-help" style="margin-top:10px;color:var(--red-deep);">نصيحة للأسئلة الشائعة أدناه: أجب عن أكثر 5 اعتراضات تمنع الشخص من الشراء (هل يناسب المبتدئين؟ كم أحتاج وقتاً؟ كيف أدفع؟).</small>
+          </div>
+        </div>
 
         <label for="fDesc">وصف مختصر يظهر في البطاقات</label>
         <input id="fDesc" name="description" required maxlength="220" placeholder="سطر واضح يلخص فائدة المادة للزائر">

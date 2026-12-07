@@ -26,7 +26,7 @@ async function syncToSupabase(method, payload) {
   const {
     type, slug, title, description, body, link = '', cover_image = '',
     meta_title = '', meta_description = '', tldr = '', faqs = [],
-    cover_alt = '', og_image = '', price = ''
+    cover_alt = '', og_image = '', price = '', course_data = {}
   } = payload;
 
   const extraFields = {
@@ -37,7 +37,8 @@ async function syncToSupabase(method, payload) {
     faqs: sanitizeFaqs(faqs),
     cover_alt: String(cover_alt).trim().slice(0, 200),
     og_image: String(og_image).trim().slice(0, 2000),
-    price: String(price).trim().slice(0, 30)
+    price: String(price).trim().slice(0, 30),
+    course_data: course_data && typeof course_data === 'object' ? course_data : {}
   };
 
   if (method === 'POST') {
