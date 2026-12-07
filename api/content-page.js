@@ -58,7 +58,7 @@ module.exports = async function handler(req, res) {
 
   res.setHeader('Cache-Control', 'public, s-maxage=15, stale-while-revalidate=60');
   if (kind === 'sitemap') {
-    const urls = ['/', '/links/', '/learn/', '/courses/', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html', ...entries.map(item => item.path)];
+    const urls = ['/', '/about', '/work-with-me', '/contact', '/links/', '/learn/', '/courses/', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html', ...entries.map(item => item.path)];
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     return res.status(200).send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
       urls.map(path => '<url><loc>' + origin + path + '</loc></url>').join('') + '</urlset>');

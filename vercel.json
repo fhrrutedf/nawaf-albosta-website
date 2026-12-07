@@ -35,6 +35,30 @@
       "destination": "/links.html"
     },
     {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/work-with-me",
+      "destination": "/work-with-me.html"
+    },
+    {
+      "source": "/work-with-me/",
+      "destination": "/work-with-me.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact.html"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/content-page?kind=sitemap"
     }
