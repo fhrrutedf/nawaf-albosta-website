@@ -336,7 +336,7 @@
 
   function init() {
     injectControls();
-    var savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+    var savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
     applyTheme(savedTheme);
     var p = window.location.pathname || '/';
     var isEnPath = p === '/en' || p.indexOf('/en/') === 0;
