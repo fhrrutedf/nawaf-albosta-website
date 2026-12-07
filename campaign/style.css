@@ -255,3 +255,93 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   .site-header .wrap { flex-direction: column; align-items: flex-start; }
   nav[aria-label] { gap: 8px; }
 }
+
+/* Articles Hub (ihsanalapsi-style) */
+.articles-hero {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--bg-soft) 100%);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(24px, 4vw, 40px);
+  margin-bottom: 24px;
+}
+.articles-hero p { max-width: 62ch; font-size: 17px; }
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.tag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tag-pill {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink) !important;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: var(--head);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 0;
+  transition: all 0.15s;
+}
+.tag-pill:hover, .tag-pill.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff !important;
+}
+.search-input {
+  min-width: 240px;
+  max-width: 320px;
+  flex: 1;
+}
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+.hub-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.hub-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--red);
+  box-shadow: 0 10px 26px rgba(227, 30, 36, 0.08);
+}
+.hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.hub-card h3 { font-size: 1.15rem; margin-bottom: 8px; line-height: 1.45; }
+.hub-card h3 a { color: var(--ink); }
+.hub-card h3 a:hover { color: var(--red); text-decoration: none; }
+.hub-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--faint);
+}
+.hub-card-foot a { font-weight: 800; color: var(--red-deep); }

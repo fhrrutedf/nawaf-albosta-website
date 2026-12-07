@@ -2402,12 +2402,9 @@ window.SITE_CONFIG = {
   }).then(function (html) {
     if (!html) return;
     var doc = new DOMParser().parseFromString(html, 'text/html');
-    var section = Array.from(doc.querySelectorAll('main section')).find(function (node) {
-      var heading = node.querySelector('h2');
-      return heading && heading.textContent.trim() === 'المقالات';
-    });
-    if (!section) return;
-    var cards = Array.from(section.querySelectorAll('article')).slice(0, 3).map(function (item) {
+    var list = doc.querySelectorAll('.hub-card[data-type="article"]');
+    if (!list.length) return;
+    var cards = Array.from(list).slice(0, 3).map(function (item) {
       var source = item.querySelector('h3 a');
       var description = item.querySelector('p');
       var href = source && source.getAttribute('href');
