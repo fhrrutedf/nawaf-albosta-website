@@ -15,7 +15,7 @@ function parseBody(body) {
 
 async function syncToSupabase(method, payload) {
   if (!getConfig(true).hasSecret) return { skipped: true };
-  const { type, slug, title, description, body, link = '' } = payload;
+  const { type, slug, title, description, body, link = '', cover_image = '' } = payload;
 
   if (method === 'POST') {
     return supabaseFetch('contents', {
@@ -23,7 +23,7 @@ async function syncToSupabase(method, payload) {
       useSecret: true,
       headers: { Prefer: 'return=representation' },
       body: {
-        type, slug, title: title.trim(), description: description.trim(), body, link,
+        type, slug, title: title.trim(), description: description.trim(), body, link, cover_image: cover_image.trim(),
         is_published: true,
         published_at: new Date().toISOString().slice(0, 10)
       }
@@ -34,7 +34,7 @@ async function syncToSupabase(method, payload) {
       method: 'PATCH',
       useSecret: true,
       headers: { Prefer: 'return=representation' },
-      body: { type, title: title.trim(), description: description.trim(), body, link }
+      body: { type, title: title.trim(), description: description.trim(), body, link, cover_image: cover_image.trim() }
     });
   }
   if (method === 'DELETE') {

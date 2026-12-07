@@ -313,11 +313,26 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: 22px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.hub-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+}
+.hub-card-body {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
 }
 .hub-card:hover {
   transform: translateY(-3px);

@@ -6,7 +6,7 @@ const source = 'https://api.github.com/repos/fhrrutedf/nawaf-albosta-website/con
 async function readFromSupabase() {
   try {
     const res = await supabaseFetch(
-      'contents?select=type,slug,title,description,body,link,published_at&is_published=eq.true&order=published_at.desc,id.desc',
+      'contents?select=type,slug,title,description,body,link,cover_image,published_at&is_published=eq.true&order=published_at.desc,id.desc',
       { timeoutMs: 3500 }
     );
     if (!res.ok || !Array.isArray(res.data) || res.data.length === 0) return null;
@@ -17,6 +17,7 @@ async function readFromSupabase() {
       description: row.description,
       body: row.body,
       link: row.link || '',
+      cover_image: row.cover_image || '',
       date: row.published_at || ''
     }));
   } catch {

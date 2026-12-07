@@ -41,6 +41,7 @@ function setEditMode(entry) {
   form.elements.description.value = entry.description || '';
   form.elements.body.value = entry.body || '';
   form.elements.link.value = entry.link || '';
+  if (form.elements.cover_image) form.elements.cover_image.value = entry.cover_image || '';
   editorHeading.textContent = 'تعديل المادة';
   submitBtn.textContent = 'حفظ التعديلات';
   editBannerText.textContent = `جاري تعديل: ${entry.slug}`;
