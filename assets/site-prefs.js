@@ -288,6 +288,21 @@
     langBtn.className = 'pref-btn';
     langBtn.setAttribute('aria-label', 'Switch language');
     langBtn.addEventListener('click', function () {
+      var p = window.location.pathname || '/';
+      if (p === '/en' || p.indexOf('/en/') === 0) {
+        var arUrl = p.slice(3) || '/';
+        localStorage.setItem(LANG_KEY, 'ar');
+        window.location.assign(arUrl);
+        return;
+      }
+      var bilingualPrefixes = ['/', '/institutes', '/companies', '/about', '/blog', '/learn', '/courses'];
+      var hasEnRoute = p === '/' || bilingualPrefixes.some(function (pref) { return pref !== '/' && (p === pref || p.indexOf(pref + '/') === 0); });
+      if (hasEnRoute && p !== '/learn/editor.html' && p !== '/courses/ai-for-teachers') {
+        var enUrl = '/en' + (p === '/' ? '' : p);
+        localStorage.setItem(LANG_KEY, 'en');
+        window.location.assign(enUrl);
+        return;
+      }
       var cur = document.documentElement.lang === 'en' ? 'ar' : 'en';
       applyLang(cur);
     });
@@ -323,12 +338,16 @@
     injectControls();
     var savedTheme = localStorage.getItem(THEME_KEY) || 'light';
     applyTheme(savedTheme);
-    var savedLang = localStorage.getItem(LANG_KEY) || 'ar';
-    if (savedLang === 'en') applyLang('en');
-    else {
-      var lbtn = document.getElementById('langToggleBtn');
-      if (lbtn) lbtn.textContent = 'EN';
+    var p = window.location.pathname || '/';
+    var isEnPath = p === '/en' || p.indexOf('/en/') === 0;
+    var lbtn = document.getElementById('langToggleBtn');
+    if (isEnPath) {
+      if (lbtn) lbtn.textContent = 'عربي';
+      return;
     }
+    var savedLang = localStorage.getItem(LANG_KEY) || 'ar';
+    if (savedLang === 'en' && document.documentElement.lang !== 'en') applyLang('en');
+    else if (lbtn) lbtn.textContent = document.documentElement.lang === 'en' ? 'عربي' : 'EN';
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

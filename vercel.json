@@ -3,6 +3,70 @@
   "outputDirectory": ".",
   "rewrites": [
     {
+      "source": "/en",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/en/",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/en/about",
+      "destination": "/en/about.html"
+    },
+    {
+      "source": "/en/about/",
+      "destination": "/en/about.html"
+    },
+    {
+      "source": "/en/institutes",
+      "destination": "/api/content-page?kind=institutes&lang=en"
+    },
+    {
+      "source": "/en/institutes/",
+      "destination": "/api/content-page?kind=institutes&lang=en"
+    },
+    {
+      "source": "/en/companies",
+      "destination": "/api/content-page?kind=companies&lang=en"
+    },
+    {
+      "source": "/en/companies/",
+      "destination": "/api/content-page?kind=companies&lang=en"
+    },
+    {
+      "source": "/en/blog",
+      "destination": "/api/content-page?kind=listing&lang=en"
+    },
+    {
+      "source": "/en/blog/",
+      "destination": "/api/content-page?kind=listing&lang=en"
+    },
+    {
+      "source": "/en/blog/:slug([a-z0-9-]+)",
+      "destination": "/api/content-page?kind=detail&slug=:slug&lang=en"
+    },
+    {
+      "source": "/en/learn",
+      "destination": "/api/content-page?kind=listing&lang=en"
+    },
+    {
+      "source": "/en/learn/:slug([a-z0-9-]+)",
+      "destination": "/api/content-page?kind=detail&slug=:slug&lang=en"
+    },
+    {
+      "source": "/en/courses",
+      "destination": "/api/content-page?kind=courses&lang=en"
+    },
+    {
+      "source": "/en/courses/",
+      "destination": "/api/content-page?kind=courses&lang=en"
+    },
+    {
+      "source": "/en/courses/:slug([a-z0-9-]+)",
+      "destination": "/api/content-page?kind=detail&slug=:slug&lang=en"
+    },
+    {
       "source": "/admin",
       "destination": "/api/admin-gate"
     },

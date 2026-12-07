@@ -1,6 +1,7 @@
 const { supabaseFetch, getConfig } = require('../lib/supabase');
 const { dispatchAutomation } = require('../lib/automation');
 const { verifySession, getAdminPassword } = require('../lib/auth');
+const { buildEnglishContent } = require('../lib/translate');
 
 const githubUrl = 'https://api.github.com/repos/fhrrutedf/nawaf-albosta-website/contents/learn/content.json';
 
@@ -39,6 +40,13 @@ async function syncToSupabase(method, payload) {
     price: String(price).trim().slice(0, 30),
     course_data: course_data && typeof course_data === 'object' ? course_data : {}
   };
+
+  if (method === 'POST' || method === 'PUT') {
+    extraFields.en_data = await buildEnglishContent({
+      type, title, description, body,
+      ...extraFields
+    });
+  }
 
   if (method === 'POST') {
     return supabaseFetch('contents', {
