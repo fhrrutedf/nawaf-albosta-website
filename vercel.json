@@ -27,6 +27,14 @@
       "destination": "/api/content-page?kind=courses"
     },
     {
+      "source": "/links",
+      "destination": "/links.html"
+    },
+    {
+      "source": "/links/",
+      "destination": "/links.html"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/content-page?kind=sitemap"
     }
