@@ -292,7 +292,16 @@
       if (p === '/en' || p.indexOf('/en/') === 0) {
         var arUrl = p.slice(3) || '/';
         localStorage.setItem(LANG_KEY, 'ar');
+        document.cookie = 'nawaf_lang_pref=ar; Path=/; Max-Age=2592000; SameSite=Lax';
         window.location.assign(arUrl);
+        return;
+      }
+      var isCurrentlyEn = document.documentElement.lang === 'en';
+      if (p === '/companies' || p === '/companies/') {
+        var nextLang = isCurrentlyEn ? 'ar' : 'en';
+        localStorage.setItem(LANG_KEY, nextLang);
+        document.cookie = 'nawaf_lang_pref=' + nextLang + '; Path=/; Max-Age=2592000; SameSite=Lax';
+        window.location.assign(nextLang === 'en' ? '/en/companies' : '/companies');
         return;
       }
       var bilingualPrefixes = ['/', '/institutes', '/companies', '/about', '/blog', '/learn', '/courses'];
@@ -300,10 +309,12 @@
       if (hasEnRoute && p !== '/learn/editor.html' && p !== '/courses/ai-for-teachers') {
         var enUrl = '/en' + (p === '/' ? '' : p);
         localStorage.setItem(LANG_KEY, 'en');
+        document.cookie = 'nawaf_lang_pref=en; Path=/; Max-Age=2592000; SameSite=Lax';
         window.location.assign(enUrl);
         return;
       }
-      var cur = document.documentElement.lang === 'en' ? 'ar' : 'en';
+      var cur = isCurrentlyEn ? 'ar' : 'en';
+      document.cookie = 'nawaf_lang_pref=' + cur + '; Path=/; Max-Age=2592000; SameSite=Lax';
       applyLang(cur);
     });
 

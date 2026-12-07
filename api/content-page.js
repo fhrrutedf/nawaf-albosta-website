@@ -92,7 +92,15 @@ module.exports = async function handler(req, res) {
   if (kind === 'companies') {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     const b2bConfig = await readB2BConfig();
-    return res.status(200).send(renderCompaniesPage(b2bConfig, lang));
+    const gcc = new Set(['SA', 'AE', 'QA', 'KW', 'BH', 'OM']);
+    const country = String(req.headers['x-vercel-ip-country'] || '').toUpperCase();
+    const cookieHeader = String(req.headers.cookie || '');
+    const prefMatch = cookieHeader.match(/(?:^|;\s*)nawaf_lang_pref=(ar|en)/);
+    let compLang = req.query.lang === 'en' ? 'en' : prefMatch ? prefMatch[1] : (gcc.has(country) ? 'en' : 'ar');
+    if (prefMatch || gcc.has(country)) {
+      res.setHeader('Cache-Control', 'no-store');
+    }
+    return res.status(200).send(renderCompaniesPage(b2bConfig, compLang));
   }
 
   if (kind === 'sitemap') {
