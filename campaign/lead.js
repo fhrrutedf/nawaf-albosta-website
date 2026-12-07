@@ -18,6 +18,7 @@ form.addEventListener('submit', async (event) => {
     });
     if (!response.ok || !(await response.json()).ok) throw new Error('Lead not saved');
     statusMessage.textContent = 'تم التسجيل. فيك تحمّل الدليل من الزر بالأسفل.';
+    window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'generate_lead', campaign: 'campaign-guide' });
     download.hidden = false;
     download.focus();
   } catch {
