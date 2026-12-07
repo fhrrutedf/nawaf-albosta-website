@@ -13,11 +13,99 @@
     'الدليل المجاني': 'Free Guide',
     'الرئيسية': 'Home',
     'المقالات والأدلة': 'Articles & Guides',
+    'الكورسات والبرامج': 'Courses & Programs',
+    'أمثلة الأتمتة': 'Automation Examples',
+    'متدرّب في الورشات والكورسات': 'Trained in Workshops & Courses',
+    '90 دقيقة': '90 Minutes',
+    'ورشة عملية مركّزة للمعاهد': 'Focused Hands-on Institute Workshop',
+    'تطبيق عملي بالعربية ومن الهاتف': 'Practical Arabic Training from Mobile',
+    '4 مسارات': '4 Tracks',
+    'معلمون · مسوّقون · مشاريع · شركات': 'Teachers · Marketers · Founders · Companies',
+    'شوف شغلي': 'Featured Work',
+    'أمثلة من التدريب وتطبيقات الذكاء الاصطناعي بالشغل اليومي.': 'Real examples from training sessions and daily AI workflows.',
+    'ورشة إعداد معلم رقمي': 'Digital Teacher Workshop',
+    'تدريب للمعلمين على تطبيقات الذكاء الاصطناعي في التعليم.': 'Hands-on AI training for educators in the classroom.',
+    'شاهد صورة من الورشة': 'View Workshop Photo',
+    'نموذج عملي لتحضير درس': 'Practical Lesson Plan Prompt',
+    'برومبت قابل للتعديل لدرس دورة الماء، يحدّد الهدف والنشاط وأسئلة التقييم.': 'Customizable prompt for a water cycle lesson with objectives, activity, and assessment.',
+    'افتح نموذج الدرس': 'Open Lesson Example',
+    'أتمتة المهام الزراعية': 'Agricultural Workflow Automation',
+    'تجربة تدريبية في جامعة حمص عن استخدام الأتمتة في شغل المهندسين الزراعيين.': 'Training session at Homs University on automating daily tasks for agricultural engineers.',
+    'شاهد صورة من التدريب': 'View Training Photo',
+    'آخر المقالات': 'Latest Articles',
+    'كيف تكتب برومبت يعطيك خطة درس واضحة؟': 'How to Write a Prompt That Gives You a Clear Lesson Plan?',
+    'مثال للمعلمين على تحديد الهدف والنشاط والتقييم.': 'A practical example for teachers on defining goals, activities, and assessments.',
+    'كيف تحوّل المنشور إلى فرصة تواصل؟': 'How to Turn a Post Into a Lead Opportunity?',
+    'من كتابة المنشور إلى قياس التسجيلات.': 'From writing the post to measuring sign-ups.',
+    'كل المقالات والأدلة': 'All Articles & Guides',
+    'هرم العروض والمنتجات': 'Offers & Products',
+    'من البداية المجانية إلى': 'From Free Guides to',
+    'تدريب فريقك': 'Training Your Team',
+    'تدرّج واضح يناسب مرحلتك: ابدأ بالمحتوى المجاني، انتقل للكورسات الرقمية، أو اطلب تدريباً وأتمتة لشركتك.': 'A clear path for your stage: start with free resources, join digital courses, or book team training & automation.',
+    '١. ابدأ مجاناً': '1. Start Free',
+    'دليل ٥ برومبتات جاهزة للنسخ ومقالات عملية أسبوعية لتجربة الذكاء الاصطناعي في عملك اليومي فوراً.': '5 copy-paste prompts and weekly practical articles to apply AI in your daily work immediately.',
     'احصل على الدليل المجاني': 'Get Free Guide',
+    '٢. الكورسات والمنتجات': '2. Courses & Digital Products',
+    'كورس مسجل للمعلمين: «الذكاء الاصطناعي للمعلمين» — تدريب تطبيقي متكامل من التحضير حتى التقييم.': 'Recorded course: "AI for Teachers" — complete practical training from lesson prep to grading.',
     'تصفّح الكورسات': 'Browse Courses',
-    'تصفّح البرامج التدريبية': 'Browse Workshops',
-    'اطلب ورشة لمعهدك': 'Book a Workshop',
+    '٣. الورشات والتعاون': '3. Workshops & Partnerships',
+    'ورشات ٩٠ دقيقة للمعاهد والمدارس، وأتمتة المهام المتكررة ورعاية المحتوى للبراندات والشركات.': '90-minute workshops for institutes, business workflow automation, and brand partnerships.',
+    'من أين تبدأ؟': 'Where to Start?',
+    'ثلاث خطوات': 'Three Steps',
+    'للبدء اليوم': 'to Start Today',
+    'ابدأ بالدليل المجاني، طبّق على شغلك الحقيقي، وإن كنت تدير معهداً أو مدرسة فاطلب ورشة لفريقك.': 'Start with the free guide, apply it to real work, or book a workshop for your institute.',
+    'حمّل الدليل المجاني': 'Download Free Guide',
+    'خمسة برومبتات أساسية جاهزة للنسخ تطبّقها على أي شغل: خطط وكتابة واختبارات وعروض وأسئلة نقاش.': 'Five essential copy-paste prompts for plans, writing, quizzes, slides, and discussion questions.',
+    'للمعاهد: اطلب الورشة': 'For Institutes: Book a Workshop',
+    'ورشة ٩٠ دقيقة لفريقك: مهارة واحدة — تحضير الدروس بالذكاء الاصطناعي — تُطبَّق على دروس حقيقية.': 'A 90-minute team workshop focused on one skill: AI lesson planning applied to real lessons.',
+    'طبّق وقِس وقتك': 'Apply & Measure Time Saved',
+    'جرّب برومبتاً واحداً على مهمة من شغلك غداً، وقارن الوقت قبل وبعد — النتيجة هي ما يقرر استمرارك.': 'Try one prompt on a real task tomorrow and compare the time before and after.',
+    'دليل مجاني': 'Free Guide',
+    'دليل البدء العملي مع': 'Practical Starter Guide to',
+    'الذكاء الاصطناعي': 'Artificial Intelligence',
+    'دليل PDF مركّز يجمع': 'A focused PDF guide with',
+    'خمسة برومبتات أساسية': '5 essential prompts',
+    'جاهزة للنسخ والتطبيق فوراً على شغلك — هي نفس البرومبتات التي أبدأ بها مع كل متدرب، مهما كان مجاله: معلماً أو مدير مشاريع أو مسوّقاً أو صانع محتوى.': 'ready to copy and use immediately — the exact same prompts I start with for teachers, project managers, marketers, and creators.',
+    '١ — خطة عمل أو درس': '1 — Work or Lesson Plan',
+    'برومبت يحوّل هدفك إلى خطة منظمة: أهداف وخطوات ومهام مرتبة قابلة للتنفيذ.': 'Turns your goal into a structured plan with clear objectives and actionable steps.',
+    '٢ — تبسيط فكرة صعبة': '2 — Simplify Complex Ideas',
+    'برومبت يحوّل أي فكرة معقدة إلى شرح واضح يناسب جمهورك، مع مثال من حياتهم اليومية.': 'Turns any complex concept into a clear explanation with an everyday example.',
+    '٣ — أسئلة واختبار': '3 — Quiz & Assessment',
+    'برومبت أسئلة متوازنة على مستويات مختلفة مع مفتاح إجابة منفصل — للتقويم أو لاختبار فهم فريقك وجمهورك.': 'Balanced multi-level questions with a separate answer key for grading or team checks.',
+    '٤ — هيكل عرض تقديمي': '4 — Presentation Outline',
+    'من نصّك الخام إلى هيكل عرض من ١٠ شرائح في دقائق — لدرس أو اجتماع أو عرض عميل.': 'Turns raw notes into a 10-slide presentation outline in minutes.',
+    '٥ — أسئلة نقاش': '5 — Discussion Questions',
+    'برومبت أسئلة تفتح نقاشاً حقيقياً وتكشف مستوى الفهم — في الصف أو الاجتماع أو فريق العمل.': 'Generates thoughtful discussion prompts that reveal true understanding.',
+    'عيّنة من الدليل — برومبت الاختبار المتوازن': 'Guide Sample — Balanced Quiz Prompt',
+    'نسخ البرومبت': 'Copy Prompt',
+    'اشترك واحصل على الدليل المجاني': 'Subscribe & Get the Free Guide',
+    'سجّل بريدك ليصلك ملف الـ PDF مباشرة وتنضم للنشرة الأسبوعية العملية.': 'Enter your email to receive the PDF directly and join the weekly practical newsletter.',
+    'الاسم': 'Name',
+    'البريد الإلكتروني': 'Email',
+    'مجالك': 'Your Field',
+    'اختر مجالك': 'Select your field',
+    'معلّم': 'Teacher',
+    'مسوّق': 'Marketer',
+    'صاحب مشروع': 'Business Owner',
+    'صانع محتوى': 'Content Creator',
+    'أخرى': 'Other',
+    'أرسل لي الدليل المجاني': 'Send Me the Free Guide',
+    'بتسجيلك أنت توافق على': 'By signing up you agree to the',
+    '. لا رسائل مزعجة أبداً.': '. No spam, ever.',
+    'أهلاً بك! دليلك جاهز': 'Welcome! Your Guide Is Ready',
+    'أرسلنا نسخة إلى بريدك الإلكتروني، ويمكنك تحميل الملف الآن مباشرة:': 'We sent a copy to your email, and you can download the PDF right now:',
+    'تحميل الدليل (PDF)': 'Download Guide (PDF)',
+    'مكتبة الموارد': 'Resource Library',
+    'روابط': 'Links That',
+    'تنفعك': 'Actually',
+    'فعلاً': 'Help',
+    'كل ما تحتاجه في مكان واحد: الدليل، وحساباتي، وقناة تواصل مباشرة معي.': 'Everything you need in one place: the guide, my channels, and direct contact.',
+    'جاهز تستعيد ساعتين من يومك؟': 'Ready to Reclaim 2 Hours of Your Day?',
+    'ابدأ بالدليل المجاني اليوم وطبّق أول برومبت على شغلك غداً. تدير معهداً أو مدرسة؟ اطلب ورشة لفريقك. وعندك سؤال أو استفسار؟ راسلني واتساب مباشرة.': 'Start with the free guide today and test your first prompt tomorrow. Running an institute? Book a team workshop or message me on WhatsApp.',
     'تحدث معي على واتساب': 'Chat on WhatsApp',
+    'اطلب ورشة لمعهدك': 'Book a Workshop',
+    'روابط سريعة': 'Quick Links',
+    'تواصل ومتابعة': 'Connect & Follow',
     'كيف أستطيع مساعدتك؟': 'How can I help?',
     '© 2026 نواف البوسطة — جميع الحقوق محفوظة': '© 2026 Nawaf Albosta — All rights reserved',
     'سياسة الخصوصية': 'Privacy Policy',
@@ -27,7 +115,6 @@
     'الروابط': 'Links',
     'تعلّم مجاناً': 'Learn Free',
     'واتساب': 'WhatsApp',
-    'المقالات والأدلة': 'Articles & Guides',
     'مركز المحتوى والمقالات': 'Content & Articles Hub',
     'مقالات وأدلة عملية عن توظيف الذكاء الاصطناعي في الشغل اليومي للمعلمين، المسوّقين، وصنّاع المحتوى.': 'Practical articles and guides on applying AI in daily work for teachers, marketers, and creators.',
     'حمّل دليل ٥ برومبتات مجاني': 'Download 5 Free Prompts Guide',
@@ -37,13 +124,31 @@
     'الكاتب': 'Author',
     'عني ←': 'About me →',
     'نسخ الرابط': 'Copy Link',
-    'كل المقالات والأدلة': 'All Articles & Guides',
+    'قصتي ورسالتي': 'My Story & Mission',
     'أهلاً، أنا نواف البوسطة': "Hi, I'm Nawaf Albosta",
+    'مدرّب ذكاء اصطناعي من سوريا، أساعد المعلمين والمسوّقين وصنّاع المحتوى وأصحاب المشاريع على توظيف الذكاء الاصطناعي في عملهم اليومي ببساطة — بالعربية، ومن الهاتف.': 'AI trainer from Syria helping teachers, marketers, creators, and founders apply AI practically in daily work — in Arabic, and from mobile.',
+    'لماذا بدأت؟': 'Why I Started',
+    'التحدي الذي أركز على حله': 'The Problem I Solve',
+    'أين وصلنا اليوم؟': 'Where We Are Today',
+    'ابدأ بالدليل المجاني': 'Start with Free Guide',
+    'Media Kit · للشركات والمعاهد والبراندات': 'Media Kit · For Companies, Institutes & Brands',
+    'نعمل مع المعاهد التعليمية، الشركات، والعلامات التجارية على تقديم محتوى تقني مؤثر، ورشات تطبيقية للفرق، وحلول أتمتة ذكية.': 'We partner with educational institutes, companies, and brands on impactful tech content, team workshops, and smart workflow automation.',
+    'طلب تعاون أو تدريب مؤسسي': 'Request Partnership or Team Training',
+    'إرسال طلب التعاون': 'Send Partnership Request',
+    'التواصل والحجز': 'Contact & Booking',
     'تواصل معي مباشرة': 'Contact Me Directly',
     'نموذج التواصل والحجز': 'Contact & Booking Form',
     'إرسال الرسالة': 'Send Message',
-    'إرسال طلب التعاون': 'Send Partnership Request',
-    'ابدأ بالدليل المجاني': 'Start with Free Guide'
+    'محادثة واتساب مباشرة': 'Direct WhatsApp Chat',
+    'تواصل مباشر عبر واتساب': 'Direct WhatsApp Contact',
+    'الموقع الكامل': 'Full Website',
+    'إنستغرام': 'Instagram',
+    'فيسبوك': 'Facebook',
+    'اسمك الكريم': 'Your name',
+    'ابحث في المقالات والأدلة…': 'Search articles & guides…',
+    'تصفّح البرامج التدريبية': 'Browse Workshops',
+    'أتمتة الشركات': 'Business Automation',
+    'تدريب المعاهد': 'Institute Training'
   };
 
   var reverseDict = {};
@@ -59,20 +164,32 @@
     if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
   }
 
+  function translateTextValue(val, toEn) {
+    var trimmed = val.replace(/\s+/g, ' ').trim();
+    if (!trimmed) return null;
+    var target = toEn ? dict[trimmed] : reverseDict[trimmed];
+    return target || null;
+  }
+
   function translateNodeText(node, toEn) {
     if (node.nodeType === 3) {
-      var raw = node.nodeValue;
-      var trimmed = raw.trim();
-      if (!trimmed) return;
-      var target = toEn ? dict[trimmed] : reverseDict[trimmed];
+      var target = translateTextValue(node.nodeValue, toEn);
       if (target) {
-        node.nodeValue = raw.replace(trimmed, target);
+        var leadSpace = /^\s/.test(node.nodeValue) ? ' ' : '';
+        var trailSpace = /\s$/.test(node.nodeValue) ? ' ' : '';
+        node.nodeValue = leadSpace + target + trailSpace;
       }
       return;
     }
-    if (node.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT)$/.test(node.tagName)) {
-      for (var i = 0; i < node.childNodes.length; i++) {
-        translateNodeText(node.childNodes[i], toEn);
+    if (node.nodeType === 1) {
+      if (node.hasAttribute('placeholder')) {
+        var phTarget = translateTextValue(node.getAttribute('placeholder'), toEn);
+        if (phTarget) node.setAttribute('placeholder', phTarget);
+      }
+      if (!/^(SCRIPT|STYLE)$/.test(node.tagName)) {
+        for (var i = 0; i < node.childNodes.length; i++) {
+          translateNodeText(node.childNodes[i], toEn);
+        }
       }
     }
   }
