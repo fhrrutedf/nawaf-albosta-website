@@ -1,15 +1,5 @@
-const { createHash, timingSafeEqual } = require('node:crypto');
 const { supabaseFetch, getConfig } = require('../lib/supabase');
-
-const digest = value => createHash('sha256').update(value).digest();
-
-function isAuthorized(req) {
-  const expected = process.env.CONTENT_EDITOR_PASSWORD;
-  if (!expected) return false;
-  const auth = req.headers.authorization || '';
-  const password = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-  return auth.startsWith('Bearer ') && timingSafeEqual(digest(password), digest(expected));
-}
+const { verifySession } = require('../lib/auth');
 
 function parseBody(body) {
   if (!body) return {};
@@ -21,8 +11,9 @@ function parseBody(body) {
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (!isAuthorized(req)) {
-    return res.status(401).json({ ok: false, error: 'كلمة المرور غير صحيحة أو غير مفعّلة.' });
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  if (!verifySession(req)) {
+    return res.status(401).json({ ok: false, error: 'غير مصرح. يرجى تسجيل الدخول.' });
   }
   if (!getConfig(true).hasSecret) {
     return res.status(503).json({

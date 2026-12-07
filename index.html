@@ -486,82 +486,17 @@ window.SITE_CONFIG = {
 
   /* ---------- Dashboard ---------- */
   .dash{ background:var(--bg-soft); border-top:1px solid var(--line); }
-  .dash-counters{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:26px; }
-  .dcounter{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; text-align:center; }
-  .dcounter b{ font-family:var(--head); font-size:28px; font-weight:900; color:var(--red); display:block; line-height:1.2; }
-  .dcounter span{ color:var(--muted); font-size:14px; }
-  .sitemap{ display:grid; gap:10px; margin-bottom:30px; }
-  .sm-row{ display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 16px; flex-wrap:wrap; }
-  .sm-row b{ font-size:15.5px; }
-  .sm-row span{ color:var(--muted); font-size:14px; }
-  .badge{ font-size:12.5px; font-weight:700; padding:3px 11px; border-radius:999px; margin-inline-start:auto; white-space:nowrap; }
-  .badge-live{ background:rgba(34,179,88,.14); color:#177245; }
-  .badge-soon{ background:var(--red-soft); color:var(--red-deep); }
-  .dash-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }
-  .dash-tab{
-    background:var(--surface); border:1.5px solid var(--line-strong); color:var(--ink); border-radius:999px;
-    font-family:var(--head); font-weight:800; font-size:15px; padding:9px 20px; cursor:pointer; min-height:46px;
-  }
-  .dash-tab.active{ background:var(--red); border-color:var(--red); color:#fff; }
-  .dash-panel{ display:none; }
-  .dash-panel.active{ display:block; }
-  .dash-form{ background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:26px; display:grid; gap:14px; }
-  .dash-form .row2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  .dash-form label{ display:block; font-weight:700; font-size:14.5px; margin-bottom:6px; }
-  .dash-form input, .dash-form textarea, .dash-form select{
-    width:100%; background:var(--bg); border:1.5px solid var(--line-strong); border-radius:11px;
-    padding:11px 14px; color:var(--ink); font-family:var(--body); font-size:15.5px; min-height:48px;
-  }
-  .dash-form textarea{ min-height:110px; resize:vertical; }
-  .dash-form input:focus, .dash-form textarea:focus{ outline:none; border-color:var(--red); }
-  .dash-list{ display:grid; gap:10px; margin-top:18px; }
-  .ditem{ display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 16px; flex-wrap:wrap; }
-  .ditem b{ font-size:15.5px; }
-  .ditem span{ color:var(--muted); font-size:14px; }
-  .ditem .acts{ margin-inline-start:auto; display:flex; gap:8px; }
-  .mini-btn{
-    background:var(--surface); border:1px solid var(--line-strong); color:var(--ink); border-radius:9px;
-    font-family:var(--body); font-weight:700; font-size:13.5px; padding:6px 13px; cursor:pointer; min-height:38px;
-  }
-  .mini-btn:hover{ border-color:var(--red); color:var(--red); }
-  .mini-btn.danger:hover{ background:var(--red); color:#fff; border-color:var(--red); }
-  .plan-list{ display:grid; gap:10px; }
-  .plan-item{ display:flex; gap:13px; align-items:flex-start; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:15px 17px; }
-  .plan-item .dot{ width:10px; height:10px; border-radius:50%; background:var(--red); flex-shrink:0; margin-top:10px; }
-  .plan-item b{ display:block; font-size:15.5px; }
-  .plan-item span{ color:var(--muted); font-size:14.5px; }
-  .dash-note{ color:var(--faint); font-size:14px; margin-top:16px; line-height:1.8; }
+  
   .status-pill{ font-size:12.5px; font-weight:700; padding:3px 11px; border-radius:999px; background:var(--red-soft); color:var(--red-deep); white-space:nowrap; }
   #dashboard[hidden]{ display:none !important; }
 
-  /* ---------- Dashboard password gate ---------- */
-  .gate{
-    position:fixed; inset:0; z-index:95; display:none; align-items:center; justify-content:center;
-    background:rgba(20,20,20,.55); backdrop-filter:blur(6px); padding:20px;
-  }
-  .gate.open{ display:flex; }
-  .gate-card{
-    position:relative; width:100%; max-width:400px; background:var(--surface);
-    border:1px solid var(--line); border-radius:18px; padding:30px 28px 28px; text-align:start;
-    box-shadow:0 24px 60px rgba(20,20,20,.35);
-  }
-  .gate-card h3{ font-family:var(--head); font-size:22px; font-weight:900; margin-bottom:8px; }
-  .gate-card p{ color:var(--muted); font-size:15px; line-height:1.8; margin-bottom:18px; }
   .gate-x{
     position:absolute; top:12px; inset-inline-end:12px; background:var(--red-soft);
     border:1px solid var(--line-strong); color:var(--ink); border-radius:9px; width:38px; height:38px;
     cursor:pointer; font-size:15px; line-height:1;
   }
   .gate-x:hover{ border-color:var(--red); color:var(--red); }
-  .gate-form{ display:grid; gap:12px; }
-  .gate-pw{
-    width:100%; background:var(--bg); border:1.5px solid var(--line-strong); border-radius:12px;
-    padding:12px 15px; color:var(--ink); font-family:var(--body); font-size:16px; min-height:50px;
-    text-align:left;
-  }
-  .gate-pw:focus{ outline:none; border-color:var(--red); }
-  .gate-card p.gate-err{ color:var(--red-deep); font-size:14px; line-height:1.6; margin:0; display:none; }
-  .gate-card p.gate-err.show{ display:block; }
+  
 
   /* ---------- Registration modal (Tekram Pay) ---------- */
   .reg{
@@ -1057,19 +992,7 @@ window.SITE_CONFIG = {
   </div>
 </div>
 
-<!-- ===== Dashboard password gate (owner only — opened via the secret link) ===== -->
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <div class="gate-card">
-    <button class="gate-x" id="gateClose" type="button" aria-label="إغلاق">✕</button>
-    <h3 id="gateTitle">لوحة التحكم</h3>
-    <p>هذا القسم خاص بصاحب الموقع ولا يظهر للزوار أبداً. أدخل كلمة المرور للمتابعة — الإظهار يعمل في جلستك الحالية فقط، وتحديث الصفحة يعيد إخفاء اللوحة.</p>
-    <form class="gate-form" id="gateForm" novalidate>
-      <input class="gate-pw" id="gatePw" type="password" dir="ltr" autocomplete="current-password" placeholder="كلمة المرور" aria-label="كلمة المرور" />
-      <p class="gate-err" id="gateErr" role="alert">كلمة المرور غير صحيحة</p>
-      <button class="btn btn-red" id="gateSubmit" type="submit" style="justify-self:start;">دخول</button>
-    </form>
-  </div>
-</div>
+
 
 <script>
 (function(){
@@ -1352,357 +1275,31 @@ window.SITE_CONFIG = {
   };
   var BASE_ARTICLES = 4;
 
-  function $(id){ return document.getElementById(id); }
-  function esc(s){ var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
-
-  function updateCounters(){
-    $("cArticles").textContent = BASE_ARTICLES + state.articles.length;
-    $("cVideos").textContent = state.videos.length;
-    $("cResources").textContent = state.resources.length;
-    $("cIdeas").textContent = state.ideas.filter(function(i){ return i.status === 0; }).length;
+  /* ---------- Public Resource Library ---------- */
+  var rGrid = document.getElementById("resourceGrid");
+  if (rGrid) {
+    var resItems = [
+      { name: "دليل البرومبتات المجاني (PDF)", desc: "٥ برومبتات جاهزة للنسخ في شغلك اليومي فوراً.", link: "#guide", kind: "داخلي" },
+      { name: "حساب إنستغرام — noaf.ai@", desc: "مقاطع يومية قصيرة عن الذكاء الاصطناعي بالعربية.", link: "https://www.instagram.com/noaf.ai/", kind: "خارجي" },
+      { name: "تواصل واتساب مباشر", desc: "للاستفسارات السريعة والتدريب الخاص.", link: "https://wa.me/963985323170", kind: "خارجي" }
+    ];
+    rGrid.innerHTML = resItems.map(function(r){
+      var ext = r.link.indexOf("http") === 0;
+      return "<a class=\"res-card\" href=\"" + r.link + "\"" + (ext ? " target=\"_blank\" rel=\"noopener\"" : "") + "><span class=\"kind\">" + r.kind + "</span><b>" + r.name + "</b><span>" + r.desc + "</span></a>";
+    }).join("");
   }
-
-  /* ---------- Tabs ---------- */
-  var tabs = document.querySelectorAll(".dash-tab");
-  tabs.forEach(function(t){
-    t.addEventListener("click", function(){
-      tabs.forEach(function(x){ x.classList.remove("active"); });
-      t.classList.add("active");
-      document.querySelectorAll(".dash-panel").forEach(function(p){ p.classList.remove("active"); });
-      $("panel-" + t.getAttribute("data-tab")).classList.add("active");
-    });
-  });
-
-  /* ---------- Articles ---------- */
-  function openReader(cat, title, dateStr, bodyHtml){
-    $("readerCat").textContent = cat;
-    $("readerTitle").textContent = title;
-    $("readerDate").textContent = dateStr;
-    $("readerTime").textContent = "بقلم نواف البوسطة";
-    $("readerContent").innerHTML = bodyHtml;
-    var r = $("reader");
-    r.classList.add("open"); r.scrollTop = 0;
-    document.body.style.overflow = "hidden";
-  }
-  function renderArticles(){
-    var grid = $("articleGrid");
-    grid.querySelectorAll("[data-dash-article]").forEach(function(n){ n.remove(); });
-    state.articles.forEach(function(a, idx){
-      var btn = document.createElement("button");
-      btn.type = "button"; btn.className = "art";
-      btn.setAttribute("data-dash-article", idx);
-      btn.innerHTML = '<span class="cat"></span><h3></h3><p></p><span class="meta"><span class="d">جديد — أُضيف من لوحة التحكم</span><span class="read">اقرأ المقال</span></span>';
-      btn.querySelector(".cat").textContent = a.cat || "جديد";
-      btn.querySelector("h3").textContent = a.title;
-      btn.querySelector("p").textContent = a.excerpt;
-      btn.addEventListener("click", function(){
-        var html = a.body.split(/\n\s*\n/).map(function(p){ return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
-        openReader(a.cat || "جديد", a.title, "أُضيف من لوحة التحكم", html);
-      });
-      grid.appendChild(btn);
-    });
-    var list = $("dashArticleList");
-    list.innerHTML = "";
-    state.articles.forEach(function(a, idx){
-      var row = document.createElement("div");
-      row.className = "ditem";
-      row.innerHTML = "<b></b><span></span><span class='acts'><button class='mini-btn danger' type='button'>حذف</button></span>";
-      row.querySelector("b").textContent = a.title;
-      row.querySelector("span").textContent = a.cat || "";
-      row.querySelector("button").addEventListener("click", function(){
-        state.articles.splice(idx, 1); renderArticles(); updateCounters();
-      });
-      list.appendChild(row);
-    });
-    if (!state.articles.length) list.innerHTML = "<p class='dash-note'>لا مقالات مضافة بعد — المقالات الأربعة الأساسية موجودة في الموقع، وما تضيفه هنا ينضم إليها فوراً.</p>";
-  }
-  $("addArticleForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var title = $("aTitle").value.trim(), cat = $("aCat").value.trim(),
-        excerpt = $("aExcerpt").value.trim(), body = $("aBody").value.trim();
-    if (title.length < 3 || body.length < 10) { $("aTitle").focus(); return; }
-    state.articles.unshift({ title: title, cat: cat, excerpt: excerpt || body.slice(0, 110) + "…", body: body });
-    e.target.reset(); renderArticles(); updateCounters();
-    window.location.hash = "#/marketers";
-    setTimeout(function(){ document.getElementById("articles").scrollIntoView({ behavior: "smooth" }); }, 80);
-  });
-
-  /* ---------- Videos ---------- */
-  function renderVideos(){
-    var grid = $("videoGrid");
-    grid.innerHTML = "";
-    $("videoArea").style.display = state.videos.length ? "block" : "none";
-    state.videos.forEach(function(v){
-      var a = document.createElement("a");
-      a.className = "vid"; a.href = v.link; a.target = "_blank"; a.rel = "noopener";
-      a.innerHTML = '<span class="kw"></span><h3></h3><span class="go">شاهد الفيديو ←</span>';
-      a.querySelector(".kw").textContent = "الكلمة: " + v.keyword;
-      a.querySelector("h3").textContent = v.title;
-      grid.appendChild(a);
-    });
-    var list = $("dashVideoList");
-    list.innerHTML = "";
-    state.videos.forEach(function(v, idx){
-      var row = document.createElement("div");
-      row.className = "ditem";
-      row.innerHTML = "<b></b><span></span><span class='acts'><button class='mini-btn danger' type='button'>حذف</button></span>";
-      row.querySelector("b").textContent = v.title;
-      row.querySelector("span").textContent = "الكلمة: " + v.keyword;
-      row.querySelector("button").addEventListener("click", function(){
-        state.videos.splice(idx, 1); renderVideos(); updateCounters();
-      });
-      list.appendChild(row);
-    });
-    if (!state.videos.length) list.innerHTML = "<p class='dash-note'>لا فيديوهات مضافة بعد — أضف أحدث فيديو نشرته وسيظهر في قسم «أحدث الفيديوهات» بالموقع.</p>";
-  }
-  $("addVideoForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var title = $("vTitle").value.trim(), keyword = $("vKeyword").value.trim(), link = $("vLink").value.trim();
-    if (title.length < 3 || !/^https?:\/\//.test(link)) { $("vTitle").focus(); return; }
-    state.videos.unshift({ title: title, keyword: keyword || "—", link: link });
-    e.target.reset(); renderVideos(); updateCounters();
-  });
-
-  /* ---------- Resources ---------- */
-  function renderResources(){
-    var grid = $("resourceGrid");
-    grid.innerHTML = "";
-    state.resources.forEach(function(r){
-      var a = document.createElement("a");
-      a.className = "res"; a.href = r.link;
-      if (/^https?:/.test(r.link)) { a.target = "_blank"; a.rel = "noopener"; }
-      a.innerHTML = "<h3></h3><p></p><span class='go'>افتح المورد ←</span>";
-      a.querySelector("h3").textContent = r.name;
-      a.querySelector("p").textContent = r.desc;
-      grid.appendChild(a);
-    });
-    var list = $("dashResourceList");
-    list.innerHTML = "";
-    state.resources.forEach(function(r, idx){
-      var row = document.createElement("div");
-      row.className = "ditem";
-      row.innerHTML = "<b></b><span></span><span class='acts'><button class='mini-btn danger' type='button'>حذف</button></span>";
-      row.querySelector("b").textContent = r.name;
-      row.querySelector("span").textContent = r.link;
-      row.querySelector("button").addEventListener("click", function(){
-        state.resources.splice(idx, 1); renderResources(); updateCounters();
-      });
-      list.appendChild(row);
-    });
-  }
-  $("addResourceForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var name = $("rName").value.trim(), link = $("rLink").value.trim(), desc = $("rDesc").value.trim();
-    if (name.length < 3 || !link) { $("rName").focus(); return; }
-    state.resources.push({ name: name, desc: desc, link: link });
-    e.target.reset(); renderResources(); updateCounters();
-  });
-
-  /* ---------- Ideas ---------- */
-  var STATUS = ["بانتظار التصوير", "تم التصوير", "نُشر"];
-  function renderIdeas(){
-    var list = $("dashIdeaList");
-    list.innerHTML = "";
-    state.ideas.forEach(function(it, idx){
-      var row = document.createElement("div");
-      row.className = "ditem";
-      row.innerHTML = "<b></b><span></span><span class='status-pill'></span><span class='acts'><button class='mini-btn adv' type='button'>تقديم الحالة</button><button class='mini-btn danger' type='button'>حذف</button></span>";
-      row.querySelector("b").textContent = it.title;
-      row.querySelectorAll("span")[0].textContent = it.keyword ? "الكلمة: " + it.keyword : "";
-      row.querySelector(".status-pill").textContent = STATUS[it.status];
-      row.querySelector(".adv").addEventListener("click", function(){
-        it.status = (it.status + 1) % 3; renderIdeas(); updateCounters();
-      });
-      row.querySelector(".danger").addEventListener("click", function(){
-        state.ideas.splice(idx, 1); renderIdeas(); updateCounters();
-      });
-      list.appendChild(row);
-    });
-    if (!state.ideas.length) list.innerHTML = "<p class='dash-note'>لا أفكار محفوظة بعد — كل فكرة تخطر لك أثناء التصفح سجّلها هنا بدل أن تضيع.</p>";
-  }
-  $("addIdeaForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var title = $("iTitle").value.trim(), keyword = $("iKeyword").value.trim();
-    if (title.length < 3) { $("iTitle").focus(); return; }
-    state.ideas.unshift({ title: title, keyword: keyword, status: 0 });
-    e.target.reset(); renderIdeas(); updateCounters();
-  });
-
-  /* ---------- Settings ---------- */
-  $("settingsForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var oldWa = state.settings.whatsapp;
-    var newWa = $("sWhatsapp").value.trim().replace(/[^0-9]/g, "");
-    var newIg = $("sInstagram").value.trim();
-    if (newWa.length >= 9 && newWa !== oldWa) {
-      document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
-        a.href = a.href.replace("wa.me/" + oldWa, "wa.me/" + newWa);
-      });
-      state.settings.whatsapp = newWa;
-      SITE.whatsapp = newWa;
-    }
-    var newEmail = $("sEmail").value.trim();
-    if (newEmail === "" || /.+@.+\..+/.test(newEmail)) {
-      state.settings.email = newEmail;
-      SITE.email = newEmail;
-    }
-    if (/^https?:\/\//.test(newIg) && newIg !== state.settings.instagram) {
-      document.querySelectorAll('a[href="' + state.settings.instagram + '"]').forEach(function(a){ a.href = newIg; });
-      state.settings.instagram = newIg;
-    }
-    var newFb = $("sFacebook").value.trim();
-    if (/^https?:\/\//.test(newFb) && state.settings.facebook && newFb !== state.settings.facebook) {
-      document.querySelectorAll('a[href="' + state.settings.facebook + '"]').forEach(function(a){ a.href = newFb; });
-      state.settings.facebook = newFb;
-    }
-    var newMn = $("sManasa").value.trim();
-    if (/^https?:\/\//.test(newMn) && state.settings.manasa && newMn !== state.settings.manasa) {
-      document.querySelectorAll('a[href="' + state.settings.manasa + '"]').forEach(function(a){ a.href = newMn; });
-      state.settings.manasa = newMn;
-    }
-    var btn = e.target.querySelector("button[type=submit]");
-    var old = btn.textContent; btn.textContent = "تم التطبيق ✓";
-    setTimeout(function(){ btn.textContent = old; }, 2000);
-  });
-
-  /* ---------- Export / Import ---------- */
-  $("exportBtn").addEventListener("click", function(){
-    var data = JSON.stringify(state, null, 2);
-    var blob = new Blob([data], { type: "application/json" });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url; a.download = "noaf-site-data.json";
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-  });
-  $("importFile").addEventListener("change", function(e){
-    var f = e.target.files[0];
-    if (!f) return;
-    var reader = new FileReader();
-    reader.onload = function(){
-      try {
-        var d = JSON.parse(reader.result);
-        if (d.articles) state.articles = d.articles;
-        if (d.videos) state.videos = d.videos;
-        if (d.resources && d.resources.length) state.resources = d.resources;
-        if (d.ideas) state.ideas = d.ideas;
-        if (d.settings) {
-          state.settings = d.settings;
-          $("sWhatsapp").value = d.settings.whatsapp || "";
-          if ($("sEmail")) $("sEmail").value = d.settings.email || "";
-          $("sInstagram").value = d.settings.instagram || "";
-          if ($("sFacebook")) $("sFacebook").value = d.settings.facebook || "";
-          if ($("sManasa")) $("sManasa").value = d.settings.manasa || "";
-          if (d.settings.whatsapp) SITE.whatsapp = d.settings.whatsapp;
-          SITE.email = d.settings.email || "";
-        }
-        renderArticles(); renderVideos(); renderResources(); renderIdeas(); updateCounters();
-      } catch(err) { /* ملف غير صالح — تُركت البيانات كما هي */ }
-      e.target.value = "";
-    };
-    reader.readAsText(f);
-  });
-
-  /* ---------- Init ---------- */
-  renderArticles(); renderVideos(); renderResources(); renderIdeas(); updateCounters();
-})();
-</script>
-
-<script>
-(function(){
-  "use strict";
-
-  /* ================= Dashboard gate (owner only) =================
-     اللوحة مخفية تماماً عن الزوار: لا زر ولا رابط ظاهر لها في الصفحة.
-     الدخول عبر الرابط السرّي فقط — ‎#admin-nawaf في نهاية الرابط
-     أو ‎?admin=nawaf — ثم إدخال كلمة المرور. التحقق بتجزئة PBKDF2
-     (SHA-256، 100000 دورة، ملح ثابت) وكلمة المرور نفسها غير مكتوبة
-     نصاً في الكود. الإظهار يسري على الجلسة الحالية فقط — تحديث
-     الصفحة يعيد إخفاء اللوحة. */
-  var dash = document.getElementById("dashboard");
-  var gate = document.getElementById("gate");
-  var form = document.getElementById("gateForm");
-  var pwInput = document.getElementById("gatePw");
-  var err = document.getElementById("gateErr");
-  var unlocked = false;
-
-  var SALT = "nawaf-albosta-admin-v1";
-  var ITERATIONS = 100000;
-  var EXPECTED = "c9b46595270b8ee2c3bd105eb121534f8105f4aeb990cb69da059e95919414e9";
-
-  function openGate(){
-    if (unlocked) { dash.scrollIntoView({ behavior: "smooth" }); return; }
-    gate.classList.add("open");
-    document.body.style.overflow = "hidden";
-    setTimeout(function(){ pwInput.focus(); }, 40);
-  }
-  function closeGate(){
-    gate.classList.remove("open");
-    document.body.style.overflow = "";
-    err.classList.remove("show");
-    pwInput.value = "";
-  }
-  function unlock(){
-    unlocked = true;
-    closeGate();
-    dash.hidden = false;
-    dash.scrollIntoView({ behavior: "smooth" });
-  }
-  function hexOf(buf){
-    var bytes = new Uint8Array(buf), out = "", i;
-    for (i = 0; i < bytes.length; i++) out += ("0" + bytes[i].toString(16)).slice(-2);
-    return out;
-  }
-  function checkPassword(pw){
-    var enc = new TextEncoder();
-    return crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"])
-      .then(function(key){
-        return crypto.subtle.deriveBits(
-          { name: "PBKDF2", salt: enc.encode(SALT), iterations: ITERATIONS, hash: "SHA-256" },
-          key, 256);
-      })
-      .then(function(bits){ return hexOf(bits) === EXPECTED; });
-  }
-
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    err.classList.remove("show");
-    checkPassword(pwInput.value).then(function(ok){
-      if (ok) { unlock(); }
-      else {
-        err.classList.add("show");
-        pwInput.value = "";
-        pwInput.focus();
-      }
-    });
-  });
-  document.getElementById("gateClose").addEventListener("click", closeGate);
-  gate.addEventListener("click", function(e){ if (e.target === gate) closeGate(); });
-  document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && gate.classList.contains("open")) closeGate();
-  });
-
-  /* فتح نافذة كلمة المرور من الرابط السرّي فقط */
-  function secretLink(){
-    if (window.location.hash === "#admin-nawaf") return true;
-    try { return new URLSearchParams(window.location.search).get("admin") === "nawaf"; }
-    catch (e) { return /[?&]admin=nawaf(&|$)/.test(window.location.search); }
-  }
-  if (secretLink()) openGate();
-  window.addEventListener("hashchange", function(){ if (secretLink()) openGate(); });
 })();
 </script>
 <script>
 (function(){
   "use strict";
-
   /* ============ Hash router — internal pages ============
      Routes: #/ (home), #/teachers, #/marketers, #/entrepreneurs,
      #/courses, #/programs, #/thank-you (صفحة الشكر بعد الدفع — ليست
      في شريط التنقل؛ تصلها بوابة Tekram عبر return_url مع ?order_id=).
      Plain #anchors keep working: the router activates the page that
      contains the target, then scrolls to it.
-     #admin-nawaf belongs to the dashboard gate and is left alone. */
+     */
   var ROUTES = {
     "/": "home",
     "/teachers": "teachers",
@@ -1753,7 +1350,6 @@ window.SITE_CONFIG = {
   }
   function handle(){
     var h = window.location.hash || "";
-    if (h === "#admin-nawaf") return;
     if (h.indexOf("#/") === 0){
       var rest = h.slice(1);
       var qIdx = rest.indexOf("?");

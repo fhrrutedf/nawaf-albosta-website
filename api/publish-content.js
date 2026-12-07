@@ -1,8 +1,7 @@
-const { createHash, timingSafeEqual } = require('node:crypto');
 const { supabaseFetch, getConfig } = require('../lib/supabase');
 const { dispatchAutomation } = require('../lib/automation');
+const { verifySession, getAdminPassword } = require('../lib/auth');
 
-const digest = value => createHash('sha256').update(value).digest();
 const githubUrl = 'https://api.github.com/repos/fhrrutedf/nawaf-albosta-website/contents/learn/content.json';
 
 function parseBody(body) {
@@ -141,19 +140,17 @@ async function syncToGitHub(method, payload) {
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   if (!['POST', 'PUT', 'DELETE'].includes(req.method)) {
     return res.status(405).json({ error: 'طريقة الطلب غير مدعومة.' });
   }
 
-  const { CONTENT_EDITOR_PASSWORD, CONTENT_GITHUB_TOKEN } = process.env;
-  if (!CONTENT_EDITOR_PASSWORD || (!CONTENT_GITHUB_TOKEN && !getConfig(true).hasSecret)) {
-    return res.status(503).json({ error: 'أضف CONTENT_EDITOR_PASSWORD و(SUPABASE_SECRET_KEY أو CONTENT_GITHUB_TOKEN) في Vercel.' });
+  if (!getAdminPassword() || (!process.env.CONTENT_GITHUB_TOKEN && !getConfig(true).hasSecret)) {
+    return res.status(503).json({ error: 'أضف ADMIN_PASSWORD و(SUPABASE_SECRET_KEY أو CONTENT_GITHUB_TOKEN) في Vercel.' });
   }
 
-  const auth = req.headers.authorization || '';
-  const password = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-  if (!auth.startsWith('Bearer ') || !timingSafeEqual(digest(password), digest(CONTENT_EDITOR_PASSWORD))) {
-    return res.status(401).json({ error: 'كلمة مرور النشر غير صحيحة.' });
+  if (!verifySession(req)) {
+    return res.status(401).json({ error: 'غير مصرح. يرجى تسجيل الدخول.' });
   }
 
   const payload = parseBody(req.body);

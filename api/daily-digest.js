@@ -1,17 +1,15 @@
 const { createHash, timingSafeEqual } = require('node:crypto');
 const { supabaseFetch, getConfig } = require('../lib/supabase');
 const { sendTelegram } = require('../lib/automation');
+const { verifySession } = require('../lib/auth');
 
 const digest = value => createHash('sha256').update(value).digest();
 
 function isAuthorized(req) {
+  if (verifySession(req)) return true;
   const auth = req.headers.authorization || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-
   if (process.env.CRON_SECRET && auth.startsWith('Bearer ') && timingSafeEqual(digest(token), digest(process.env.CRON_SECRET))) {
-    return true;
-  }
-  if (process.env.CONTENT_EDITOR_PASSWORD && auth.startsWith('Bearer ') && timingSafeEqual(digest(token), digest(process.env.CONTENT_EDITOR_PASSWORD))) {
     return true;
   }
   return Boolean(req.headers['x-vercel-cron']);
@@ -19,6 +17,7 @@ function isAuthorized(req) {
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   if (!['GET', 'POST'].includes(req.method)) return res.status(405).json({ ok: false });
   if (!isAuthorized(req)) return res.status(401).json({ ok: false, error: 'غير مصرح.' });
   if (!getConfig(true).hasSecret) {

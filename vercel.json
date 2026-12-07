@@ -3,6 +3,18 @@
   "outputDirectory": ".",
   "rewrites": [
     {
+      "source": "/admin",
+      "destination": "/api/admin-gate"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/api/admin-gate"
+    },
+    {
+      "source": "/admin/index.html",
+      "destination": "/api/admin-gate"
+    },
+    {
       "source": "/institutes",
       "destination": "/api/content-page?kind=institutes"
     },
@@ -129,6 +141,20 @@
     {
       "source": "/sitemap.xml",
       "destination": "/api/content-page?kind=sitemap"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/learn/editor.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     }
   ],
   "crons": [

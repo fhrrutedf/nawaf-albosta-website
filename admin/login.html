@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<title>تسجيل الدخول — لوحة التحكم | نواف البوسطة</title>
+<link rel="stylesheet" href="/campaign/style.css">
+<style>
+body { min-height: 100vh; display: grid; place-items: center; background: var(--bg-soft); padding: 20px; }
+.login-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 30px; box-shadow: 0 18px 46px rgba(20, 20, 20, 0.08); }
+.login-card h1 { font-size: 1.6rem; margin: 10px 0 6px; }
+.err { color: var(--red-deep); font-weight: 700; font-size: 14px; min-height: 20px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main class="login-card" style="padding:30px;">
+  <a class="brand" href="/"><span class="brand-mark">ن</span><span class="brand-text"><b>نواف البوسطة</b><span>لوحة الإدارة</span></span></a>
+  <h1>تسجيل الدخول</h1>
+  <p style="font-size:15px;">أدخل كلمة مرور الإدارة للمتابعة إلى لوحة التحكم.</p>
+  <form id="loginForm">
+    <label for="pw">كلمة المرور</label>
+    <input id="pw" name="password" type="password" dir="ltr" autocomplete="current-password" required autofocus>
+    <button type="submit" id="btn" style="width:100%;">دخول</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</main>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var btn = document.getElementById('btn');
+  var err = document.getElementById('err');
+  var pw = document.getElementById('pw').value;
+  err.textContent = '';
+  btn.disabled = true;
+  try {
+    var res = await fetch('/api/login', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: pw })
+    });
+    var data = await res.json().catch(function () { return {}; });
+    if (!res.ok || !data.ok) {
+      err.textContent = data.error || 'فشل تسجيل الدخول.';
+      btn.disabled = false;
+      return;
+    }
+    window.location.replace('/admin');
+  } catch (ex) {
+    err.textContent = 'تعذّر الاتصال بالخادم.';
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
