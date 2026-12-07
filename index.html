@@ -1794,24 +1794,32 @@ window.SITE_CONFIG = {
     window.open(url, "_blank", "noopener");
     wsDone();
   });
-  document.getElementById("wMailBtn").addEventListener("click", function(){
-    if (!SITE.email) {
-      wsShowErr("لم يُضف بريد إلكتروني لاستقبال الطلبات بعد — أرسل طلبك عبر واتساب، أو أضف البريد في إعدادات الموقع (SITE_CONFIG).");
-      return;
-    }
+  document.getElementById("wMailBtn").addEventListener("click", async function(){
+    var btn = this;
     var d = wsData();
     if (!wsValidate(d)) return;
-    wsPersist(d, "email");
-    window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "workshop_request", channel: "email" });
-    var url = "mailto:" + SITE.email +
-      "?subject=" + encodeURIComponent("طلب ورشة — " + d.org) +
-      "&body=" + encodeURIComponent(wsMessage(d));
-    var ma = document.createElement("a");
-    ma.href = url;
-    document.body.appendChild(ma);
-    ma.click();
-    document.body.removeChild(ma);
-    wsDone();
+    btn.disabled = true;
+    try {
+      var res = await fetch("/api/workshop-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          organization_name: d.org,
+          teachers_count: d.teachers ? Number(d.teachers) : null,
+          city: d.city,
+          phone: d.whatsapp,
+          notes: d.email ? ("Email: " + d.email) : "",
+          channel: "email"
+        })
+      });
+      if (!res.ok) throw new Error("Failed");
+      window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "workshop_request", channel: "email" });
+      wsDone();
+    } catch (err) {
+      wsShowErr("تعذّر إرسال الطلب حالياً. جرّب الإرسال عبر واتساب أو أعد المحاولة.");
+    } finally {
+      btn.disabled = false;
+    }
   });
   document.getElementById("wsAgain").addEventListener("click", function(){
     wsForm.reset();
