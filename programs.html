@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBJLWZSD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البرامج التدريبية — ورشات المعاهد والمدارس | نواف البوسطة</title>
+<meta name="description" content="ورشة عملية مدتها 90 دقيقة لفريق معهدك أو مدرستك: تحضير الدروس بالذكاء الاصطناعي من الهاتف.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="canonical" href="https://nawaf-albosta-website.vercel.app/programs">
+<link rel="stylesheet" href="/campaign/style.css">
+<script src="/assets/site-prefs.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><span class="brand-mark">ن</span><span class="brand-text"><b>نواف البوسطة</b><span>مدرّب ذكاء اصطناعي</span></span></a>
+<nav aria-label="التنقّل الرئيسي"><a href="/learn/">المحتوى</a><a href="/courses/">الكورسات</a><a href="/about">عني</a><a href="/work-with-me">التعاون والشركات</a><a href="/contact">تواصل معي</a></nav>
+</div></header>
+
+<main class="wide">
+  <div class="page-intro">
+    <span class="kicker">للمعاهد والمدارس</span>
+    <h1>ورشات ٩٠ دقيقة لفريق معهدك</h1>
+    <p>ورشة عملية مركّزة على مهارة واحدة بعمق: تحضير الدروس بالذكاء الاصطناعي — يطبّقها كل معلّم على درسه الحقيقي من هاتفه.</p>
+  </div>
+
+  <div class="article-layout">
+    <article>
+      <h2>ماذا تشمل الورشة؟</h2>
+      <ul class="check-list">
+        <li>٩٠ دقيقة مركّزة: أغلب الوقت تطبيق عملي بأيدي المعلمين</li>
+        <li>مهارة واحدة بعمق: بناء خطة درس منظمة بأهداف ونشاط وتقويم</li>
+        <li>تطبيق مباشر على دروس ومناهج معهدك الفعلية</li>
+        <li>من الهاتف فقط — لا حاسوب ولا خبرة تقنية مطلوبة</li>
+      </ul>
+    </article>
+
+    <form id="progForm">
+      <h2 style="margin-top:0;">طلب ورشة للمعهد</h2>
+      <label for="wOrg">اسم الجهة (المعهد / المدرسة)</label>
+      <input id="wOrg" name="organization_name" required minlength="2" maxlength="150" placeholder="مثال: معهد النور التعليمي">
+      <label for="wTeachers">عدد المعلمين</label>
+      <input id="wTeachers" name="teachers_count" type="number" min="1" placeholder="15">
+      <label for="wCity">المدينة</label>
+      <input id="wCity" name="city" maxlength="80" placeholder="حمص">
+      <label for="wPhone">رقم واتساب للتواصل</label>
+      <input id="wPhone" name="phone" required maxlength="40" placeholder="09xxxxxxxx">
+      <button type="submit" id="wBtn">إرسال الطلب</button>
+      <p id="wStatus" role="status" style="margin-top:12px;font-weight:700;"></p>
+    </form>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+<span>© 2026 نواف البوسطة — جميع الحقوق محفوظة</span>
+<span><a href="/privacy.html">سياسة الخصوصية</a> · <a href="/terms.html">شروط الاستخدام</a> · <a href="/links">الروابط</a></span>
+</div></footer>
+<script>
+document.getElementById('progForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, btn = document.getElementById('wBtn'), st = document.getElementById('wStatus');
+  btn.disabled = true; st.textContent = 'جاري إرسال الطلب…';
+  try {
+    const res = await fetch('/api/workshop-request', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ organization_name: f.organization_name.value.trim(), teachers_count: f.teachers_count.value ? Number(f.teachers_count.value) : null, city: f.city.value.trim(), phone: f.phone.value.trim(), channel: 'email' })
+    });
+    if (!res.ok) throw Error();
+    st.textContent = 'تم استلام طلبك بنجاح! سأتواصل معك قريباً لتثبيت موعد الورشة.';
+    f.reset();
+  } catch { st.textContent = 'تعذّر الإرسال حالياً. جرّب التواصل عبر واتساب.'; }
+  finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>

@@ -43,6 +43,30 @@
       "destination": "/api/content-page?kind=courses"
     },
     {
+      "source": "/courses/ai-for-teachers",
+      "destination": "/courses/ai-for-teachers.html"
+    },
+    {
+      "source": "/courses/ai-for-teachers/",
+      "destination": "/courses/ai-for-teachers.html"
+    },
+    {
+      "source": "/tracks/marketers",
+      "destination": "/tracks/marketers.html"
+    },
+    {
+      "source": "/tracks/marketers/",
+      "destination": "/tracks/marketers.html"
+    },
+    {
+      "source": "/programs",
+      "destination": "/programs.html"
+    },
+    {
+      "source": "/programs/",
+      "destination": "/programs.html"
+    },
+    {
       "source": "/courses/:slug([a-z0-9-]+)",
       "destination": "/api/content-page?kind=detail&slug=:slug"
     },

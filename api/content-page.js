@@ -74,7 +74,7 @@ module.exports = async function handler(req, res) {
   }
 
   if (kind === 'sitemap') {
-    const staticUrls = ['/', '/about', '/work-with-me', '/contact', '/links/', '/learn/', '/blog/', '/courses/', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
+    const staticUrls = ['/', '/about', '/work-with-me', '/contact', '/programs', '/links/', '/learn/', '/blog/', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
     const staticXml = staticUrls.map(path => `<url><loc>${origin}${path}</loc></url>`);
     const dynamicXml = entries.map(item => `<url><loc>${origin}${item.path}</loc>${item.updated_at || item.date ? `<lastmod>${item.updated_at || item.date}</lastmod>` : ''}</url>`);
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
