@@ -1801,6 +1801,8 @@ window.SITE_CONFIG = {
     }
     var d = wsData();
     if (!wsValidate(d)) return;
+    wsPersist(d, "email");
+    window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "workshop_request", channel: "email" });
     var url = "mailto:" + SITE.email +
       "?subject=" + encodeURIComponent("طلب ورشة — " + d.org) +
       "&body=" + encodeURIComponent(wsMessage(d));
