@@ -13,7 +13,18 @@ module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
 
-  const { organization_name, teachers_count, city = '', contact_name = '', phone = '', notes = '', channel = 'web' } = parseBody(req.body);
+  const {
+    organization_name,
+    teachers_count,
+    city = '',
+    contact_name = '',
+    service_type = 'تدريب معلمين',
+    team_size = '',
+    phone = '',
+    notes = '',
+    channel = 'web'
+  } = parseBody(req.body);
+
   if (typeof organization_name !== 'string' || organization_name.trim().length < 2 || organization_name.length > 150) {
     return res.status(400).json({ ok: false, error: 'اسم الجهة مطلوب.' });
   }
@@ -25,11 +36,14 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'عدد المعلمين غير صالح.' });
   }
 
+  const allowedServices = ['تدريب معلمين', 'تدريب شركة', 'أتمتة', 'استشارة'];
   const record = {
     organization_name: organization_name.trim(),
     teachers_count: count,
     city: String(city).trim().slice(0, 80),
-    contact_name: String(contact_name).trim().slice(0, 100),
+    contact_name: String(contact_name).trim().slice(0, 120),
+    service_type: allowedServices.includes(service_type) ? service_type : 'تدريب معلمين',
+    team_size: String(team_size).trim().slice(0, 60),
     phone: String(phone).trim().slice(0, 40),
     notes: String(notes).trim().slice(0, 1000),
     channel: ['whatsapp', 'email', 'web'].includes(channel) ? channel : 'web'

@@ -451,9 +451,11 @@ function makeStatusSelect(table, id, current, options) {
   sel.style.fontSize = '13px';
   options.forEach(opt => {
     const o = document.createElement('option');
-    o.value = opt;
-    o.textContent = opt;
-    if (opt === current) o.selected = true;
+    const val = typeof opt === 'object' ? opt.value : opt;
+    const lbl = typeof opt === 'object' ? opt.label : opt;
+    o.value = val;
+    o.textContent = lbl;
+    if (val === current) o.selected = true;
     sel.append(o);
   });
   sel.addEventListener('change', async () => {
@@ -468,6 +470,52 @@ function makeStatusSelect(table, id, current, options) {
   });
   return sel;
 }
+
+function addCaseRow(c = {}) {
+  const box = document.querySelector('#caseStudiesBuilder');
+  if (!box) return;
+  const row = document.createElement('div');
+  row.className = 'cb-box cb-case';
+  const t = document.createElement('input');
+  t.placeholder = 'عنوان المثال (مثال: أتمتة تقارير شركة ...)';
+  t.value = c.title || '';
+  t.className = 'cs-title';
+  const b = document.createElement('textarea');
+  b.rows = 2; b.placeholder = 'قبل: المشكلة التي كانت موجودة...';
+  b.value = c.before || '';
+  b.className = 'cs-before';
+  const a = document.createElement('textarea');
+  a.rows = 2; a.placeholder = 'بعد: النتيجة بعد الأتمتة أو التدريب...';
+  a.value = c.after || '';
+  a.className = 'cs-after';
+  const del = document.createElement('button');
+  del.type = 'button'; del.className = 'danger'; del.textContent = 'حذف المثال';
+  del.style.cssText = 'margin:0;padding:5px 10px;font-size:12px;justify-self:start;';
+  del.addEventListener('click', () => row.remove());
+  row.append(t, b, a, del);
+  box.append(row);
+}
+
+document.querySelector('#addCaseBtn')?.addEventListener('click', () => addCaseRow());
+
+document.querySelector('#b2bSettingsForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const password = form.elements.password.value;
+  if (!password) { crmStatus.textContent = 'أدخل كلمة المرور في النموذج أعلاه أولاً.'; return; }
+  const institutes_pdf_url = document.querySelector('#b2bPdfUrl')?.value.trim() || '';
+  const case_studies = Array.from(document.querySelectorAll('.cb-case')).map(r => ({
+    title: r.querySelector('.cs-title').value.trim(),
+    before: r.querySelector('.cs-before').value.trim(),
+    after: r.querySelector('.cs-after').value.trim()
+  })).filter(c => c.title && c.before && c.after);
+  crmStatus.textContent = 'جاري حفظ إعدادات B2B…';
+  const res = await fetch('/api/admin-data', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + password },
+    body: JSON.stringify({ institutes_pdf_url, case_studies })
+  });
+  crmStatus.textContent = res.ok ? 'تم حفظ إعدادات صفحات B2B بنجاح.' : 'تعذّر حفظ الإعدادات.';
+});
 
 function renderCrm(data) {
   const leadsBox = document.querySelector('#crmLeads');
@@ -489,14 +537,28 @@ function renderCrm(data) {
     leadsBox.append(card);
   });
 
-  wsBox.innerHTML = data.workshops.length ? '' : '<p>لا توجد طلبات ورشات بعد.</p>';
+  wsBox.innerHTML = data.workshops.length ? '' : '<p>لا توجد طلبات شركات أو معاهد بعد.</p>';
   data.workshops.forEach(item => {
     const card = document.createElement('div');
     card.className = 'content-item';
-    card.innerHTML = `<span class="badge">${esc(item.city || 'بدون مدينة')} · ${esc(item.teachers_count || '—')} معلّم</span><h3>${esc(item.organization_name)}</h3><p>${esc(item.phone)} ${esc(item.notes)}</p>`;
-    card.append(makeStatusSelect('workshop_requests', item.id, item.status, ['new', 'contacted', 'scheduled', 'completed', 'cancelled']));
+    card.innerHTML = `<span class="badge">${esc(item.service_type || 'تدريب')} · فريق: ${esc(item.team_size || item.teachers_count || '—')}</span><h3>${esc(item.organization_name)}</h3><p>${esc(item.contact_name ? item.contact_name + ' · ' : '')}${esc(item.phone)} ${esc(item.city)} ${esc(item.notes)}</p>`;
+    card.append(makeStatusSelect('workshop_requests', item.id, item.status, [
+      { value: 'new', label: 'جديد' },
+      { value: 'contacted', label: 'تم التواصل' },
+      { value: 'closed', label: 'تم الإغلاق' }
+    ]));
     wsBox.append(card);
   });
+
+  if (data.b2b_config) {
+    const pdfIn = document.querySelector('#b2bPdfUrl');
+    if (pdfIn) pdfIn.value = data.b2b_config.institutes_pdf_url || '';
+    const csBox = document.querySelector('#caseStudiesBuilder');
+    if (csBox) {
+      csBox.innerHTML = '';
+      (data.b2b_config.case_studies || []).forEach(c => addCaseRow(c));
+    }
+  }
 
   ordBox.innerHTML = data.orders.length ? '' : '<p>لا توجد طلبات كورسات بعد.</p>';
   data.orders.forEach(item => {

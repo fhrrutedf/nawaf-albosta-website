@@ -34,18 +34,21 @@ module.exports = async function handler(req, res) {
 
   if (req.method === 'GET') {
     try {
-      const [leadsRes, workshopsRes, ordersRes, eventsRes] = await Promise.all([
+      const [leadsRes, workshopsRes, ordersRes, eventsRes, settingsRes] = await Promise.all([
         supabaseFetch('leads?select=*&order=created_at.desc&limit=50', { useSecret: true }),
         supabaseFetch('workshop_requests?select=*&order=created_at.desc&limit=50', { useSecret: true }),
         supabaseFetch('course_orders?select=*&order=created_at.desc&limit=50', { useSecret: true }),
-        supabaseFetch('automation_events?select=id,event_type,entity_table,entity_id,webhook_status,created_at&order=created_at.desc&limit=30', { useSecret: true })
+        supabaseFetch('automation_events?select=id,event_type,entity_table,entity_id,webhook_status,created_at&order=created_at.desc&limit=30', { useSecret: true }),
+        supabaseFetch('site_settings?select=value&key=eq.b2b_config', { useSecret: true })
       ]);
+      const b2bConfig = Array.isArray(settingsRes.data) && settingsRes.data[0]?.value ? settingsRes.data[0].value : {};
       return res.status(200).json({
         ok: true,
         leads: Array.isArray(leadsRes.data) ? leadsRes.data : [],
         workshops: Array.isArray(workshopsRes.data) ? workshopsRes.data : [],
         orders: Array.isArray(ordersRes.data) ? ordersRes.data : [],
-        events: Array.isArray(eventsRes.data) ? eventsRes.data : []
+        events: Array.isArray(eventsRes.data) ? eventsRes.data : [],
+        b2b_config: b2bConfig
       });
     } catch {
       return res.status(502).json({ ok: false, error: 'تعذّر جلب البيانات من Supabase.' });
@@ -56,7 +59,7 @@ module.exports = async function handler(req, res) {
     const { table, id, status } = parseBody(req.body);
     const allowed = {
       leads: ['new', 'contacted', 'qualified', 'archived'],
-      workshop_requests: ['new', 'contacted', 'scheduled', 'completed', 'cancelled']
+      workshop_requests: ['new', 'contacted', 'scheduled', 'completed', 'cancelled', 'closed']
     };
     if (!allowed[table] || !Number.isInteger(Number(id)) || !allowed[table].includes(status)) {
       return res.status(400).json({ ok: false, error: 'بيانات التحديث غير صالحة.' });
@@ -68,6 +71,29 @@ module.exports = async function handler(req, res) {
     });
     if (!upd.ok) return res.status(502).json({ ok: false, error: 'تعذّر تحديث الحالة.' });
     return res.status(200).json({ ok: true });
+  }
+
+  if (req.method === 'PUT') {
+    const { institutes_pdf_url = '', case_studies = [] } = parseBody(req.body);
+    const cleanStudies = Array.isArray(case_studies)
+      ? case_studies.filter(c => c && c.title && c.before && c.after).slice(0, 12).map(c => ({
+          title: String(c.title).trim().slice(0, 180),
+          before: String(c.before).trim().slice(0, 500),
+          after: String(c.after).trim().slice(0, 500)
+        }))
+      : [];
+    const value = {
+      institutes_pdf_url: String(institutes_pdf_url).trim().slice(0, 1000),
+      case_studies: cleanStudies
+    };
+    const save = await supabaseFetch('site_settings?on_conflict=key', {
+      method: 'POST',
+      useSecret: true,
+      headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
+      body: { key: 'b2b_config', value, updated_at: new Date().toISOString() }
+    });
+    if (!save.ok) return res.status(502).json({ ok: false, error: 'تعذّر حفظ إعدادات B2B.' });
+    return res.status(200).json({ ok: true, b2b_config: value });
   }
 
   return res.status(405).json({ ok: false });

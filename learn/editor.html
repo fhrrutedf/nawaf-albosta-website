@@ -416,15 +416,31 @@
     </div>
     <p id="crmStatus" role="status" style="font-weight:700;"></p>
     <div class="quick-links" id="crmTabs">
-      <button type="button" class="crm-tab" data-panel="crmLeads" style="margin:0;padding:8px 14px;font-size:14px;">العملاء المحتملون (<span id="cntLeads">0</span>)</button>
-      <button type="button" class="secondary crm-tab" data-panel="crmWorkshops" style="margin:0;padding:8px 14px;font-size:14px;">طلبات الورشات (<span id="cntWorkshops">0</span>)</button>
+      <button type="button" class="crm-tab" data-panel="crmWorkshops" style="margin:0;padding:8px 14px;font-size:14px;">طلبات الشركات والمعاهد (<span id="cntWorkshops">0</span>)</button>
+      <button type="button" class="secondary crm-tab" data-panel="crmLeads" style="margin:0;padding:8px 14px;font-size:14px;">المسجلون في الدليل (<span id="cntLeads">0</span>)</button>
       <button type="button" class="secondary crm-tab" data-panel="crmOrders" style="margin:0;padding:8px 14px;font-size:14px;">طلبات الكورسات (<span id="cntOrders">0</span>)</button>
       <button type="button" class="secondary crm-tab" data-panel="crmEvents" style="margin:0;padding:8px 14px;font-size:14px;">سجل الأتمتة (<span id="cntEvents">0</span>)</button>
+      <button type="button" class="secondary crm-tab" data-panel="crmB2BSettings" style="margin:0;padding:8px 14px;font-size:14px;">إعدادات صفحات B2B</button>
     </div>
-    <div id="crmLeads" class="content-list crm-panel"></div>
-    <div id="crmWorkshops" class="content-list crm-panel" hidden></div>
+    <div id="crmWorkshops" class="content-list crm-panel"></div>
+    <div id="crmLeads" class="content-list crm-panel" hidden></div>
     <div id="crmOrders" class="content-list crm-panel" hidden></div>
     <div id="crmEvents" class="content-list crm-panel" hidden></div>
+    <div id="crmB2BSettings" class="crm-panel" hidden>
+      <form id="b2bSettingsForm">
+        <h3 style="margin-top:0;">ملف المعاهد التعريفي وأمثلة الشركات</h3>
+        <label for="b2bPdfUrl">رابط الملف التعريفي للمعاهد (PDF — HTTPS أو /assets/...)</label>
+        <input id="b2bPdfUrl" dir="ltr" placeholder="/assets/ai-prompts-guide.pdf">
+        <div style="margin-top:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="font-family:var(--head);font-size:15px;">أمثلة قبل وبعد (Case Studies لصفحة /companies)</strong>
+            <button type="button" id="addCaseBtn" class="secondary" style="margin:0;padding:6px 12px;font-size:13px;">+ إضافة مثال</button>
+          </div>
+          <div id="caseStudiesBuilder" style="display:grid;gap:10px;margin-top:8px;"></div>
+        </div>
+        <button type="submit" id="saveB2BBtn">حفظ إعدادات B2B</button>
+      </form>
+    </div>
   </section>
 </main>
 

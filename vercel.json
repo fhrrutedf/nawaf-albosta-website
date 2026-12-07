@@ -3,6 +3,22 @@
   "outputDirectory": ".",
   "rewrites": [
     {
+      "source": "/institutes",
+      "destination": "/api/content-page?kind=institutes"
+    },
+    {
+      "source": "/institutes/",
+      "destination": "/api/content-page?kind=institutes"
+    },
+    {
+      "source": "/companies",
+      "destination": "/api/content-page?kind=companies"
+    },
+    {
+      "source": "/companies/",
+      "destination": "/api/content-page?kind=companies"
+    },
+    {
       "source": "/learn",
       "destination": "/api/content-page?kind=listing"
     },

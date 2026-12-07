@@ -1,7 +1,15 @@
 const fallback = require('../learn/content.json');
-const { detail, listing, withPaths, cards, page, origin, renderLlmsTxt } = require('../lib/content-render');
+const { detail, listing, withPaths, cards, page, origin, renderLlmsTxt, renderInstitutesPage, renderCompaniesPage } = require('../lib/content-render');
 const { supabaseFetch } = require('../lib/supabase');
 const source = 'https://api.github.com/repos/fhrrutedf/nawaf-albosta-website/contents/learn/content.json';
+
+async function readB2BConfig() {
+  try {
+    const res = await supabaseFetch('site_settings?select=value&key=eq.b2b_config', { timeoutMs: 3000 });
+    if (res.ok && Array.isArray(res.data) && res.data[0]?.value) return res.data[0].value;
+  } catch {}
+  return {};
+}
 
 async function readFromSupabase() {
   try {
@@ -73,8 +81,20 @@ module.exports = async function handler(req, res) {
     return res.status(200).send(renderLlmsTxt(entries));
   }
 
+  if (kind === 'institutes') {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    const b2bConfig = await readB2BConfig();
+    return res.status(200).send(renderInstitutesPage(b2bConfig));
+  }
+
+  if (kind === 'companies') {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    const b2bConfig = await readB2BConfig();
+    return res.status(200).send(renderCompaniesPage(b2bConfig));
+  }
+
   if (kind === 'sitemap') {
-    const staticUrls = ['/', '/about', '/work-with-me', '/contact', '/programs', '/links/', '/learn/', '/blog/', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
+    const staticUrls = ['/', '/institutes', '/companies', '/about', '/work-with-me', '/contact', '/programs', '/links/', '/learn/', '/blog/', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
     const staticXml = staticUrls.map(path => `<url><loc>${origin}${path}</loc></url>`);
     const dynamicXml = entries.map(item => `<url><loc>${origin}${item.path}</loc>${item.updated_at || item.date ? `<lastmod>${item.updated_at || item.date}</lastmod>` : ''}</url>`);
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
