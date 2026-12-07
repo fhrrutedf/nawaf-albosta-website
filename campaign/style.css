@@ -360,3 +360,58 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   color: var(--faint);
 }
 .hub-card-foot a { font-weight: 800; color: var(--red-deep); }
+
+/* Article Detail 2-Column Layout with Sticky Sidebar */
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 28px;
+  align-items: start;
+}
+.article-header { margin-bottom: 22px; }
+.article-header h1 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); margin-bottom: 12px; }
+.article-lead { font-size: 18px; color: var(--muted); line-height: 1.75; margin-bottom: 12px; }
+.article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: var(--faint); }
+.article-sidebar {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.side-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 4px 18px rgba(20, 20, 20, 0.03);
+}
+.side-card h3 { font-size: 15px; margin: 0 0 12px; color: var(--muted); }
+.share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink) !important;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 0;
+  text-decoration: none !important;
+}
+.share-btn:hover { border-color: var(--red); color: var(--red-deep) !important; background: var(--red-soft); }
+.toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.toc-list a { font-size: 14px; color: var(--ink); font-weight: 600; }
+.toc-list a:hover { color: var(--red); }
+.author-mini { display: flex; gap: 12px; align-items: center; }
+.author-mini img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
+.author-mini b { display: block; font-family: var(--head); font-size: 15.5px; color: var(--ink); }
+.author-mini p { font-size: 13px; margin: 4px 0 6px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .article-layout { grid-template-columns: 1fr; }
+  .article-sidebar { position: static; }
+}
