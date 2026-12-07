@@ -207,6 +207,7 @@ function renderCrm(data) {
 document.querySelectorAll('.crm-tab').forEach(btn => {
   btn.addEventListener('click', () => {
     const target = btn.getAttribute('data-panel');
+    document.querySelectorAll('.crm-tab').forEach(b => b.classList.toggle('secondary', b !== btn));
     document.querySelectorAll('.crm-panel').forEach(p => { p.hidden = p.id !== target; });
   });
 });
