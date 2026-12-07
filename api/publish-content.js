@@ -60,7 +60,13 @@ async function syncToGitHub(method, payload) {
     headers,
     signal: AbortSignal.timeout(8000)
   });
-  if (!current.ok) return { ok: false, status: current.status };
+  if (!current.ok) {
+    return {
+      ok: false,
+      status: 502,
+      error: `تعذّرت قراءة ملف المقالات من GitHub (${current.status}). تحقّق من صلاحية CONTENT_GITHUB_TOKEN وفرع ${CONTENT_BRANCH}.`
+    };
+  }
 
   const file = await current.json();
   const entries = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
@@ -96,7 +102,16 @@ async function syncToGitHub(method, payload) {
       content: Buffer.from(JSON.stringify(entries, null, 2) + '\n', 'utf8').toString('base64')
     })
   });
-  return { ok: write.ok, status: write.status };
+  if (!write.ok) {
+    return {
+      ok: false,
+      status: write.status === 409 ? 409 : 502,
+      error: write.status === 409
+        ? 'تغيّر المحتوى أثناء النشر. اضغط نشر مرة ثانية.'
+        : `GitHub رفض حفظ المقال (${write.status}). تحقّق من صلاحية Contents: Read and write في CONTENT_GITHUB_TOKEN، أو أضف SUPABASE_SECRET_KEY في Vercel.`
+    };
+  }
+  return { ok: true, status: write.status };
 }
 
 module.exports = async (req, res) => {
@@ -140,7 +155,8 @@ module.exports = async (req, res) => {
       return res.status(503).json({ error: 'لا يوجد مزود تخزين مفعّل.' });
     }
     if (!dbResult.ok && !ghResult.ok) {
-      return res.status(ghResult.status || 502).json({ error: ghResult.error || 'تعذّر حفظ المحتوى.' });
+      const msg = ghResult.error || (dbResult.data && dbResult.data.message) || `تعذّر حفظ المحتوى (DB: ${dbResult.status || 'skipped'}, GH: ${ghResult.status || 'skipped'}).`;
+      return res.status(ghResult.status || dbResult.status || 502).json({ error: msg });
     }
 
     if (req.method === 'POST' && dbResult.ok) {
