@@ -18,6 +18,101 @@ function sanitizeFaqs(raw) {
     .map(item => ({ q: item.q.trim().slice(0, 300), a: item.a.trim().slice(0, 1500) }));
 }
 
+const githubUrl = 'https://api.github.com/repos/fhrrutedf/nawaf-albosta-website/contents/learn/content.json';
+
+// Shape of one entry in the bundled fallback (learn/content.json) — identical
+// to the mapping in api/content-page.js so the fallback renders exactly like
+// the Supabase copy, with all SEO fields.
+function toFallbackEntry(source) {
+  const row = source || {};
+  const enData = row.en_data && typeof row.en_data === 'object' ? row.en_data
+    : (row.en_title ? { title: String(row.en_title).trim(), description: String(row.en_description || '').trim(), body: String(row.en_body || '').trim() } : {});
+  return {
+    type: row.type || 'article',
+    slug: row.slug || '',
+    title: String(row.title || '').trim(),
+    description: String(row.description || '').trim(),
+    body: row.body || '',
+    link: row.link || '',
+    cover_image: row.cover_image || '',
+    cover_alt: row.cover_alt || '',
+    og_image: row.og_image || '',
+    meta_title: row.meta_title || '',
+    meta_description: row.meta_description || '',
+    tldr: row.tldr || '',
+    faqs: sanitizeFaqs(row.faqs),
+    price: row.price || '',
+    course_data: row.course_data && typeof row.course_data === 'object' ? row.course_data : {},
+    en_data: enData,
+    date: (row.published_at || '').slice(0, 10) || new Date().toISOString().slice(0, 10),
+    updated_at: row.updated_at ? String(row.updated_at).slice(0, 10) : ((row.published_at || '').slice(0, 10) || '')
+  };
+}
+
+// Best-effort refresh of the bundled fallback after a successful Supabase
+// write. Never throws and never fails the publish: on any problem it returns
+// { ok: false } so the caller can warn instead of failing.
+async function syncToGitHub(method, source, slug) {
+  const { CONTENT_GITHUB_TOKEN, CONTENT_BRANCH = 'main' } = process.env;
+  if (!CONTENT_GITHUB_TOKEN) return { skipped: true };
+  const headers = {
+    Authorization: `Bearer ${CONTENT_GITHUB_TOKEN}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+  try {
+    const current = await fetch(githubUrl + '?ref=' + encodeURIComponent(CONTENT_BRANCH), {
+      headers,
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!current.ok) {
+      return { ok: false, error: `تعذّرت قراءة ملف المقالات من GitHub (${current.status}). تحقّق من CONTENT_GITHUB_TOKEN.` };
+    }
+    const file = await current.json();
+    const entries = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
+    const existingIndex = entries.findIndex(entry => entry.slug === slug);
+    let commitMessage = '';
+    if (method === 'POST') {
+      if (existingIndex !== -1) return { ok: false, error: 'المادة موجودة أصلاً في النسخة الاحتياطية.' };
+      entries.unshift(toFallbackEntry(source));
+      commitMessage = `Publish content: ${slug}`;
+    } else if (method === 'PUT') {
+      const entry = toFallbackEntry(source);
+      if (existingIndex === -1) entries.unshift(entry);
+      else entries[existingIndex] = { ...entries[existingIndex], ...entry };
+      commitMessage = `Update content: ${slug}`;
+    } else if (method === 'DELETE') {
+      if (existingIndex === -1) return { ok: true };
+      entries.splice(existingIndex, 1);
+      commitMessage = `Delete content: ${slug}`;
+    } else {
+      return { ok: false, error: 'طريقة غير مدعومة.' };
+    }
+    const write = await fetch(githubUrl, {
+      method: 'PUT',
+      headers,
+      signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({
+        branch: CONTENT_BRANCH,
+        sha: file.sha,
+        message: commitMessage,
+        content: Buffer.from(JSON.stringify(entries, null, 2) + '\n', 'utf8').toString('base64')
+      })
+    });
+    if (!write.ok) {
+      return {
+        ok: false,
+        error: write.status === 409
+          ? 'تغيّر المحتوى أثناء النشر. ستُحدَّث النسخة الاحتياطية عند النشر التالي.'
+          : `GitHub رفض حفظ النسخة الاحتياطية (${write.status}). تحقّق من صلاحية CONTENT_GITHUB_TOKEN.`
+      };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, error: 'تعذّر الاتصال بـ GitHub أثناء تحديث النسخة الاحتياطية.' };
+  }
+}
+
 async function syncToSupabase(method, payload) {
   if (!getConfig(true).hasSecret) return { skipped: true };
   const {
@@ -128,13 +223,29 @@ module.exports = async (req, res) => {
       return res.status(404).json({ error: 'المادة المطلوب تعديلها غير موجودة.' });
     }
 
+    const saved = Array.isArray(dbResult.data) ? dbResult.data[0] : null;
     if (req.method === 'POST' && dbResult.ok) {
-      const saved = Array.isArray(dbResult.data) ? dbResult.data[0] : payload;
-      await dispatchAutomation('content.published', 'contents', saved).catch(() => console.error('Content notification failed'));
+      await dispatchAutomation('content.published', 'contents', saved || payload).catch(() => console.error('Content notification failed'));
+    }
+
+    // Refresh the bundled fallback (learn/content.json) so it never drifts
+    // from Supabase again. Best-effort only: a GitHub failure warns, it
+    // never fails a publish that already succeeded in Supabase.
+    let githubSync = 'skipped';
+    let githubWarning = '';
+    try {
+      const gh = await syncToGitHub(req.method, saved || payload, slug);
+      githubSync = gh.ok ? 'ok' : (gh.skipped ? 'skipped' : 'failed');
+      githubWarning = gh.ok || gh.skipped ? '' : (gh.error || 'تعذّر تحديث النسخة الاحتياطية على GitHub.');
+      if (!gh.ok) console.error('GitHub fallback sync failed', { method: req.method, slug, skipped: Boolean(gh.skipped), error: gh.error });
+    } catch (error) {
+      githubSync = 'failed';
+      githubWarning = 'تعذّر تحديث النسخة الاحتياطية على GitHub.';
+      console.error('GitHub fallback sync failed', { method: req.method, slug, error: String(error && error.message || error) });
     }
 
     const publicPath = type === 'article' ? `/blog/${slug}` : type === 'course' ? `/courses/${slug}` : `/learn/${slug}/`;
-    return res.status(req.method === 'POST' ? 201 : 200).json({ ok: true, path: publicPath });
+    return res.status(req.method === 'POST' ? 201 : 200).json({ ok: true, path: publicPath, githubSync, ...(githubWarning ? { githubWarning } : {}) });
   } catch {
     return res.status(502).json({ error: 'تعذّر إكمال الاتصال أثناء الحفظ.' });
   }

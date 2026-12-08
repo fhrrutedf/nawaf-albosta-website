@@ -637,6 +637,9 @@ form.addEventListener('submit', async event => {
     const data = await response.json();
     if (!response.ok) throw Error(data.error || 'تعذّر الحفظ.');
     statusEl.textContent = editingSlug ? 'تم تحديث المادة بنجاح.' : 'تم نشر المادة وحفظها بنجاح.';
+    if (data.githubSync && data.githubSync !== 'ok') {
+      statusEl.textContent += ' تنبيه: ' + (data.githubWarning || 'لم تتحدّث النسخة الاحتياطية على GitHub.');
+    }
     if (/^\/(?:learn|blog|courses)\/[a-z0-9-]+\/?$/.test(data.path || '')) {
       result.href = data.path;
       result.hidden = false;
