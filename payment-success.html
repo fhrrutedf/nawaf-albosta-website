@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<title>تم تأكيد الدفع بنجاح | نواف البوسطة</title>
+<link rel="stylesheet" href="/campaign/style.css">
+<script src="/assets/site-prefs.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><span class="brand-mark">ن</span><span class="brand-text"><b>نواف البوسطة</b><span>تدريب وأتمتة AI</span></span></a>
+<nav aria-label="التنقّل الرئيسي"><a href="/institutes">للمعاهد والمدارس</a><a href="/companies">للشركات والأتمتة</a><a href="/courses">الكورسات</a><a href="/blog">المحتوى</a><a href="/about">عني</a></nav>
+</div></header>
+
+<main>
+  <article style="text-align:center;">
+    <span class="kicker">مبروك التسجيل</span>
+    <h1>تم تأكيد الدفع بنجاح</h1>
+    <p>شكراً لاشتراكك في كورس «الذكاء الاصطناعي للمعلمين». اكتمل طلبك، وخطوة واحدة تفصلك عن بدء التعلّم.</p>
+    <div class="price-box" style="justify-content:center;gap:28px;margin-bottom:20px;">
+      <div><small style="display:block;color:var(--faint);">رقم مرجع الطلب</small><b id="tyOrderId" dir="ltr">—</b></div>
+      <div><small style="display:block;color:var(--faint);">حالة الطلب</small><span class="badge" style="margin:0;">مدفوع ومكتمل</span></div>
+    </div>
+    <ul class="check-list" style="text-align:right;max-width:520px;margin:0 auto 22px;">
+      <li>إضافة فورية إلى مجموعة Telegram الخاصة بالكورس</li>
+      <li>تسليم الحقائب التدريبية الكاملة للكورس</li>
+      <li>ملخصات PDF ومكتبة القوالب والبرومبتات الجاهزة</li>
+    </ul>
+    <a class="button" id="tyWa" href="https://wa.me/963985323170" target="_blank" rel="noopener">تفعيل حسابي واستلام الكورس عبر WhatsApp</a>
+    <p style="font-size:13.5px;margin-top:16px;">ضمان الاسترجاع: يمكنك طلب استرداد كامل خلال 7 أيام من تاريخ الدفع عبر واتساب.</p>
+  </article>
+</main>
+
+<script>
+(function(){
+  var q = new URLSearchParams(window.location.search);
+  var orderId = q.get('order_id') || '—';
+  document.getElementById('tyOrderId').textContent = orderId;
+  var msg = 'مرحباً نواف، أتممت الدفع في كورس الذكاء الاصطناعي للمعلمين.\nرقم الطلب: ' + orderId;
+  document.getElementById('tyWa').href = 'https://wa.me/963985323170?text=' + encodeURIComponent(msg);
+})();
+</script>
+</body>
+</html>

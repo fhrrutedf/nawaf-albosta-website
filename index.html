@@ -685,7 +685,7 @@ window.SITE_CONFIG = {
       <div class="stat"><b>+500</b><span>متدرّب في الورشات والكورسات</span></div>
       <div class="stat"><b>90 دقيقة</b><span>ورشة عملية مركّزة للمعاهد</span></div>
       <div class="stat"><b>100%</b><span>تطبيق عملي بالعربية ومن الهاتف</span></div>
-      <div class="stat"><b>B2B + B2C</b><span>معاهد · شركات · أفراد ومعلمون</span></div>
+      <div class="stat"><b>حلول متكاملة</b><span>معاهد · شركات · أفراد ومعلمون</span></div>
     </div>
   </div>
 
@@ -725,7 +725,7 @@ window.SITE_CONFIG = {
     <div class="wrap">
       <div class="form-card" id="b2b-form">
         <div id="homeB2bWrap">
-          <span class="kicker">تأهيل طلبات المؤسسات</span>
+          <span class="kicker">للمعاهد والشركات</span>
           <h2 style="font-size:clamp(24px,3.6vw,34px);font-weight:900;margin-top:6px;">اطلب عرض سعر أو <span class="red">جلسة تشخيص</span></h2>
           <p class="sub">عبّئ بيانات جهتك ليتم حفظ الطلب في نظامنا ويظهر لك زر إرسال التفاصيل مباشرة إلى واتساب برسالة منسقة.</p>
           <form id="homeB2bForm" novalidate>
@@ -772,6 +772,11 @@ window.SITE_CONFIG = {
           <h3>أتمتة المهام الزراعية</h3>
           <p>تجربة تدريبية في جامعة حمص عن استخدام الأتمتة في شغل المهندسين الزراعيين.</p>
           <a class="btn btn-ghost" href="https://course.manasadigital.com/images/training/agri-automation-01.png">شاهد صورة من التدريب</a>
+        </article>
+        <article class="aud">
+          <h3>أتمتة استقبال العملاء وتقارير المبيعات</h3>
+          <p><b>المشكلة:</b> ضياع طلبات العملاء وتأخر الردود اليدوية.<br><b>الحل:</b> ربط نماذج الموقع بقاعدة بيانات وإيميل فوري.<br><b>النتيجة:</b> استجابة خلال ثوانٍ ومتابعة 100% من الطلبات.</p>
+          <a class="btn btn-ghost" href="/companies">اكتشف أتمتة الشركات</a>
         </article>
       </div>
     </div>
@@ -860,47 +865,6 @@ window.SITE_CONFIG = {
 
   </div>
 
-  <div class="page" id="page-thankyou" data-route="thankyou">
-  <!-- ===== Thank-you — shown after a successful Tekram payment (return_url lands here) ===== -->
-  <div class="page-head">
-    <div class="wrap">
-      <a class="back-link" href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg> العودة إلى الرئيسية</a>
-    </div>
-  </div>
-  <section style="padding-top:0;">
-    <div class="wrap">
-      <div class="course-wrap">
-        <div class="ty-card">
-          <span class="ok"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <h2 class="page-h1">تم تأكيد الدفع بنجاح</h2>
-          <p class="lead">شكراً لاشتراكك في كورس «الذكاء الاصطناعي للمعلمين». اكتمل طلبك، وخطوة واحدة تفصلك عن بدء التعلّم.</p>
-          <div class="ty-order">
-            <div>
-              <span class="lbl">رقم مرجع الطلب</span>
-              <b id="tyOrderId" dir="ltr">—</b>
-            </div>
-            <div>
-              <span class="lbl">حالة الطلب</span>
-              <span class="badge badge-live">مدفوع ومكتمل</span>
-            </div>
-          </div>
-          <div class="ty-steps">
-            <b>التفعيل الفوري — ماذا يحدث بعد إرسال رسالة واتساب؟</b>
-            <div class="gi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>إضافة إلى مجموعة Telegram</b><span>تُضاف فوراً إلى مجموعة Telegram الخاصة بالكورس، حيث تصلك الدروس والمتابعة.</span></div></div>
-            <div class="gi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>تسليم الحقائب التدريبية</b><span>تستلم الحقائب التدريبية الكاملة للكورس مع كل المواد المرافقة.</span></div></div>
-            <div class="gi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>ملخصات PDF والقوالب الجاهزة</b><span>تصلك ملخصات PDF لكل وحدة، ومكتبة القوالب والبرومبتات الجاهزة للاستخدام الفوري في شغلك.</span></div></div>
-          </div>
-          <a class="btn btn-wa" id="tyWa" href="https://wa.me/963985323170" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.2z"/></svg>
-            تفعيل حسابي واستلام الكورس عبر WhatsApp
-          </a>
-          <p class="ty-note">ضمان الاسترجاع: إن لم يناسبك الكورس، يمكنك طلب استرداد كامل خلال 7 أيام من تاريخ الدفع — راسلنا عبر واتساب مع رقم الطلب.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  </div>
-
 </main>
 
 <footer>
@@ -911,7 +875,7 @@ window.SITE_CONFIG = {
           <span class="brand-mark">ن</span>
           <span class="brand-text"><b>نواف البوسطة</b><span>مدرّب ذكاء اصطناعي</span></span>
         </a>
-        <p>أساعد أي شخص — معلماً أو مدير مشاريع أو مسوّقاً أو صانع محتوى — على توظيف الذكاء الاصطناعي عملياً في شغله: وقت أقل في المهام المتكررة، وجودة أعلى في الناتج. من سوريا إلى الخليج، بالعربية، ومن الهاتف.</p>
+        <p>أساعد المعاهد والشركات على تدريب فرقها وأتمتة المهام المتكررة بالذكاء الاصطناعي، وأقدّم مسارات تطبيقية للأفراد بالعربية ومن الهاتف.</p>
       </div>
       <div>
         <h4>روابط سريعة</h4>
@@ -1390,7 +1354,7 @@ window.SITE_CONFIG = {
     desc: "كورس الذكاء الاصطناعي للمعلمين",
     seller: "83d55630-5a52-4c43-92b2-120f67fa5372",
     webhookUrl: "https://course.manasadigital.com/api/webhooks/tekram",
-    thankYou: "https://nawaf-albosta-website.vercel.app/#/thank-you",
+    thankYou: "https://nawaf-albosta-website.vercel.app/payment-success",
     fallbackSite: "https://course.manasadigital.com"
   };
 
