@@ -2,14 +2,91 @@
   "buildCommand": "node build-content.js",
   "outputDirectory": "dist",
   "functions": {
-    "api/campaign-lead.js": { "includeFiles": "lib/{ai-prompts-guide.pdf,campaign-worksheet.html}" },
-    "api/admin-gate.js": { "includeFiles": "lib/admin-dashboard.html" }
+    "api/campaign-lead.js": {
+      "includeFiles": "lib/{ai-prompts-guide.pdf,campaign-worksheet.html}"
+    },
+    "api/admin-gate.js": {
+      "includeFiles": "lib/admin-dashboard.html"
+    }
   },
   "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "nawaf-albosta-website.vercel.app" }], "destination": "https://manasadigital.com/:path*", "permanent": true },
-    { "source": "/en/courses/ai-for-teachers", "destination": "/courses/ai-for-teachers", "permanent": true },
-    { "source": "/favicon.ico", "destination": "/assets/favicon.svg", "permanent": true },
-    { "source": "/learn/editor.html", "destination": "/admin", "permanent": false }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nawaf-albosta-website.vercel.app"
+        }
+      ],
+      "destination": "https://manasadigital.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nawaf-albosta-website.vercel.app"
+        }
+      ],
+      "destination": "https://manasadigital.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/en/courses/ai-for-teachers",
+      "destination": "/courses/ai-for-teachers",
+      "permanent": true
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/assets/favicon.svg",
+      "permanent": true
+    },
+    {
+      "source": "/learn/editor.html",
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
+      "source": "/learn/:slug([a-z0-9-]+)",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/learn/:slug([a-z0-9-]+)/",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/learn/:slug([a-z0-9-]+)",
+      "destination": "/en/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/learn/:slug([a-z0-9-]+)/",
+      "destination": "/en/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/schools",
+      "destination": "/institutes",
+      "permanent": true
+    },
+    {
+      "source": "/schools/",
+      "destination": "/institutes",
+      "permanent": true
+    },
+    {
+      "source": "/en/schools",
+      "destination": "/en/institutes",
+      "permanent": true
+    },
+    {
+      "source": "/en/schools/",
+      "destination": "/en/institutes",
+      "permanent": true
+    }
   ],
   "rewrites": [
     {
@@ -221,21 +298,36 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Content-Security-Policy", "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     },
     {
       "source": "/admin/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     },
     {
       "source": "/learn/editor.html",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     }
   ],
