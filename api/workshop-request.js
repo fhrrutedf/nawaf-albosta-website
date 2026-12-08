@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
 
   if (!(await allowRequest(req, res, 'workshop-request', 8, 600))) return;
 
-  const allowedServices = ['تدريب معلمين', 'تدريب شركة', 'أتمتة', 'استشارة'];
+  const allowedServices = ['تدريب معلمين', 'تدريب شركة', 'أتمتة', 'استشارة', 'ورشة عملية ٩٠ دقيقة', 'برنامج تأهيل الكادر ٤ جلسات'];
   const record = {
     organization_name: organization_name.trim(),
     teachers_count: count,
