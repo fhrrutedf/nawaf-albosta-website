@@ -1,6 +1,9 @@
 {
   "buildCommand": "node build-content.js",
-  "outputDirectory": ".",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/admin-gate.js": { "includeFiles": "lib/admin-dashboard.html" }
+  },
   "rewrites": [
     {
       "source": "/en",
@@ -216,6 +219,13 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
     {
       "source": "/admin/(.*)",
       "headers": [

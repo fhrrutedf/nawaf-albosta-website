@@ -1,63 +1,55 @@
 const { supabaseFetch, getConfig } = require('../lib/supabase');
-const { dispatchAutomation } = require('../lib/automation');
+
+const COURSE_AMOUNT = 22;
+const COURSE_CURRENCY = 'USD';
 
 function parseBody(body) {
-  if (!body) return {};
-  if (typeof body === 'string') {
-    try { return JSON.parse(body); } catch { return {}; }
-  }
-  return body;
+  if (typeof body !== 'string') return body;
+  try { return JSON.parse(body); } catch { return null; }
 }
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
 
-  if (!getConfig(true).hasSecret) {
-    return res.status(202).json({ ok: true, stored: false, message: 'SUPABASE_SECRET_KEY not configured' });
-  }
-
   const payload = parseBody(req.body);
-  const orderId = String(payload.merchant_order_id || payload.order_id || '').trim();
-  if (!orderId || orderId.length > 100) {
-    return res.status(400).json({ ok: false, error: 'Missing merchant_order_id' });
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return res.status(400).json({ ok: false });
+  }
+  const status = payload.status ?? payload.payment_status;
+
+  // The browser may only register a pending checkout. Until the provider
+  // supplies a verifiable callback contract, confirm payment in Tekram
+  // before activation. Never trust a status or amount supplied by a caller.
+  if (status !== 'pending' ||
+      (payload.status !== undefined && payload.status !== 'pending') ||
+      (payload.payment_status !== undefined && payload.payment_status !== 'pending')) {
+    return res.status(403).json({ ok: false, error: 'Payment status requires verification' });
   }
 
-  const rawStatus = String(payload.status || payload.payment_status || 'pending').toLowerCase();
-  const paymentStatus = ['paid', 'success', 'completed'].includes(rawStatus)
-    ? 'paid'
-    : ['failed', 'cancelled', 'expired'].includes(rawStatus)
-      ? 'failed'
-      : rawStatus === 'refunded'
-        ? 'refunded'
-        : 'pending';
-
-  const record = {
-    merchant_order_id: orderId,
-    course_slug: String(payload.course_slug || 'ai-for-teachers').slice(0, 80),
-    amount: Number(payload.amount) || 22,
-    currency: String(payload.currency || 'USD').slice(0, 10),
-    customer_name: String(payload.customer_name || payload.name || '').slice(0, 120),
-    customer_email: String(payload.customer_email || payload.email || '').slice(0, 254),
-    customer_phone: String(payload.customer_phone || payload.phone || '').slice(0, 40),
-    payment_status: paymentStatus,
-    raw_payload: payload
-  };
+  const orderId = payload.merchant_order_id;
+  if (typeof orderId !== 'string' || !/^ORD-\d{13}-[A-Z0-9]{1,6}$/.test(orderId) ||
+      ![COURSE_AMOUNT, String(COURSE_AMOUNT)].includes(payload.amount) ||
+      (payload.currency !== undefined && payload.currency !== COURSE_CURRENCY)) {
+    return res.status(400).json({ ok: false, error: 'Invalid checkout reference, amount or currency' });
+  }
+  if (!getConfig(true).hasSecret) return res.status(503).json({ ok: false });
 
   try {
     const dbRes = await supabaseFetch('course_orders?on_conflict=merchant_order_id', {
       method: 'POST',
       useSecret: true,
-      headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
-      body: record
+      headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+      body: {
+        merchant_order_id: orderId,
+        course_slug: 'ai-for-teachers',
+        amount: COURSE_AMOUNT,
+        currency: COURSE_CURRENCY,
+        payment_status: 'pending'
+      }
     });
     if (!dbRes.ok) return res.status(502).json({ ok: false });
-
-    const saved = Array.isArray(dbRes.data) ? dbRes.data[0] : record;
-    if (paymentStatus === 'paid') {
-      await dispatchAutomation('order.paid', 'course_orders', saved);
-    }
-    return res.status(200).json({ ok: true, status: paymentStatus });
+    return res.status(202).json({ ok: true, accepted: 'pending' });
   } catch {
     return res.status(502).json({ ok: false });
   }

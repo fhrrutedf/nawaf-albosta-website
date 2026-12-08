@@ -1,18 +1,14 @@
 const { createHash, timingSafeEqual } = require('node:crypto');
 const { supabaseFetch, getConfig } = require('../lib/supabase');
 const { sendTelegram } = require('../lib/automation');
-const { verifySession } = require('../lib/auth');
 
 const digest = value => createHash('sha256').update(value).digest();
 
 function isAuthorized(req) {
-  if (verifySession(req)) return true;
-  const auth = req.headers.authorization || '';
-  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-  if (process.env.CRON_SECRET && auth.startsWith('Bearer ') && timingSafeEqual(digest(token), digest(process.env.CRON_SECRET))) {
-    return true;
-  }
-  return Boolean(req.headers['x-vercel-cron']);
+  const secret = process.env.CRON_SECRET;
+  const auth = req.headers.authorization;
+  return Boolean(secret && typeof auth === 'string' && auth.startsWith('Bearer ') &&
+    timingSafeEqual(digest(auth.slice(7)), digest(secret)));
 }
 
 module.exports = async function handler(req, res) {
