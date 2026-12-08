@@ -16,7 +16,7 @@ module.exports = async function handler(req, res) {
   if (req.method === 'GET') return serveGuide(req, res);
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
 
-  const { name, email, role, consent, website, source, campaign } = parseBody(req.body);
+  const { name, email, role, consent, website, source, campaign, lang } = parseBody(req.body);
   const roles = ['مسوّق', 'صاحب مشروع', 'صانع محتوى', 'معلّم', 'أخرى'];
   if (website || typeof name !== 'string' || name.trim().length < 2 || name.length > 100 ||
       typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
@@ -36,7 +36,7 @@ module.exports = async function handler(req, res) {
   };
 
   try {
-    let download = guideUrl(cleanPayload.campaign === 'campaign-guide' ? 'worksheet' : 'prompts');
+    let download = guideUrl((cleanPayload.campaign === 'campaign-guide' ? 'worksheet' : 'prompts') + (lang === 'en' ? '-en' : ''));
     if (!['campaign-guide', 'home-newsletter'].includes(cleanPayload.campaign)) {
       const guide = await supabaseFetch('contents?select=link&type=eq.guide&is_published=eq.true&slug=eq.' + encodeURIComponent(cleanPayload.campaign));
       const link = guide.data?.[0]?.link;
@@ -54,7 +54,7 @@ module.exports = async function handler(req, res) {
     }
 
     const saved = Array.isArray(dbRes.data) ? dbRes.data[0] : cleanPayload;
-    await dispatchAutomation('lead.created', 'leads', saved).catch(() => console.error('Lead notification failed'));
+    await dispatchAutomation('lead.created', 'leads', { ...saved, lang: lang === 'en' ? 'en' : 'ar' }).catch(() => console.error('Lead notification failed'));
     return res.status(200).json({ ok: true, download });
   } catch {
     return res.status(502).json({ ok: false });

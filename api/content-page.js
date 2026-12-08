@@ -2,6 +2,34 @@ const fallback = require('../learn/content.json');
 const { detail, listing, withPaths, cards, page, origin, renderLlmsTxt, renderInstitutesPage, renderCompaniesPage } = require('../lib/content-render');
 const { supabaseFetch, getConfig } = require('../lib/supabase');
 
+const { englishPage } = require('../lib/english-page');
+const { readFile } = require('node:fs/promises');
+const { join } = require('node:path');
+const publicFiles = {
+  "teacher-course": "courses/ai-for-teachers.html",
+  "campaign": "campaign/index.html",
+  "campaign-article": "campaign/article.html",
+  "marketers": "tracks/marketers.html",
+  "programs": "programs.html",
+  "links": "links.html",
+  "work-with-me": "work-with-me.html",
+  "contact": "contact.html",
+  "privacy": "privacy.html",
+  "terms": "terms.html",
+  "payment-success": "payment-success.html"
+};
+
+async function sendPage(res, html, lang) {
+  if (lang !== 'en') return res.status(200).send(html);
+  try {
+    return res.status(200).send(await englishPage(html));
+  } catch {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Retry-After', '60');
+    return res.status(503).send('English translation is temporarily unavailable. Please try again later.');
+  }
+}
+
 async function readB2BConfig() {
   try {
     const res = await supabaseFetch('site_settings?select=value&key=eq.b2b_config', { timeoutMs: 3000, useSecret: true });
@@ -54,6 +82,17 @@ module.exports = async function handler(req, res) {
   if (!['GET', 'HEAD'].includes(req.method)) return res.status(405).end();
   const { kind, slug } = req.query;
   const lang = req.query.lang === 'en' ? 'en' : 'ar';
+  if (kind === 'static' && lang === 'en') {
+    const id = req.query.page;
+    if (typeof id !== 'string' || !Object.hasOwn(publicFiles, id)) return res.status(404).end();
+    const file = publicFiles[id];
+    let html = await readFile(join(process.cwd(), file), 'utf8');
+    html = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
+    if (file.startsWith('campaign/')) html = html.replace('href="style.css"', 'href="/campaign/style.css"').replace('src="lead.js"', 'src="/campaign/lead.js"').replace('href="./?utm_source=article"', 'href="/en/campaign/?utm_source=article"').replace('href="article.html"', 'href="/en/campaign/article"');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, s-maxage=60');
+    return sendPage(res, html, lang);
+  }
   const needsContent = !['institutes', 'companies'].includes(kind);
   const content = needsContent ? await readPublished() : { entries: [], fresh: true };
   if (!content.fresh) {
@@ -78,7 +117,7 @@ module.exports = async function handler(req, res) {
   if (kind === 'institutes') {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     const b2bConfig = await readB2BConfig();
-    return res.status(200).send(renderInstitutesPage(b2bConfig, lang));
+    return sendPage(res, renderInstitutesPage(b2bConfig, lang), lang);
   }
 
   if (kind === 'companies') {
@@ -89,8 +128,8 @@ module.exports = async function handler(req, res) {
     const country = String(req.headers['x-vercel-ip-country'] || '').toUpperCase();
     const cookieHeader = String(req.headers.cookie || '');
     const prefMatch = cookieHeader.match(/(?:^|;\s*)nawaf_lang_pref=(ar|en)/);
-    let compLang = req.query.lang === 'en' ? 'en' : prefMatch ? prefMatch[1] : (gcc.has(country) ? 'en' : 'ar');
-    return res.status(200).send(renderCompaniesPage(b2bConfig, compLang));
+    let compLang = req.query.lang === 'en' ? 'en' : prefMatch ? prefMatch[1] : (gcc.has(country) && process.env.DEEPL_API_KEY ? 'en' : 'ar');
+    return sendPage(res, renderCompaniesPage(b2bConfig, compLang), compLang);
   }
 
   if (kind === 'sitemap') {
@@ -114,12 +153,12 @@ module.exports = async function handler(req, res) {
     const title = lang === 'en' ? 'Courses' : 'الكورسات';
     const desc = lang === 'en' ? 'Practical AI courses by Nawaf Albosta.' : 'كورسات نواف البوسطة في الذكاء الاصطناعي.';
     const path = lang === 'en' ? '/en/courses' : '/courses/';
-    return res.status(200).send(page(title, desc, path, cards(entries, 'course', lang), null, false, '', lang));
+    return sendPage(res, page(title, desc, path, cards(entries, 'course', lang), null, false, '', lang), lang);
   }
-  if (kind === 'listing') return res.status(200).send(listing(entries, lang));
+  if (kind === 'listing') return sendPage(res, listing(entries, lang), lang);
   if (kind === 'detail' && typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     const article = entries.find(item => item.slug === slug);
-    if (article) return res.status(200).send(detail(article, lang));
+    if (article) return sendPage(res, detail(article, lang), lang);
     if (lang === 'en' && withPaths(content.entries).some(item => item.slug === slug)) {
       res.setHeader('Location', withPaths(content.entries).find(item => item.slug === slug).path);
       return res.status(302).end();

@@ -2,13 +2,156 @@
   "buildCommand": "node build-content.js",
   "outputDirectory": "dist",
   "functions": {
-    "api/campaign-lead.js": { "includeFiles": "lib/{ai-prompts-guide.pdf,campaign-worksheet.html}" },
-    "api/admin-gate.js": { "includeFiles": "lib/admin-dashboard.html" }
+    "api/campaign-lead.js": {
+      "includeFiles": "lib/{ai-prompts-guide*.pdf,campaign-worksheet*.html}"
+    },
+    "api/admin-gate.js": {
+      "includeFiles": "lib/admin-dashboard.html"
+    },
+    "api/content-page.js": {
+      "includeFiles": "{courses/ai-for-teachers.html,campaign/index.html,campaign/article.html,tracks/marketers.html,programs.html,links.html,work-with-me.html,contact.html,privacy.html,terms.html,payment-success.html}"
+    }
   },
   "redirects": [
-    { "source": "/learn/editor.html", "destination": "/admin", "permanent": false }
+    {
+      "source": "/learn/editor.html",
+      "destination": "/admin",
+      "permanent": false
+    }
   ],
   "rewrites": [
+    {
+      "source": "/en/courses/ai-for-teachers",
+      "destination": "/api/content-page?kind=static&lang=en&page=teacher-course"
+    },
+    {
+      "source": "/en/courses/ai-for-teachers.html",
+      "destination": "/api/content-page?kind=static&lang=en&page=teacher-course"
+    },
+    {
+      "source": "/en/courses/ai-for-teachers/",
+      "destination": "/api/content-page?kind=static&lang=en&page=teacher-course"
+    },
+    {
+      "source": "/en/campaign",
+      "destination": "/api/content-page?kind=static&lang=en&page=campaign"
+    },
+    {
+      "source": "/en/campaign/index.html",
+      "destination": "/api/content-page?kind=static&lang=en&page=campaign"
+    },
+    {
+      "source": "/en/campaign/",
+      "destination": "/api/content-page?kind=static&lang=en&page=campaign"
+    },
+    {
+      "source": "/en/campaign/article",
+      "destination": "/api/content-page?kind=static&lang=en&page=campaign-article"
+    },
+    {
+      "source": "/en/campaign/article.html",
+      "destination": "/api/content-page?kind=static&lang=en&page=campaign-article"
+    },
+    {
+      "source": "/en/campaign/article/",
+      "destination": "/api/content-page?kind=static&lang=en&page=campaign-article"
+    },
+    {
+      "source": "/en/tracks/marketers",
+      "destination": "/api/content-page?kind=static&lang=en&page=marketers"
+    },
+    {
+      "source": "/en/tracks/marketers.html",
+      "destination": "/api/content-page?kind=static&lang=en&page=marketers"
+    },
+    {
+      "source": "/en/tracks/marketers/",
+      "destination": "/api/content-page?kind=static&lang=en&page=marketers"
+    },
+    {
+      "source": "/en/programs",
+      "destination": "/api/content-page?kind=static&lang=en&page=programs"
+    },
+    {
+      "source": "/en/programs.html",
+      "destination": "/api/content-page?kind=static&lang=en&page=programs"
+    },
+    {
+      "source": "/en/programs/",
+      "destination": "/api/content-page?kind=static&lang=en&page=programs"
+    },
+    {
+      "source": "/en/links",
+      "destination": "/api/content-page?kind=static&lang=en&page=links"
+    },
+    {
+      "source": "/en/links.html",
+      "destination": "/api/content-page?kind=static&lang=en&page=links"
+    },
+    {
+      "source": "/en/links/",
+      "destination": "/api/content-page?kind=static&lang=en&page=links"
+    },
+    {
+      "source": "/en/work-with-me",
+      "destination": "/api/content-page?kind=static&lang=en&page=work-with-me"
+    },
+    {
+      "source": "/en/work-with-me.html",
+      "destination": "/api/content-page?kind=static&lang=en&page=work-with-me"
+    },
+    {
+      "source": "/en/work-with-me/",
+      "destination": "/api/content-page?kind=static&lang=en&page=work-with-me"
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/api/content-page?kind=static&lang=en&page=contact"
+    },
+    {
+      "source": "/en/contact.html",
+      "destination": "/api/content-page?kind=static&lang=en&page=contact"
+    },
+    {
+      "source": "/en/contact/",
+      "destination": "/api/content-page?kind=static&lang=en&page=contact"
+    },
+    {
+      "source": "/en/privacy",
+      "destination": "/api/content-page?kind=static&lang=en&page=privacy"
+    },
+    {
+      "source": "/en/privacy.html",
+      "destination": "/api/content-page?kind=static&lang=en&page=privacy"
+    },
+    {
+      "source": "/en/privacy/",
+      "destination": "/api/content-page?kind=static&lang=en&page=privacy"
+    },
+    {
+      "source": "/en/terms",
+      "destination": "/api/content-page?kind=static&lang=en&page=terms"
+    },
+    {
+      "source": "/en/terms.html",
+      "destination": "/api/content-page?kind=static&lang=en&page=terms"
+    },
+    {
+      "source": "/en/terms/",
+      "destination": "/api/content-page?kind=static&lang=en&page=terms"
+    },
+    {
+      "source": "/en/payment-success",
+      "destination": "/api/content-page?kind=static&lang=en&page=payment-success"
+    },
+    {
+      "source": "/en/payment-success.html",
+      "destination": "/api/content-page?kind=static&lang=en&page=payment-success"
+    },
+    {
+      "source": "/en/payment-success/",
+      "destination": "/api/content-page?kind=static&lang=en&page=payment-success"
+    },
     {
       "source": "/en",
       "destination": "/en/index.html"
@@ -226,21 +369,36 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Content-Security-Policy", "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tekrams.com" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tekrams.com"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     },
     {
       "source": "/admin/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     },
     {
       "source": "/learn/editor.html",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     }
   ],

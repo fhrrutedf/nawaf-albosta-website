@@ -6,6 +6,7 @@ const button = form.querySelector('button');
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
+  data.lang = document.documentElement.lang;
   data.consent = form.elements.consent.checked;
   data.source = new URLSearchParams(location.search).get('utm_source');
   button.disabled = true;

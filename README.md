@@ -16,3 +16,12 @@
 - `CONTENT_BRANCH`: فرع النشر (عادة `main`).
 
 بعد النشر، افتح `/learn/editor.html` لإضافة أو تعديل أو حذف المقالات والأدلة والكورسات مباشرة مع تحديث تلقائي لـ `/learn/` و`/courses/` و`/sitemap.xml`.
+
+### Automatic English content
+
+Set `DEEPL_API_KEY` in the Vercel environment used by the deployment, then redeploy.
+Public English pages translate on first read using DeepL. The server stores completed
+translations in Supabase `site_settings`, keyed by the source text. Editing Arabic text
+produces a new cache key. Existing manual English fields take precedence. Arabic
+publishing does not call the translation service. The included PDF and campaign worksheet
+have English downloads. Externally hosted files and course recordings retain their source language.
