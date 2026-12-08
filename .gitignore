@@ -2,3 +2,5 @@ node_modules/
 robots.txt
 .env
 .env.local
+
+/dist/

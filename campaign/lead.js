@@ -16,7 +16,9 @@ form.addEventListener('submit', async (event) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
-    if (!response.ok || !(await response.json()).ok) throw new Error('Lead not saved');
+    const result = await response.json();
+    if (!response.ok || !result.ok || !result.download) throw new Error('Lead not saved');
+    download.href = result.download;
     statusMessage.textContent = 'تم التسجيل. فيك تحمّل الدليل من الزر بالأسفل.';
     window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'generate_lead', campaign: 'campaign-guide' });
     download.hidden = false;
