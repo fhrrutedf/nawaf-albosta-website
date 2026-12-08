@@ -1,3 +1,4 @@
+const { allowRequest } = require('../lib/request-limit');
 const { supabaseFetch } = require('../lib/supabase');
 const { dispatchAutomation } = require('../lib/automation');
 
@@ -22,10 +23,11 @@ module.exports = async function handler(req, res) {
     team_size = '',
     phone = '',
     notes = '',
-    channel = 'web'
+    channel = 'web',
+    website
   } = parseBody(req.body);
 
-  if (typeof organization_name !== 'string' || organization_name.trim().length < 2 || organization_name.length > 150) {
+  if (website || typeof organization_name !== 'string' || organization_name.trim().length < 2 || organization_name.length > 150) {
     return res.status(400).json({ ok: false, error: 'اسم الجهة مطلوب.' });
   }
 
@@ -35,6 +37,8 @@ module.exports = async function handler(req, res) {
   if (count !== null && (!Number.isFinite(count) || count < 1 || count > 10000)) {
     return res.status(400).json({ ok: false, error: 'عدد المعلمين غير صالح.' });
   }
+
+  if (!(await allowRequest(req, res, 'workshop-request', 8, 600))) return;
 
   const allowedServices = ['تدريب معلمين', 'تدريب شركة', 'أتمتة', 'استشارة'];
   const record = {
@@ -59,7 +63,7 @@ module.exports = async function handler(req, res) {
     if (!dbRes.ok) return res.status(502).json({ ok: false });
 
     const saved = Array.isArray(dbRes.data) ? dbRes.data[0] : record;
-    await dispatchAutomation('workshop.requested', 'workshop_requests', saved);
+    await dispatchAutomation('workshop.requested', 'workshop_requests', saved).catch(() => console.error('Workshop notification failed'));
     return res.status(200).json({ ok: true });
   } catch {
     return res.status(502).json({ ok: false });

@@ -50,7 +50,7 @@ module.exports = async function handler(req, res) {
     const { table, id, status } = parseBody(req.body);
     const allowed = {
       leads: ['new', 'contacted', 'qualified', 'archived'],
-      workshop_requests: ['new', 'contacted', 'scheduled', 'completed', 'cancelled', 'closed']
+      workshop_requests: ['new', 'contacted', 'scheduled', 'completed', 'cancelled']
     };
     if (!allowed[table] || !Number.isInteger(Number(id)) || !allowed[table].includes(status)) {
       return res.status(400).json({ ok: false, error: 'بيانات التحديث غير صالحة.' });

@@ -1,11 +1,10 @@
 const fallback = require('../learn/content.json');
 const { detail, listing, withPaths, cards, page, origin, renderLlmsTxt, renderInstitutesPage, renderCompaniesPage } = require('../lib/content-render');
-const { supabaseFetch } = require('../lib/supabase');
-const source = 'https://api.github.com/repos/fhrrutedf/nawaf-albosta-website/contents/learn/content.json';
+const { supabaseFetch, getConfig } = require('../lib/supabase');
 
 async function readB2BConfig() {
   try {
-    const res = await supabaseFetch('site_settings?select=value&key=eq.b2b_config', { timeoutMs: 3000 });
+    const res = await supabaseFetch('site_settings?select=value&key=eq.b2b_config', { timeoutMs: 3000, useSecret: true });
     if (res.ok && Array.isArray(res.data) && res.data[0]?.value) return res.data[0].value;
   } catch {}
   return {};
@@ -17,7 +16,7 @@ async function readFromSupabase() {
       'contents?select=type,slug,title,description,body,link,cover_image,cover_alt,og_image,meta_title,meta_description,tldr,faqs,price,course_data,en_data,published_at,updated_at&is_published=eq.true&order=published_at.desc,id.desc',
       { timeoutMs: 3500 }
     );
-    if (!res.ok || !Array.isArray(res.data) || res.data.length === 0) return null;
+    if (!res.ok || !Array.isArray(res.data)) return null;
     return res.data.map(row => ({
       type: row.type,
       slug: row.slug,
@@ -47,27 +46,20 @@ async function readPublished() {
   const fromDb = await readFromSupabase();
   if (fromDb) return { entries: fromDb, fresh: true, source: 'supabase' };
 
-  const token = process.env.CONTENT_GITHUB_TOKEN;
-  const ref = process.env.CONTENT_BRANCH || 'main';
-  try {
-    const response = await fetch(source + '?ref=' + encodeURIComponent(ref), {
-      headers: { Accept: 'application/vnd.github.raw+json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
-      signal: AbortSignal.timeout(3500)
-    });
-    if (!response.ok) return { entries: fallback, fresh: false, source: 'fallback' };
-    const entries = await response.json();
-    if (!Array.isArray(entries)) return { entries: fallback, fresh: false, source: 'fallback' };
-    return { entries, fresh: true, source: 'github' };
-  } catch {
-    return { entries: fallback, fresh: false, source: 'fallback' };
-  }
+  const configured = Boolean(getConfig().url);
+  return { entries: configured ? [] : fallback, fresh: !configured, source: configured ? 'unavailable' : 'bundled' };
 }
 
 module.exports = async function handler(req, res) {
   if (!['GET', 'HEAD'].includes(req.method)) return res.status(405).end();
   const { kind, slug } = req.query;
   const lang = req.query.lang === 'en' ? 'en' : 'ar';
-  const content = await readPublished();
+  const needsContent = !['institutes', 'companies'].includes(kind);
+  const content = needsContent ? await readPublished() : { entries: [], fresh: true };
+  if (!content.fresh) {
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(503).send('Content is temporarily unavailable.');
+  }
   const entries = withPaths(content.entries, lang);
 
   if (kind === 'json') {
@@ -90,6 +82,7 @@ module.exports = async function handler(req, res) {
   }
 
   if (kind === 'companies') {
+    res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     const b2bConfig = await readB2BConfig();
     const gcc = new Set(['SA', 'AE', 'QA', 'KW', 'BH', 'OM']);
@@ -97,19 +90,20 @@ module.exports = async function handler(req, res) {
     const cookieHeader = String(req.headers.cookie || '');
     const prefMatch = cookieHeader.match(/(?:^|;\s*)nawaf_lang_pref=(ar|en)/);
     let compLang = req.query.lang === 'en' ? 'en' : prefMatch ? prefMatch[1] : (gcc.has(country) ? 'en' : 'ar');
-    if (prefMatch || gcc.has(country)) {
-      res.setHeader('Cache-Control', 'no-store');
-    }
     return res.status(200).send(renderCompaniesPage(b2bConfig, compLang));
   }
 
   if (kind === 'sitemap') {
-    const arStatic = ['/', '/institutes', '/companies', '/about', '/work-with-me', '/contact', '/programs', '/links/', '/learn/', '/blog/', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
-    const enStatic = ['/en', '/en/institutes', '/en/companies', '/en/about', '/en/blog', '/en/courses', '/en/courses/ai-for-teachers'];
+    const arStatic = ['/', '/institutes', '/companies', '/about', '/work-with-me', '/contact', '/programs', '/links/', '/learn/', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
+    const enStatic = ['/en', '/en/institutes', '/en/companies', '/en/about', '/en/blog', '/en/courses'];
     const staticXml = [...arStatic, ...enStatic].map(path => `<url><loc>${origin}${path}</loc></url>`);
     const arEntries = withPaths(content.entries, 'ar');
     const enEntries = withPaths(content.entries, 'en');
-    const dynamicXml = [...arEntries, ...enEntries].map(item => `<url><loc>${origin}${item.path}</loc>${item.updated_at || item.date ? `<lastmod>${item.updated_at || item.date}</lastmod>` : ''}</url>`);
+    const staticPaths = new Set([...arStatic, ...enStatic]);
+    const dynamicXml = [...arEntries, ...enEntries].filter(item => item.slug !== 'ai-for-teachers' && !staticPaths.has(item.path)).map(item => {
+      const modified = item.updated_at || item.date;
+      return `<url><loc>${origin}${item.path}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(modified) ? `<lastmod>${modified}</lastmod>` : ''}</url>`;
+    });
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     return res.status(200).send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
       [...staticXml, ...dynamicXml].join('') + '</urlset>');
@@ -126,7 +120,10 @@ module.exports = async function handler(req, res) {
   if (kind === 'detail' && typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     const article = entries.find(item => item.slug === slug);
     if (article) return res.status(200).send(detail(article, lang));
-    if (!content.fresh) return res.status(503).send('Unable to verify article right now.');
+    if (lang === 'en' && withPaths(content.entries).some(item => item.slug === slug)) {
+      res.setHeader('Location', withPaths(content.entries).find(item => item.slug === slug).path);
+      return res.status(302).end();
+    }
   }
   return res.status(404).send(lang === 'en' ? 'Content not found.' : 'المادة غير موجودة.');
 };

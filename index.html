@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <!-- Google Tag -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBJLWZSD"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
 </script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBJLWZSD"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#FDFDFC" />
@@ -429,42 +429,6 @@ window.SITE_CONFIG = {
   }
   .wa-float svg{ width:22px; height:22px; fill:#fff; }
 
-  /* ---------- Article reader ---------- */
-  .reader{
-    position:fixed; inset:0; z-index:90; background:var(--bg); overflow-y:auto; display:none;
-  }
-  .reader.open{ display:block; }
-  .reader-bar{
-    position:sticky; top:0; background:rgba(253,253,252,.94); backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line); z-index:2;
-  }
-  .reader-bar .wrap{ display:flex; align-items:center; justify-content:space-between; min-height:64px; }
-  .reader-bar .cat{ color:var(--red); font-weight:800; font-size:14.5px; }
-  .close-btn{
-    background:var(--surface); border:1px solid var(--line-strong); color:var(--ink); border-radius:11px;
-    font-family:var(--body); font-weight:700; font-size:15px; padding:9px 18px; cursor:pointer; min-height:44px;
-    display:inline-flex; align-items:center; gap:8px;
-  }
-  .close-btn:hover{ border-color:var(--red); color:var(--red); }
-  .reader-body{ max-width:760px; margin:0 auto; padding:44px 20px 90px; }
-  .reader-body h1,.reader-body h2.page-h1{ font-size:clamp(27px,4.6vw,40px); font-weight:900; line-height:1.45; }
-  .reader-body .meta{ color:var(--faint); font-size:14.5px; margin:14px 0 30px; display:flex; gap:18px; flex-wrap:wrap; }
-  .reader-body .content{ font-size:18px; line-height:2.05; color:#2b2724; }
-  .reader-body .content p{ margin-bottom:20px; }
-  .reader-body .content h3{ font-size:21px; font-weight:800; margin:32px 0 12px; color:var(--ink); }
-  .reader-body .content ul{ margin:0 0 20px; padding-inline-start:22px; }
-  .reader-body .content li{ margin-bottom:9px; }
-  .reader-body .content .prompt-box{
-    background:var(--red-soft); border:1px solid #f3dfe2; border-inline-start:4px solid var(--red);
-    border-radius:12px; padding:18px 20px; margin:0 0 22px; font-size:16px; line-height:1.95; color:#2b2724;
-  }
-  .reader-body .content .prompt-box b{ color:var(--red-deep); display:block; margin-bottom:6px; font-size:14.5px; }
-  .reader-cta{
-    margin-top:44px; background:var(--surface); border:1px solid var(--line); border-radius:18px;
-    padding:28px; text-align:center;
-  }
-  .reader-cta h3{ font-size:21px; font-weight:800; margin-bottom:8px; }
-  .reader-cta p{ color:var(--muted); margin-bottom:20px; font-size:15.5px; }
 
   /* ---------- Videos & resources (public, fed by dashboard) ---------- */
   .video-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:22px; }
@@ -672,7 +636,7 @@ window.SITE_CONFIG = {
         </div>
         <div class="hero-visual">
           <div class="hero-frame">
-            <img src="/assets/nawaf-hero.webp" alt="رسم توضيحي لمدرّب يقف بجانب بطاقات تمثل المحادثة الذكية والتخطيط والعرض التقديمي" width="1024" height="1024" />
+            <img src="/assets/nawaf-hero.webp" srcset="/assets/nawaf-hero-480.webp 480w, /assets/nawaf-hero-768.webp 768w, /assets/nawaf-hero.webp 1024w" sizes="(max-width: 760px) 90vw, 42vw" alt="رسم توضيحي لمدرّب يقف بجانب بطاقات تمثل المحادثة الذكية والتخطيط والعرض التقديمي" width="1024" height="1024" />
           </div>
         </div>
       </div>
@@ -729,6 +693,7 @@ window.SITE_CONFIG = {
           <h2 style="font-size:clamp(24px,3.6vw,34px);font-weight:900;margin-top:6px;">اطلب عرض سعر أو <span class="red">جلسة تشخيص</span></h2>
           <p class="sub">عبّئ بيانات جهتك ليتم حفظ الطلب في نظامنا ويظهر لك زر إرسال التفاصيل مباشرة إلى واتساب برسالة منسقة.</p>
           <form id="homeB2bForm" novalidate>
+            <div hidden><label>الموقع الإلكتروني <input name="website" tabindex="-1" autocomplete="off"></label></div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
               <div class="field"><label for="hbName">الاسم والصفة</label><input id="hbName" name="contact_name" required maxlength="120" placeholder="مثال: أحمد — مدير المعهد"></div>
               <div class="field"><label for="hbOrg">اسم الجهة (المعهد / الشركة)</label><input id="hbOrg" name="organization_name" required minlength="2" maxlength="150" placeholder="مثال: معهد النور / شركة الأفق"></div>
@@ -807,6 +772,7 @@ window.SITE_CONFIG = {
             <h3>اشترك واحصل على الدليل المجاني</h3>
             <p class="sub">سجّل بريدك ليصلك ملف الـ PDF مباشرة وتنضم للنشرة الأسبوعية العملية.</p>
             <form id="newsletterForm" novalidate>
+              <div hidden><label>الموقع الإلكتروني <input name="website" tabindex="-1" autocomplete="off"></label></div>
               <div class="field"><label for="nlName">الاسم</label><input id="nlName" name="name" type="text" required minlength="2" maxlength="100" placeholder="اسمك الكريم" /></div>
               <div class="field"><label for="nlEmail">البريد الإلكتروني</label><input id="nlEmail" name="email" type="email" required maxlength="254" placeholder="you@example.com" dir="ltr" /></div>
               <div class="field"><label for="nlRole">مجالك</label><select id="nlRole" name="role" required><option value="">اختر مجالك</option><option>معلّم</option><option>مسوّق</option><option>صاحب مشروع</option><option>صانع محتوى</option><option>أخرى</option></select></div>
@@ -818,8 +784,8 @@ window.SITE_CONFIG = {
           <div class="dl-done" id="nlDone">
             <span class="ok"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
             <h4>أهلاً بك! دليلك جاهز</h4>
-            <p>أرسلنا نسخة إلى بريدك الإلكتروني، ويمكنك تحميل الملف الآن مباشرة:</p>
-            <a class="btn btn-red" href="/assets/ai-prompts-guide.pdf" download="دليل-البدء-مع-الذكاء-الاصطناعي.pdf">تحميل الدليل (PDF)</a>
+            <p>يمكنك تحميل الملف الآن مباشرة:</p>
+            <a class="btn btn-red" id="nlDownload" download>تحميل الدليل (PDF)</a>
           </div>
         </div>
       </div>
@@ -834,6 +800,13 @@ window.SITE_CONFIG = {
         <article class="aud"><h3><a href="/campaign/article.html">كيف تحوّل المنشور إلى فرصة تواصل؟</a></h3><p>من كتابة المنشور إلى قياس التسجيلات.</p></article>
       </div>
       <p style="margin-top:16px"><a class="btn btn-ghost" href="/learn/">كل المقالات والأدلة</a></p>
+      <h3 style="margin-top:24px">دروس عملية للمعلمين</h3>
+      <div class="auds">
+        <article class="aud"><h3><a href="/blog/ai-lesson-prep-workflow">كيف تختصر ساعتين من تحضيرك اليومي بالذكاء الاصطناعي؟</a></h3><p>المشكلة ليست أن التحضير صعب، بل أنه يبدأ كل يوم من صفحة بيضاء. هكذا تبني نظاماً يجعل المسودة الأولى جاهزة قبل أن تجلس.</p></article>
+        <article class="aud"><h3><a href="/blog/ai-printable-exams">اختبار جاهز للطباعة في عشر دقائق: الطريقة كاملة</a></h3><p>سرّ الاختبار الجيد ليس الأداة، بل مواصفات الطلب: العدد، النوع، المستوى، ومفتاح إجابة منفصل. إليك الصيغة التي أستخدمها دائماً.</p></article>
+        <article class="aud"><h3><a href="/blog/ai-teacher-common-mistakes">خمسة أخطاء يقع فيها المبتدئ مع الذكاء الاصطناعي (وكيف تتجنبها)</a></h3><p>أرى الأخطاء نفسها تتكرر عند كل من يبدأ — معلماً أو مديراً أو مسوّقاً: اعتماد أعمى، طلب غامض، وبيانات حساسة في المكان الخطأ. إليك القائمة وعلاج كل خطأ.</p></article>
+        <article class="aud"><h3><a href="/blog/ai-lesson-slides">من نص الدرس إلى عرض تقديمي: هيكل أولاً، تصميم لاحقاً</a></h3><p>معظم المعلمين يبدؤون من برنامج التصميم فيضيعون ساعة في الألوان. الترتيب الصحيح معكوس: الهيكل بالذكاء الاصطناعي، ثم التصميم في دقائق.</p></article>
+      </div>
     </div>
   </section>
 
@@ -911,25 +884,7 @@ window.SITE_CONFIG = {
   كيف أستطيع مساعدتك؟
 </a>
 
-<!-- ===== Article reader ===== -->
-<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
-  <div class="reader-bar">
-    <div class="wrap">
-      <span class="cat" id="readerCat"></span>
-      <button class="close-btn" id="readerClose" type="button">✕ إغلاق المقال</button>
-    </div>
-  </div>
-  <div class="reader-body">
-    <h2 class="page-h1" id="readerTitle"></h2>
-    <div class="meta"><span id="readerDate"></span><span id="readerTime"></span><span>بقلم نواف البوسطة</span></div>
-    <div class="content" id="readerContent"></div>
-    <div class="reader-cta">
-      <h3>طبّق ما قرأته أسرع مع الدليل المجاني</h3>
-      <p>الدليل يجمع خمسة برومبتات جاهزة للبدء العملي في ملف PDF واحد.</p>
-      <button class="btn btn-red" id="readerToGuide" type="button">احصل على الدليل المجاني</button>
-    </div>
-  </div>
-</div>
+
 
 <!-- ===== Registration modal — Tekram Pay checkout ===== -->
 <div class="reg" id="regModal" role="dialog" aria-modal="true" aria-labelledby="regTitle">
@@ -967,131 +922,6 @@ window.SITE_CONFIG = {
   var SITE = window.SITE_CONFIG || { whatsapp: "963985323170", email: "" };
 
   /* ---------- Articles data ---------- */
-  var ARTICLES = [
-    {
-      id: "prep",
-      cat: "تحضير الدروس",
-      title: "كيف تختصر ساعتين من تحضيرك اليومي بالذكاء الاصطناعي؟",
-      excerpt: "المشكلة ليست أن التحضير صعب، بل أنه يبدأ كل يوم من صفحة بيضاء. هكذا تبني نظاماً يجعل المسودة الأولى جاهزة قبل أن تجلس.",
-      date: "٢٢ تشرين الثاني ٢٠٢٦",
-      time: "٦ دقائق قراءة",
-      body:
-      "<p>اسأل أي معلم عن أكثر ما يسرق يومه، وسيجيبك: التحضير. ليس لأنه لا يعرف مادته، بل لأن كل درس يبدأ من صفحة بيضاء: أهداف، تمهيد، شرح، أمثلة، نشاط، تقويم. الذكاء الاصطناعي لا يلغي خبرتك، لكنه يلغي الصفحة البيضاء — يعطيك مسودة منظمة في دقيقتين، وتتحول مهمتك من «الكتابة من الصفر» إلى «المراجعة والتحسين»، وهي مهمة أسرع بكثير.</p>" +
-      "<h3>الخطوة الأولى: برومبت واحد ثابت لا يتغير</h3>" +
-      "<p>لا تكتب طلباً جديداً كل يوم. ابنِ برومبتاً واحداً كاملاً لخطط الدروس، واحفظه في ملاحظات هاتفك، وغيّر فيه فقط المادة والصف والعنوان:</p>" +
-      "<div class='prompt-box'><b>برومبت خطة الدرس</b>تصرّف كخبير مناهج. أعدّ خطة درس لمادة [المادة] للصف [الصف] بعنوان «[العنوان]» مدتها ٤٥ دقيقة. أريد: أهدافاً قابلة للقياس، تمهيداً بسؤال واحد مشوّق، شرحاً بثلاث فقرات، مثالين من الحياة اليومية، نشاطاً صفياً لعشر دقائق، وثلاثة أسئلة تقويم مع إجاباتها.</div>" +
-      "<h3>الخطوة الثانية: غذِّ الأداة من كتابك أنت</h3>" +
-      "<p>الناتج العام لا يناسب صفّك. صوّر صفحة الكتاب المدرسي أو الصق نص الدرس، واطلب العمل عليه حصراً. عندها تأتي الأمثلة والأسئلة من منهجك الفعلي، وتنخفض نسبة «الكلام الإنشائي» إلى الصفر تقريباً.</p>" +
-      "<h3>الخطوة الثالثة: راجع بعين الخبير، لا بعين الكاتب</h3>" +
-      "<p>مراجعة مسودة جاهزة تستغرق عشر دقائق: تحقق من دقة معلومتين أو ثلاث، بدّل مثالاً لا يناسب بيئة طلابك، وعدّل مستوى سؤال. قارن ذلك بكتابة كل شيء من الصفر — الفرق هو الساعتان اللتان تتحدث عنهما هذه المقالة.</p>" +
-      "<h3>الخطوة الرابعة: ابنِ مكتبتك مرة واحدة</h3>" +
-      "<p>كل برومبت ينجح معك احفظه. بعد شهر ستملك مكتبة شخصية: خطة درس، تبسيط فكرة، أسئلة نقاش، رسالة لأولياء الأمور. عندها يصبح التحضير اليومي عملية نسخ وتعديل بسيط — وهذا هو النظام الذي أدرّب عليه كل من أعمل معه، وبرومبتاته الخمسة الأساسية موجودة في الدليل المجاني أسفل الموقع.</p>"
-    },
-    {
-      id: "exam",
-      cat: "الاختبارات والتقويم",
-      title: "اختبار جاهز للطباعة في عشر دقائق: الطريقة كاملة",
-      excerpt: "سرّ الاختبار الجيد ليس الأداة، بل مواصفات الطلب: العدد، النوع، المستوى، ومفتاح إجابة منفصل. إليك الصيغة التي أستخدمها دائماً.",
-      date: "١٨ تشرين الثاني ٢٠٢٦",
-      time: "٥ دقائق قراءة",
-      body:
-      "<p>بناء اختبار متوازن كان يأخذ مني أمسية كاملة. اليوم تنتهي المسودة الأولى في عشر دقائق، والباقي مراجعة. الفرق كله في كيفية كتابة الطلب: الأدوات تعطيك بقدر ما تحدّد لها، والطلب الغامض «اعمل لي اختباراً» يعطيك أسئلة عامة لا تصلح لصفّك.</p>" +
-      "<h3>المواصفات الأربع التي لا ينجح الطلب بدونها</h3>" +
-      "<ul><li><b>العدد والنوع:</b> كم سؤال اختيار من متعدد؟ كم صح/خطأ؟ كم مقالي؟</li><li><b>المستوى:</b> وزّع الأسئلة على مستويات بلوم (تذكّر، فهم، تطبيق) حتى لا يأتي الاختبار كله حفظاً.</li><li><b>المصدر:</b> ألصق نص الدرس أو حدّد العناوين بدقة، ولا تعتمد على ذاكرة الأداة.</li><li><b>الشكل:</b> اطلب مفتاح الإجابة في النهاية بعد خط فاصل، وتنسيقاً نظيفاً جاهزاً للطباعة.</li></ul>" +
-      "<div class='prompt-box'><b>برومبت الاختبار المتوازن</b>أنشئ اختباراً في مادة [المادة] للصف [الصف] عن درس «[العنوان]» مكوّناً من: ٥ أسئلة اختيار من متعدد (٤ خيارات لكل سؤال)، و٣ أسئلة صح/خطأ، وسؤالين مقاليين قصيرين. وزّع الأسئلة على مستويات بلوم، وضع مفتاح الإجابة كاملاً في النهاية بعد خط فاصل، ونسّق الناتج جاهزاً للطباعة.</div>" +
-      "<h3>مراجعة لا يمكن تجاوزها</h3>" +
-      "<p>الأداة قد تخطئ في إجابة نموذجية أو تصيغ خياراً ملتبساً. اقرأ كل سؤال كأنك طالب: هل الصياغة واضحة؟ هل توجد إجابة صحيحة واحدة فقط في أسئلة الاختيار؟ هل السؤال من الدرس فعلاً؟ خمس دقائق مراجعة تحميك من اعتراضات يوم النتائج.</p>" +
-      "<h3>من اختبار واحد إلى بنك أسئلة</h3>" +
-      "<p>اطلب دائماً عشرة أسئلة إضافية احتياطية بالطلب نفسه. خلال فصل واحد سيتكوّن لديك بنك أسئلة لكل درس، وتصبح اختبارات الشهور التالية مسألة اختيار وترتيب فقط. هذه العادة الصغيرة هي أكبر موفّر وقت على المدى الطويل.</p>"
-    },
-    {
-      id: "mistakes",
-      cat: "أخطاء شائعة",
-      title: "خمسة أخطاء يقع فيها المبتدئ مع الذكاء الاصطناعي (وكيف تتجنبها)",
-      excerpt: "أرى الأخطاء نفسها تتكرر عند كل من يبدأ — معلماً أو مديراً أو مسوّقاً: اعتماد أعمى، طلب غامض، وبيانات حساسة في المكان الخطأ. إليك القائمة وعلاج كل خطأ.",
-      date: "١٤ تشرين الثاني ٢٠٢٦",
-      time: "٥ دقائق قراءة",
-      body:
-      "<p>بعد تدريب مئات الأشخاص من مجالات مختلفة، صرت أتوقع الأخطاء قبل حدوثها. الخبر الجيد: كلها أخطاء بداية، وتُعالج بعادات بسيطة. إليك الخمسة الأكثر تكراراً.</p>" +
-      "<h3>١. اعتماد الناتج دون مراجعة</h3>" +
-      "<p>الأداة واثقة دائماً، حتى عندما تخطئ في تاريخ أو قاعدة أو نتيجة حسابية. القاعدة: أي معلومة ستصل إلى جمهورك أو فريقك أو طلابك يجب أن تمرّ بعينك أولاً. أنت الخبير، والأداة مساعد سريع — لا العكس.</p>" +
-      "<h3>٢. الطلب الغامض ثم لوم الأداة</h3>" +
-      "<p>«اكتب لي درساً عن الكسور» طلبٌ يعطي نتيجة عامة لأنه هو نفسه عام. حدّد دائماً: المادة، الصف، المدة، شكل الناتج، ومستوى الطلاب. دقيقتان في كتابة الطلب توفران عشرين دقيقة في إصلاح الناتج.</p>" +
-      "<h3>٣. إدخال بيانات حقيقية حساسة</h3>" +
-      "<p>أسماء عملاء أو طلاب حقيقية، أرقام مالية، ملاحظات داخلية — لا تُدخلها في أي أداة. إن احتجت تحليل بيانات، استخدم أرقاماً دون أسماء أو أسماء مستعارة. هذه ليست مبالغة؛ هذه أمانة مهنية.</p>" +
-      "<h3>٤. تجربة أداة جديدة كل أسبوع</h3>" +
-      "<p>عشرات الأدوات تتنافس على انتباهك. الحقيقة العملية: أداة واحدة تتقنها (أنا أدرّب على Claude لعمق فهمه للنصوص العربية الطويلة) تغطي ٩٠٪ من مهامك. أتقن الأساس أولاً، ثم وسّع.</p>" +
-      "<h3>٥. البدء من الصفر كل مرة</h3>" +
-      "<p>إن كنت تكتب الطلب نفسه يومياً فأنت تعمل بلا نظام. احفظ برومبتاتك الناجحة في ملف واحد. المكتبة الجاهزة — كالتي في الدليل المجاني — تختصر عليك أسابيع من التجربة والخطأ.</p>"
-    },
-    {
-      id: "slides",
-      cat: "العروض التقديمية",
-      title: "من نص الدرس إلى عرض تقديمي: هيكل أولاً، تصميم لاحقاً",
-      excerpt: "معظم المعلمين يبدؤون من برنامج التصميم فيضيعون ساعة في الألوان. الترتيب الصحيح معكوس: الهيكل بالذكاء الاصطناعي، ثم التصميم في دقائق.",
-      date: "١٠ تشرين الثاني ٢٠٢٦",
-      time: "٤ دقائق قراءة",
-      body:
-      "<p>العرض التقديمي الجيد يُبنى على مرحلتين منفصلتين: ماذا ستقول كل شريحة، وكيف ستبدو. خطأ البداية الشائع هو الخلط بينهما: تفتح برنامج التصميم وتفكر في المحتوى والألوان معاً، فتخرج بعد ساعة بعرض جميل الشكل فارغ المضمون — أو العكس.</p>" +
-      "<h3>المرحلة الأولى: الهيكل بالذكاء الاصطناعي</h3>" +
-      "<div class='prompt-box'><b>برومبت هيكل العرض</b>حوّل درس «[العنوان]» لمادة [المادة]، الصف [الصف]، إلى عرض تقديمي من ١٠ شرائح. لكل شريحة: عنوان قصير، و٣ نقاط كحد أقصى بصياغة مبسطة، واقتراح صورة أو رسم توضيحي مناسب. ابدأ بشريحة سؤال مشوّق، واختم بشريحة تلخيص ونشاط منزلي.</div>" +
-      "<p>راجع الهيكل وعدّله: احذف شريحة، بدّل ترتيباً، اختصر نقطة طويلة. هذه المراجعة تستغرق خمس دقائق لأنك تعمل على نص خفيف لا على تصميم ثقيل.</p>" +
-      "<h3>المرحلة الثانية: التصميم بقالب واحد ثابت</h3>" +
-      "<p>اختر قالباً واحداً نظيفاً والتزمه طوال العام: خط واحد، لونان، لا زخارف. عندها يتحول بناء أي عرض إلى عملية تعبئة: العنوان هنا، النقاط هنا، الصورة المقترحة مكانها. طلابك سيتعرفون على أسلوبك، وأنت ستبني العرض في ربع ساعة.</p>" +
-      "<h3>قاعدة الشريحة الواحدة</h3>" +
-      "<p>فكرة واحدة لكل شريحة، وثلاث نقاط كحد أقصى. الشريحة المزدحمة بالنص تجعل الطالب يقرأ بدل أن يسمعك. إن احتجت شرحاً أطول، فمكانه صوتك أنت — العرض يدعمك ولا ينوب عنك.</p>"
-    }
-  ];
-
-  /* ---------- Render article cards ---------- */
-  var grid = document.getElementById("articleGrid");
-  ARTICLES.forEach(function(a){
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "art";
-    btn.setAttribute("data-article", a.id);
-    btn.innerHTML =
-      '<span class="cat"></span><h3></h3><p></p>' +
-      '<span class="meta"><span class="d"></span>' +
-      '<span class="read">اقرأ المقال <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></span></span>';
-    btn.querySelector(".cat").textContent = a.cat;
-    btn.querySelector("h3").textContent = a.title;
-    btn.querySelector("p").textContent = a.excerpt;
-    btn.querySelector(".d").textContent = a.date + " · " + a.time;
-    btn.addEventListener("click", function(){ openArticle(a); });
-    grid.appendChild(btn);
-  });
-
-  /* ---------- Reader ---------- */
-  var reader = document.getElementById("reader");
-  var lastFocus = null;
-  function openArticle(a){
-    lastFocus = document.activeElement;
-    document.getElementById("readerCat").textContent = a.cat;
-    document.getElementById("readerTitle").textContent = a.title;
-    document.getElementById("readerDate").textContent = a.date;
-    document.getElementById("readerTime").textContent = a.time;
-    document.getElementById("readerContent").innerHTML = a.body;
-    reader.classList.add("open");
-    reader.scrollTop = 0;
-    document.body.style.overflow = "hidden";
-    document.getElementById("readerClose").focus();
-  }
-  function closeArticle(){
-    reader.classList.remove("open");
-    document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
-  }
-  document.getElementById("readerClose").addEventListener("click", closeArticle);
-  document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && reader.classList.contains("open")) closeArticle();
-  });
-  document.getElementById("readerToGuide").addEventListener("click", function(){
-    closeArticle();
-    window.location.hash = "#/";
-    setTimeout(function(){ document.getElementById("guide").scrollIntoView({ behavior: "smooth" }); }, 80);
-  });
-
   /* ---------- Mobile nav ---------- */
   var burger = document.getElementById("burger");
   var navLinks = document.getElementById("navLinks");
@@ -1120,104 +950,6 @@ window.SITE_CONFIG = {
     }
   });
 
-  /* ---------- Workshop request form ---------- */
-  var wsForm = document.getElementById("workshopRequestForm");
-  var wErr = document.getElementById("wErr");
-  function wsShowErr(msg){
-    wErr.textContent = msg;
-    wErr.classList.add("show");
-  }
-  function wsData(){
-    return {
-      org: document.getElementById("wOrg").value.trim(),
-      teachers: document.getElementById("wTeachers").value.trim(),
-      city: document.getElementById("wCity").value.trim(),
-      whatsapp: document.getElementById("wWhatsapp").value.trim(),
-      email: document.getElementById("wEmail").value.trim()
-    };
-  }
-  function wsValidate(d){
-    if (d.org.length < 2) { wsShowErr("فضلاً اكتب اسم الجهة (المعهد أو المدرسة)."); return false; }
-    var digits = d.whatsapp.replace(/[^0-9]/g, "");
-    if (digits.length < 7) { wsShowErr("فضلاً اكتب رقم واتساب صحيحاً للتواصل معك."); return false; }
-    if (d.email && !/.+@.+\..+/.test(d.email)) { wsShowErr("البريد الإلكتروني الذي كتبته لا يبدو صحيحاً — صحّحه أو اتركه فارغاً."); return false; }
-    wErr.classList.remove("show");
-    return true;
-  }
-  function wsMessage(d){
-    var lines = [
-      "طلب ورشة للمعاهد والمدارس — من موقع نواف البوسطة",
-      "اسم الجهة: " + d.org,
-      "عدد المعلمين: " + (d.teachers || "—"),
-      "المدينة: " + (d.city || "—"),
-      "رقم واتساب: " + d.whatsapp,
-      "البريد الإلكتروني: " + (d.email || "—")
-    ];
-    return lines.join("\n");
-  }
-  function wsDone(){
-    document.getElementById("wsFormWrap").style.display = "none";
-    document.getElementById("wsDone").style.display = "block";
-  }
-  function wsPersist(d, channel){
-    try {
-      fetch("/api/workshop-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        keepalive: true,
-        body: JSON.stringify({
-          organization_name: d.org,
-          teachers_count: d.teachers ? Number(d.teachers) : null,
-          city: d.city,
-          phone: d.whatsapp,
-          notes: d.email ? ("Email: " + d.email) : "",
-          channel: channel
-        })
-      }).catch(function(){});
-    } catch (err) {}
-  }
-  wsForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    var d = wsData();
-    if (!wsValidate(d)) return;
-    wsPersist(d, "whatsapp");
-    window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "workshop_request", channel: "whatsapp" });
-    var url = "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(wsMessage(d));
-    window.open(url, "_blank", "noopener");
-    wsDone();
-  });
-  document.getElementById("wMailBtn").addEventListener("click", async function(){
-    var btn = this;
-    var d = wsData();
-    if (!wsValidate(d)) return;
-    btn.disabled = true;
-    try {
-      var res = await fetch("/api/workshop-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          organization_name: d.org,
-          teachers_count: d.teachers ? Number(d.teachers) : null,
-          city: d.city,
-          phone: d.whatsapp,
-          notes: d.email ? ("Email: " + d.email) : "",
-          channel: "email"
-        })
-      });
-      if (!res.ok) throw new Error("Failed");
-      window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "workshop_request", channel: "email" });
-      wsDone();
-    } catch (err) {
-      wsShowErr("تعذّر إرسال الطلب حالياً. جرّب الإرسال عبر واتساب أو أعد المحاولة.");
-    } finally {
-      btn.disabled = false;
-    }
-  });
-  document.getElementById("wsAgain").addEventListener("click", function(){
-    wsForm.reset();
-    document.getElementById("wsDone").style.display = "none";
-    document.getElementById("wsFormWrap").style.display = "block";
-  });
 })();
 </script>
 
@@ -1259,22 +991,9 @@ window.SITE_CONFIG = {
 <script>
 (function(){
   "use strict";
-  /* ============ Hash router — internal pages ============
-     Routes: #/ (home), #/teachers, #/marketers, #/entrepreneurs,
-     #/courses, #/programs, #/thank-you (صفحة الشكر بعد الدفع — ليست
-     في شريط التنقل؛ تصلها بوابة Tekram عبر return_url مع ?order_id=).
-     Plain #anchors keep working: the router activates the page that
-     contains the target, then scrolls to it.
-     */
-  var ROUTES = {
-    "/": "home",
-    "/teachers": "teachers",
-    "/marketers": "marketers",
-    "/entrepreneurs": "entrepreneurs",
-    "/courses": "courses",
-    "/programs": "programs",
-    "/thank-you": "thankyou"
-  };
+  var ROUTES = { "/": "home", "/thank-you": "thankyou" };
+  var legacyPaths = { "/teachers": "/courses/ai-for-teachers", "/marketers": "/tracks/marketers",
+    "/entrepreneurs": "/courses/", "/courses": "/courses/", "/programs": "/programs" };
   var pages = {};
   document.querySelectorAll(".page[data-route]").forEach(function(p){
     pages[p.getAttribute("data-route")] = p;
@@ -1320,6 +1039,7 @@ window.SITE_CONFIG = {
       var rest = h.slice(1);
       var qIdx = rest.indexOf("?");
       var path = qIdx >= 0 ? rest.slice(0, qIdx) : rest;
+      if (legacyPaths[path]) { window.location.replace(legacyPaths[path]); return; }
       var route = ROUTES[path] || "home";
       activate(route);
       if (route === "thankyou") fillThankYou(qIdx >= 0 ? rest.slice(qIdx + 1) : "");
@@ -1482,11 +1202,13 @@ window.SITE_CONFIG = {
       var res = await fetch("/api/campaign-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name, email: email, role: role, consent: true, source: "website", campaign: "home-newsletter" })
+        body: JSON.stringify({ name: name, email: email, role: role, consent: true, source: "website", campaign: "home-newsletter", website: f.elements.website.value })
       });
-      if (!res.ok) throw new Error();
-      window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "generate_lead", campaign: "home-newsletter" });
+      var result = await res.json();
+      if (!res.ok || !result.download) throw new Error();
+      window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "generate_lead", campaign: "home-newsletter", website: f.elements.website.value });
       document.getElementById("nlFormWrap").style.display = "none";
+      document.getElementById("nlDownload").href = result.download;
       document.getElementById("nlDone").style.display = "block";
     } catch (ex) {
       err.textContent = "تعذّر التسجيل حالياً. حاول مرة أخرى.";
@@ -1511,6 +1233,7 @@ window.SITE_CONFIG = {
       service_type: document.getElementById("hbService").value,
       team_size: document.getElementById("hbTeam").value.trim(),
       phone: document.getElementById("hbPhone").value.trim(),
+      website: f.elements.website.value,
       channel: "web"
     };
     if (payload.contact_name.length < 2 || payload.organization_name.length < 2 || payload.phone.length < 6) {

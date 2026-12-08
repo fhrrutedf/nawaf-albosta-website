@@ -342,6 +342,9 @@ function setEditMode(entry) {
   if (form.elements.cover_image) form.elements.cover_image.value = entry.cover_image || '';
   if (form.elements.cover_alt) form.elements.cover_alt.value = entry.cover_alt || '';
   if (form.elements.og_image) form.elements.og_image.value = entry.og_image || '';
+  form.elements.en_title.value = entry.en_data?.title || '';
+  form.elements.en_description.value = entry.en_data?.description || '';
+  form.elements.en_body.value = entry.en_data?.body || '';
   if (form.elements.meta_title) form.elements.meta_title.value = entry.meta_title || '';
   if (form.elements.meta_description) form.elements.meta_description.value = entry.meta_description || '';
   if (form.elements.tldr) form.elements.tldr.value = entry.tldr || '';
@@ -538,7 +541,9 @@ function renderCrm(data) {
     card.append(makeStatusSelect('workshop_requests', item.id, item.status, [
       { value: 'new', label: 'جديد' },
       { value: 'contacted', label: 'تم التواصل' },
-      { value: 'closed', label: 'تم الإغلاق' }
+      { value: 'scheduled', label: 'مجدول' },
+      { value: 'completed', label: 'مكتمل' },
+      { value: 'cancelled', label: 'ملغى' }
     ]));
     wsBox.append(card);
   });
@@ -590,23 +595,6 @@ loadCrmBtn.addEventListener('click', async () => {
     if (!res.ok) throw Error(data.error || 'تعذّر الجلب.');
     crmStatus.textContent = 'تم تحديث البيانات الحية.';
     renderCrm(data);
-  } catch (err) {
-    crmStatus.textContent = err.message;
-  }
-});
-
-document.querySelector('#digestBtn').addEventListener('click', async () => {
-  
-  crmStatus.textContent = 'جاري تشغيل الملخص اليومي…';
-  try {
-    const res = await fetch('/api/daily-digest', {
-      method: 'POST',
-      headers: {  }
-    });
-    const data = await res.json();
-    if (!res.ok) throw Error(data.error || 'تعذّر التشغيل.');
-    const s = data.summary;
-    crmStatus.textContent = `ملخص آخر 24 ساعة — عملاء: ${s.leads24h} | ورشات: ${s.workshops24h} | طلبات: ${s.orders24h} | أحداث: ${s.events24h} (${data.telegram})`;
   } catch (err) {
     crmStatus.textContent = err.message;
   }

@@ -349,6 +349,16 @@
         <label for="fBody">النص (استخدم ## للعناوين الفرعية)</label>
         <textarea id="fBody" name="body" rows="10" required maxlength="40000" dir="rtl" placeholder="اكتب النص هنا..."></textarea>
 
+        <details style="margin:12px 0">
+          <summary>نسخة إنجليزية للمقال أو الدليل (اختيارية)</summary>
+          <label for="enTitle">العنوان بالإنجليزية</label>
+          <input id="enTitle" name="en_title" maxlength="140" dir="ltr">
+          <label for="enDescription">الوصف بالإنجليزية</label>
+          <input id="enDescription" name="en_description" maxlength="220" dir="ltr">
+          <label for="enBody">النص الكامل بالإنجليزية</label>
+          <textarea id="enBody" name="en_body" rows="8" maxlength="40000" dir="ltr"></textarea>
+        </details>
+
         <div class="row2">
           <div>
             <label for="fCover">رابط الصورة المصغرة / الغلاف (اختياري — HTTPS)</label>
@@ -408,7 +418,7 @@
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" id="loadCrmBtn" style="margin:0;">جلب بيانات Supabase</button>
-        <button type="button" id="digestBtn" class="secondary" style="margin:0;">تشغيل الملخص اليومي</button>
+
       </div>
     </div>
     <p id="crmStatus" role="status" style="font-weight:700;"></p>

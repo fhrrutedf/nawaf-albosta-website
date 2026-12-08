@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const { dirname } = require('node:path');
 
 const robots = [
   'User-agent: *',
@@ -27,4 +28,22 @@ const robots = [
   ''
 ].join('\n');
 
-fs.writeFileSync('robots.txt', robots);
+// Publish only browser assets. Server modules and migrations stay outside dist.
+const publicFiles = [
+  'index.html', 'about.html', 'contact.html', 'links.html', 'payment-success.html',
+  'privacy.html', 'programs.html', 'terms.html', 'work-with-me.html',
+  'admin/admin.js', 'admin/login.html',
+  'campaign/article.html', 'campaign/index.html',
+  'campaign/lead.js', 'campaign/style.css',
+  'courses/ai-for-teachers.html', 'tracks/marketers.html',
+  'en/about.html', 'en/index.html'
+];
+fs.rmSync('dist', { recursive: true, force: true });
+fs.mkdirSync('dist');
+for (const file of publicFiles) {
+  const destination = 'dist/' + file;
+  fs.mkdirSync(dirname(destination), { recursive: true });
+  fs.copyFileSync(file, destination);
+}
+fs.cpSync('assets', 'dist/assets', { recursive: true });
+fs.writeFileSync('dist/robots.txt', robots);

@@ -1,3 +1,5 @@
+const { guideUrl, serveGuide } = require('../lib/guide-download');
+const { allowRequest } = require('../lib/request-limit');
 const { supabaseFetch } = require('../lib/supabase');
 const { dispatchAutomation } = require('../lib/automation');
 
@@ -11,6 +13,7 @@ function parseBody(body) {
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET') return serveGuide(req, res);
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
 
   const { name, email, role, consent, website, source, campaign } = parseBody(req.body);
@@ -20,6 +23,8 @@ module.exports = async function handler(req, res) {
       !roles.includes(role) || consent !== true) {
     return res.status(400).json({ ok: false, error: 'تحقق من الحقول المطلوبة.' });
   }
+
+  if (!(await allowRequest(req, res, 'campaign-lead', 8, 600))) return;
 
   const cleanPayload = {
     name: name.trim(),
@@ -31,6 +36,13 @@ module.exports = async function handler(req, res) {
   };
 
   try {
+    let download = guideUrl(cleanPayload.campaign === 'campaign-guide' ? 'worksheet' : 'prompts');
+    if (!['campaign-guide', 'home-newsletter'].includes(cleanPayload.campaign)) {
+      const guide = await supabaseFetch('contents?select=link&type=eq.guide&is_published=eq.true&slug=eq.' + encodeURIComponent(cleanPayload.campaign));
+      const link = guide.data?.[0]?.link;
+      if (!guide.ok) return res.status(503).json({ ok: false });
+      if (typeof link === 'string' && /^https:\/\//.test(link)) download = link;
+    }
     const dbRes = await supabaseFetch('leads', {
       method: 'POST',
       useSecret: true,
@@ -42,8 +54,8 @@ module.exports = async function handler(req, res) {
     }
 
     const saved = Array.isArray(dbRes.data) ? dbRes.data[0] : cleanPayload;
-    await dispatchAutomation('lead.created', 'leads', saved);
-    return res.status(200).json({ ok: true });
+    await dispatchAutomation('lead.created', 'leads', saved).catch(() => console.error('Lead notification failed'));
+    return res.status(200).json({ ok: true, download });
   } catch {
     return res.status(502).json({ ok: false });
   }
