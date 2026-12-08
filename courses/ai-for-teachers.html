@@ -107,7 +107,7 @@
     amount: 22,
     desc: "كورس الذكاء الاصطناعي للمعلمين",
     seller: "83d55630-5a52-4c43-92b2-120f67fa5372",
-    webhookUrl: "https://course.manasadigital.com/api/webhooks/tekram",
+    webhookUrl: new URL("/api/tekram-webhook", window.location.origin).href,
     thankYou: "https://nawaf-albosta-website.vercel.app/payment-success",
     fallbackSite: "https://course.manasadigital.com"
   };
