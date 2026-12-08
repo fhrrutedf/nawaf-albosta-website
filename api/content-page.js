@@ -96,7 +96,18 @@ module.exports = async function handler(req, res) {
   if (kind === 'sitemap') {
     const arStatic = ['/', '/institutes', '/companies', '/about', '/work-with-me', '/contact', '/programs', '/links/', '/learn/', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
     const enStatic = ['/en', '/en/institutes', '/en/companies', '/en/about', '/en/blog', '/en/courses'];
-    const staticXml = [...arStatic, ...enStatic].map(path => `<url><loc>${origin}${path}</loc></url>`);
+    // Static pages carry no per-page updated date, so they share the newest
+    // content update as the site's last-update signal (approximation: the
+    // static pages themselves change rarely, but the site as a whole was last
+    // updated when its newest content changed). Omitted entirely if the site
+    // has no dated content yet.
+    const siteLastmod = content.entries
+      .map(item => (item.updated_at || item.date || '').slice(0, 10))
+      .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
+      .sort()
+      .pop() || '';
+    const lastmodXml = siteLastmod ? `<lastmod>${siteLastmod}</lastmod>` : '';
+    const staticXml = [...arStatic, ...enStatic].map(path => `<url><loc>${origin}${path}</loc>${lastmodXml}</url>`);
     const arEntries = withPaths(content.entries, 'ar');
     const enEntries = withPaths(content.entries, 'en');
     const staticPaths = new Set([...arStatic, ...enStatic]);

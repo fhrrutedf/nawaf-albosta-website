@@ -159,7 +159,7 @@
     'جاهز تستعيد ساعتين من يومك؟': 'Ready to Reclaim 2 Hours of Your Day?',
     'ابدأ بالدليل المجاني اليوم وطبّق أول برومبت على شغلك غداً. تدير معهداً أو مدرسة؟ اطلب ورشة لفريقك. وعندك سؤال أو استفسار؟ راسلني واتساب مباشرة.': 'Start with the free guide today and test your first prompt tomorrow. Running an institute? Book a team workshop or message me on WhatsApp.',
     'تحدث معي على واتساب': 'Chat on WhatsApp',
-    'اطلب ورشة لمعهدك': 'Book a Workshop',
+    'اطلب ورشة لمعهدك': 'Book a Workshop for Your Institute',
     'روابط سريعة': 'Quick Links',
     'تواصل ومتابعة': 'Connect & Follow',
     'كيف أستطيع مساعدتك؟': 'How can I help?',
@@ -204,7 +204,29 @@
     'ابحث في المقالات والأدلة…': 'Search articles & guides…',
     'تصفّح البرامج التدريبية': 'Browse Workshops',
     'أتمتة الشركات': 'Business Automation',
-    'تدريب المعاهد': 'Institute Training'
+    'تدريب المعاهد': 'Institute Training',
+    'تدريب عملي على الذكاء الاصطناعي': 'Practical AI Training',
+    'أدرّب كوادر المعاهد وفرق الشركات على استخدام الذكاء الاصطناعي في شغلهم اليومي، وأقدّم كورسات للأفراد. وللشركات اللي بدها تختصر المهام المتكررة، بقدّم خدمة أتمتة منفصلة.': 'I train institute staff and company teams to use AI in their daily work, and I offer courses for individuals. For companies that want to cut repetitive tasks, I offer a separate automation service.',
+    'اطّلع على برامج المعاهد': 'Explore Institute Programs',
+    'اكتشف خدمات الشركات': 'Discover Company Services',
+    'شوف الكورسات والموارد': 'Browse Courses & Resources',
+    'تدريب فرق التسويق والمبيعات والإدارة على استخدام الذكاء الاصطناعي، وتنفيذ أتمتة للمهام المتكررة.': 'Training marketing, sales, and management teams on using AI, and implementing automation for repetitive tasks.',
+    'الكورس المتاح الآن «الذكاء الاصطناعي للمعلمين» (22$)، والدليل المجاني بـ 5 برومبتات عملية ينفع لأي مجال.': 'The course available now, "AI for Teachers" ($22), plus the free 5-prompt guide that works for any field.',
+    'تدريب وأتمتة للشركات': 'Company Training & Automation',
+    'ثلاثة مسارات — اختر مسارك': 'Three Tracks — Pick Yours',
+    'للشركات': 'For Companies',
+    'للأفراد والمعلمين': 'For Individuals & Teachers',
+    'تدريب الكوادر التعليمية على الذكاء الاصطناعي: تحضير الدروس والاختبارات والعروض من الهاتف — ورشة ٩٠ دقيقة لمهارة واحدة بعمق، أو برنامج تأهيل متكامل من ٤ جلسات.': 'Training teaching staff on AI: lesson plans, exams, and slides from mobile — a 90-minute workshop on one skill in depth, or a full 4-session qualification program.',
+    'اطلب ورشة لفريقك': 'Request a Workshop for Your Team',
+    'تدريب فريقك على استخدام الذكاء الاصطناعي في شغله اليومي، وأتمتة مهمة متكررة توفّر وقت الفريق وتمنع ضياع الطلبات.': 'Train your team to use AI in daily work, and automate one repetitive task that saves team time and stops requests from getting lost.',
+    'ورشة عملية للمعلمين على تطبيقات الذكاء الاصطناعي في التعليم.': 'A practical workshop for teachers on using AI in education.',
+    'مثال توضيحي': 'Illustrative example',
+    'على شكل الحل — وليس نتيجة عميل موثقة: نموذج طلبات على الموقع يرتبط بسجل وتنبيه فوري للفريق، بدل ضياع الطلبات وتأخر الردود اليدوية.': 'of what the solution looks like — not a documented client result: a website request form linked to a record and an instant team alert, instead of lost requests and slow manual replies.',
+    'المخرج:': 'Outcome:',
+    'كل طلب يُسجَّل ويصل تنبيهه للفريق فوراً.': 'Every request is logged and its alert reaches the team immediately.',
+    'اسأل عن الأتمتة واتساب': 'Ask About Automation on WhatsApp',
+    'من الهاتف': 'From Mobile',
+    'تطبيق عملي بالعربية — بلا حاسوب ولا خبرة تقنية': 'Hands-on Arabic training — no computer or tech experience needed'
   };
 
   var reverseDict = {};
@@ -261,7 +283,7 @@
     if (h1) {
       if (isEn) {
         h1.dataset.arHtml = h1.dataset.arHtml || h1.innerHTML;
-        h1.innerHTML = 'AI Training for Institutes & Companies<br><span class="red">and Daily Workflow Automation</span>';
+        h1.innerHTML = 'Practical AI Training';
       } else if (h1.dataset.arHtml) {
         h1.innerHTML = h1.dataset.arHtml;
       }
@@ -270,7 +292,7 @@
     if (lead) {
       if (isEn) {
         lead.dataset.arText = lead.dataset.arText || lead.textContent;
-        lead.textContent = 'We turn AI from scattered tools into measurable daily productivity for education and business teams, plus a complete track for individuals.';
+        lead.textContent = 'I train individuals and institute & company teams to use AI in their daily work, and I build automation solutions for companies’ repetitive tasks.';
       } else if (lead.dataset.arText) {
         lead.textContent = lead.dataset.arText;
       }

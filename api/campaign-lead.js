@@ -37,11 +37,20 @@ module.exports = async function handler(req, res) {
 
   try {
     let download = guideUrl(cleanPayload.campaign === 'campaign-guide' ? 'worksheet' : 'prompts');
+    let guideDownload = '';
+    let guideTitle = '';
     if (!['campaign-guide', 'home-newsletter'].includes(cleanPayload.campaign)) {
-      const guide = await supabaseFetch('contents?select=link&type=eq.guide&is_published=eq.true&slug=eq.' + encodeURIComponent(cleanPayload.campaign));
-      const link = guide.data?.[0]?.link;
+      const guide = await supabaseFetch('contents?select=title,link&type=eq.guide&is_published=eq.true&slug=eq.' + encodeURIComponent(cleanPayload.campaign));
       if (!guide.ok) return res.status(503).json({ ok: false });
-      if (typeof link === 'string' && /^https:\/\//.test(link)) download = link;
+      const link = guide.data?.[0]?.link;
+      if (typeof link === 'string' && /^https:\/\//.test(link)) {
+        download = link;
+        guideDownload = link;
+        guideTitle = typeof guide.data[0].title === 'string' ? guide.data[0].title : '';
+      } else {
+        // Never silently serve the wrong guide: the chosen guide is unavailable.
+        return res.status(404).json({ ok: false, error: 'الدليل المطلوب غير متاح حالياً.' });
+      }
     }
     const dbRes = await supabaseFetch('leads', {
       method: 'POST',
@@ -54,7 +63,7 @@ module.exports = async function handler(req, res) {
     }
 
     const saved = Array.isArray(dbRes.data) ? dbRes.data[0] : cleanPayload;
-    await dispatchAutomation('lead.created', 'leads', saved).catch(() => console.error('Lead notification failed'));
+    await dispatchAutomation('lead.created', 'leads', { ...saved, guideDownload, guideTitle }).catch(() => console.error('Lead notification failed'));
     return res.status(200).json({ ok: true, download });
   } catch {
     return res.status(502).json({ ok: false });
