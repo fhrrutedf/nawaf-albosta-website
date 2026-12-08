@@ -24,7 +24,7 @@ const robots = [
   'User-agent: ClaudeBot',
   'Allow: /',
   '',
-  'Sitemap: https://nawaf-albosta-website.vercel.app/sitemap.xml',
+  'Sitemap: https://manasadigital.com/sitemap.xml',
   ''
 ].join('\n');
 
