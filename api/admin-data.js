@@ -64,6 +64,20 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
+  if (req.method === 'DELETE') {
+    const { table, id } = parseBody(req.body);
+    const allowed = ['leads', 'workshop_requests', 'course_orders'];
+    if (!allowed.includes(table) || !Number.isInteger(Number(id))) {
+      return res.status(400).json({ ok: false, error: 'بيانات الحذف غير صالحة.' });
+    }
+    const del = await supabaseFetch(`${table}?id=eq.${Number(id)}`, {
+      method: 'DELETE',
+      useSecret: true
+    });
+    if (!del.ok) return res.status(502).json({ ok: false, error: 'تعذّر حذف السجل.' });
+    return res.status(200).json({ ok: true });
+  }
+
   if (req.method === 'PUT') {
     const { institutes_pdf_url = '', case_studies = [] } = parseBody(req.body);
     const cleanStudies = Array.isArray(case_studies)

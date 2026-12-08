@@ -468,6 +468,34 @@ function makeStatusSelect(table, id, current, options) {
   return sel;
 }
 
+function makeDeleteButton(table, id, label) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'danger';
+  btn.textContent = 'حذف';
+  btn.style.cssText = 'margin:0;padding:5px 10px;font-size:12px;';
+  btn.addEventListener('click', () => deleteCrmRecord(table, id, label));
+  return btn;
+}
+
+async function deleteCrmRecord(table, id, label) {
+  if (!confirm(`هل أنت متأكد من حذف «${label}»؟ لا يمكن التراجع عن الحذف.`)) return;
+  crmStatus.textContent = 'جاري حذف السجل…';
+  try {
+    const res = await fetch('/api/admin-data', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+      body: JSON.stringify({ table, id })
+    });
+    const data = await res.json();
+    if (!res.ok) throw Error(data.error || 'تعذّر الحذف.');
+    crmStatus.textContent = 'تم حذف السجل بنجاح.';
+    await loadCrm();
+  } catch (err) {
+    crmStatus.textContent = err.message;
+  }
+}
+
 function addCaseRow(c = {}) {
   const box = document.querySelector('#caseStudiesBuilder');
   if (!box) return;
@@ -529,7 +557,13 @@ function renderCrm(data) {
     const card = document.createElement('div');
     card.className = 'content-item';
     card.innerHTML = `<span class="badge">${esc(item.role)} · ${esc(item.source)}</span><h3>${esc(item.name)}</h3><p dir="ltr" style="text-align:right">${esc(item.email)}</p>`;
-    card.append(makeStatusSelect('leads', item.id, item.status, ['new', 'contacted', 'qualified', 'archived']));
+    const actions = document.createElement('div');
+    actions.className = 'item-actions';
+    actions.append(
+      makeStatusSelect('leads', item.id, item.status, ['new', 'contacted', 'qualified', 'archived']),
+      makeDeleteButton('leads', item.id, item.name)
+    );
+    card.append(actions);
     leadsBox.append(card);
   });
 
@@ -538,13 +572,19 @@ function renderCrm(data) {
     const card = document.createElement('div');
     card.className = 'content-item';
     card.innerHTML = `<span class="badge">${esc(item.service_type || 'تدريب')} · فريق: ${esc(item.team_size || item.teachers_count || '—')}</span><h3>${esc(item.organization_name)}</h3><p>${esc(item.contact_name ? item.contact_name + ' · ' : '')}${esc(item.phone)} ${esc(item.city)} ${esc(item.notes)}</p>`;
-    card.append(makeStatusSelect('workshop_requests', item.id, item.status, [
-      { value: 'new', label: 'جديد' },
-      { value: 'contacted', label: 'تم التواصل' },
-      { value: 'scheduled', label: 'مجدول' },
-      { value: 'completed', label: 'مكتمل' },
-      { value: 'cancelled', label: 'ملغى' }
-    ]));
+    const actions = document.createElement('div');
+    actions.className = 'item-actions';
+    actions.append(
+      makeStatusSelect('workshop_requests', item.id, item.status, [
+        { value: 'new', label: 'جديد' },
+        { value: 'contacted', label: 'تم التواصل' },
+        { value: 'scheduled', label: 'مجدول' },
+        { value: 'completed', label: 'مكتمل' },
+        { value: 'cancelled', label: 'ملغى' }
+      ]),
+      makeDeleteButton('workshop_requests', item.id, item.organization_name)
+    );
+    card.append(actions);
     wsBox.append(card);
   });
 
@@ -563,6 +603,10 @@ function renderCrm(data) {
     const card = document.createElement('div');
     card.className = 'content-item';
     card.innerHTML = `<span class="badge">${esc(item.payment_status)} · ${esc(item.amount)} ${esc(item.currency)}</span><h3 dir="ltr" style="text-align:right">${esc(item.merchant_order_id)}</h3><p>${esc(item.customer_name)} ${esc(item.customer_email)}</p>`;
+    const actions = document.createElement('div');
+    actions.className = 'item-actions';
+    actions.append(makeDeleteButton('course_orders', item.id, item.merchant_order_id));
+    card.append(actions);
     ordBox.append(card);
   });
 
@@ -583,8 +627,7 @@ document.querySelectorAll('.crm-tab').forEach(btn => {
   });
 });
 
-loadCrmBtn.addEventListener('click', async () => {
-  
+async function loadCrm() {
   crmStatus.textContent = 'جاري جلب البيانات من Supabase…';
   try {
     const res = await fetch('/api/admin-data', {
@@ -598,7 +641,9 @@ loadCrmBtn.addEventListener('click', async () => {
   } catch (err) {
     crmStatus.textContent = err.message;
   }
-});
+}
+
+loadCrmBtn.addEventListener('click', loadCrm);
 
 document.querySelector('#show').addEventListener('click', () => {
   preview.textContent = form.elements.body.value;
