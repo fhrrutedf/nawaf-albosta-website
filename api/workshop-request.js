@@ -10,11 +10,19 @@ function parseBody(body) {
   return body;
 }
 
-// Institutes form mapping (see lib/content-render.js):
-// cooperation_type = one of the 3 cooperation models (or '' for legacy /
-// companies requests, which have no cooperation select);
-// service_type = the requested program. The 2 original institute offers are
-// kept verbatim; the 4 extra programs were added with this rework.
+// Institutes form mapping (see lib/content-render.js, playbook rework 2026-12-09):
+// batch_type = one of the 3 batch options for the SAME program
+// (دفعة داخلية / دفعة خارجية / دفعة مختلطة);
+// service_type = the requested program, fixed to 'الذكاء الاصطناعي للمعلمين'
+// on the institutes form. cooperation_type is still accepted for legacy
+// requests (the old form sent it), but the live form no longer sends one.
+// The 2 original institute offers (90-min workshop / 4-session program) and
+// the 4 extra programs were removed from the institutes page in the rework.
+const allowedBatches = [
+  'دفعة داخلية',
+  'دفعة خارجية',
+  'دفعة مختلطة'
+];
 const allowedCooperation = [
   'شراكة لتقديم برامج عبر المعهد',
   'تدريب معلمي مدرسة أو جهة تعليمية',
@@ -22,6 +30,7 @@ const allowedCooperation = [
 ];
 const allowedServices = [
   'تدريب معلمين', 'تدريب شركة', 'أتمتة', 'استشارة',
+  'الذكاء الاصطناعي للمعلمين',
   'ورشة عملية ٩٠ دقيقة', 'برنامج تأهيل الكادر ٤ جلسات',
   'الذكاء الاصطناعي في بيئة العمل', 'الذكاء الاصطناعي للتسويق وصناعة المحتوى',
   'الذكاء الاصطناعي لرواد الأعمال', 'أتمتة الأعمال بالذكاء الاصطناعي'
@@ -43,6 +52,7 @@ module.exports = async function handler(req, res) {
     channel = 'web',
     website,
     cooperation_type = '',
+    batch_type = '',
     email = '',
     country = '',
     consent = false
@@ -60,13 +70,17 @@ module.exports = async function handler(req, res) {
   }
 
   const coop = allowedCooperation.includes(cooperation_type) ? cooperation_type : '';
+  const batch = allowedBatches.includes(batch_type) ? batch_type : '';
   const cleanEmail = String(email).trim().slice(0, 150);
   const cleanCountry = String(country).trim().slice(0, 80);
   const cleanCity = String(city).trim().slice(0, 80);
-  // The institutes cooperation form requires email + country + city + consent.
-  // Companies/legacy requests send none of these and are unaffected.
-  if (coop) {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+  // The institutes form (batch select) requires country + city + consent;
+  // email is optional ("if available") but must be well-formed when given.
+  // Legacy cooperation requests keep the same gate. Companies/legacy
+  // requests send none of these and are unaffected.
+  const isInstitute = Boolean(batch || coop);
+  if (isInstitute) {
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
       return res.status(400).json({ ok: false, error: 'البريد الإلكتروني غير صالح.' });
     }
     if (!cleanCountry) return res.status(400).json({ ok: false, error: 'الدولة مطلوبة.' });
@@ -89,9 +103,10 @@ module.exports = async function handler(req, res) {
     notes: String(notes).trim().slice(0, 1000),
     channel: ['whatsapp', 'email', 'web'].includes(channel) ? channel : 'web',
     cooperation_type: coop,
+    batch_type: batch,
     email: cleanEmail,
     country: cleanCountry,
-    consent: coop ? true : false
+    consent: isInstitute ? true : false
   };
 
   try {
@@ -103,11 +118,13 @@ module.exports = async function handler(req, res) {
     });
     if (!dbRes.ok) {
       // Fallback if migration 20261209000000 (cooperation_type/email/country/
-      // consent) has not been applied to live Supabase yet: save with the
-      // legacy columns only, keeping the new values inside notes so the
-      // request is never lost. The notification below still uses the full
-      // record, so cooperation type + program always reach the owner.
+      // consent) or 20261209000001 (batch_type) has not been applied to live
+      // Supabase yet: save with the legacy columns only, keeping the new
+      // values inside notes so the request is never lost. The notification
+      // below still uses the full record, so batch type + program always
+      // reach the owner.
       const legacyNotes = [record.notes,
+        batch ? `نوع الدفعة: ${batch}` : '',
         coop ? `نوع التعاون: ${coop}` : '',
         cleanEmail ? `البريد: ${cleanEmail}` : '',
         cleanCountry ? `الدولة: ${cleanCountry}` : ''
