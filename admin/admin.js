@@ -574,7 +574,7 @@ function renderCrm(data) {
   data.workshops.forEach(item => {
     const card = document.createElement('div');
     card.className = 'content-item';
-    card.innerHTML = `<span class="badge">${esc(item.service_type || 'تدريب')} · فريق: ${esc(item.team_size || item.teachers_count || '—')}</span><h3>${esc(item.organization_name)}</h3><p>${esc(item.contact_name ? item.contact_name + ' · ' : '')}${esc(item.phone)} ${esc(item.city)} ${esc(item.notes)}</p>`;
+    card.innerHTML = `<span class="badge">${esc(item.cooperation_type ? item.cooperation_type + ' · ' : '')}${esc(item.service_type || 'تدريب')} · فريق: ${esc(item.team_size || item.teachers_count || '—')}</span><h3>${esc(item.organization_name)}</h3><p>${esc(item.contact_name ? item.contact_name + ' · ' : '')}${esc(item.phone)} ${esc(item.country || '')} ${esc(item.city)} ${esc(item.email || '')} ${esc(item.notes)}</p>`;
     const actions = document.createElement('div');
     actions.className = 'item-actions';
     actions.append(
