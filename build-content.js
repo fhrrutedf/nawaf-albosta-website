@@ -30,13 +30,13 @@ const robots = [
 
 // Publish only browser assets. Server modules and migrations stay outside dist.
 const publicFiles = [
-  'index.html', 'about.html', 'contact.html', 'links.html',
+  'index.html', 'about.html', 'works.html', 'contact.html', 'links.html',
   'privacy.html', 'programs.html', 'terms.html', 'work-with-me.html',
   'admin/admin.js', 'admin/login.html',
   'campaign/article.html', 'campaign/index.html',
   'campaign/lead.js', 'campaign/style.css',
   'courses/ai-for-teachers.html', 'tracks/marketers.html',
-  'en/about.html', 'en/index.html'
+  'en/about.html', 'en/works.html', 'en/index.html'
 ];
 fs.rmSync('dist', { recursive: true, force: true });
 fs.mkdirSync('dist');

@@ -38,7 +38,10 @@
     <input id="cPhone" name="phone" required maxlength="40" placeholder="00963...">
 
     <label for="cTopic">موضوع الرسالة</label>
-    <select id="cTopic" name="city" required>
+    <!-- name="subject": كان name="city" خطأً — الموضوع ليس مدينة. لا عمود
+         subject في قاعدة البيانات؛ الـ API يحفظه كبادئة «الموضوع: …» في notes
+         ويحوّله إلى service_type الصحيح (انظر api/workshop-request.js). -->
+    <select id="cTopic" name="subject" required>
       <option value="استشارة فردية أو للشركات">حجز استشارة</option>
       <option value="طلب ورشة تدريبية">طلب ورشة تدريبية</option>
       <option value="تعاون إعلاني أو رعاية">تعاون تجاري أو رعاية</option>
@@ -72,16 +75,25 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         organization_name: f.organization_name.value.trim(),
-        city: f.city.value,
+        // الحقل الوحيد للاسم يملأ الاسم والجهة معاً.
+        contact_name: f.organization_name.value.trim(),
+        subject: f.subject.value,
         phone: f.phone.value.trim(),
         notes: f.notes.value.trim(),
-        channel: 'email'
+        // نموذج ويب: القناة 'web' (القيمة القديمة 'email' كانت خاطئة).
+        // service_type لا يُرسل هنا — الـ API يشتقه من الموضوع.
+        channel: 'web'
       })
     });
     if (!res.ok) throw new Error();
-    st.textContent = 'تم استلام رسالتك بنجاح! سأرد عليك في أقرب وقت.';
+    const data = await res.json().catch(() => ({}));
+    // الطلب محفوظ؛ إن فشل الإشعار كلياً يُقال ذلك صراحة بدل نجاح صامت.
+    st.textContent = data.notification && data.notification.status === 'failed'
+      ? 'تم استلام رسالتك وحفظها، لكن تعذّر إرسال الإشعار الفوري — سأطّلع عليها من لوحة الإدارة وأرد عليك.'
+      : 'تم استلام رسالتك بنجاح! سأرد عليك في أقرب وقت.';
     f.reset();
   } catch {
+    // لا reset هنا عمداً: المدخلات تبقى كما كتبها الزائر عند حدوث خطأ.
     st.textContent = 'تعذّر الإرسال حالياً. جرّب التواصل عبر واتساب.';
   } finally {
     btn.disabled = false;

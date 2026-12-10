@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('nawaf_theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+<title>Work Portfolio — Nawaf Ahmed Albostaa | Teaching Samples, Automation &amp; Projects</title>
+<meta name="description" content="Nawaf Albosta's work portfolio: teaching samples from the Syrian context, content creation, automation and smart systems, digital products, innovation projects, and training events — with trainees' work in a separate section.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="canonical" href="https://manasadigital.com/en/works">
+<link rel="alternate" hreflang="ar" href="https://manasadigital.com/works">
+<link rel="alternate" hreflang="en" href="https://manasadigital.com/en/works">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Work Portfolio — Nawaf Albosta">
+<meta property="og:description" content="Teaching samples, content creation, automation and smart systems, digital products, innovation projects, and training events.">
+<meta property="og:image" content="https://manasadigital.com/assets/nawaf-portrait.webp">
+<link rel="stylesheet" href="/assets/design-system.css">
+<link rel="stylesheet" href="/campaign/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Work Portfolio — Nawaf Albosta",
+  "url": "https://manasadigital.com/en/works",
+  "inLanguage": "en",
+  "author": { "@type": "Person", "name": "Nawaf Ahmed Albostaa", "url": "https://manasadigital.com/en/about" }
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBJLWZSD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<style>
+/* Work-page-only styles — everything else comes from the design system.
+   Note: campaign/style.css imposes a global button rule (red background,
+   white text !important), so the filter tabs and lightbox buttons here
+   are restated explicitly to override it. */
+.works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 960px) { .works-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .works-grid { grid-template-columns: 1fr; } }
+.works-grid > article + article { margin-top: 0; }
+.work-card .card-media { margin-bottom: 0; padding: 0; }
+.work-media-btn { display: block !important; width: 100%; padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; cursor: zoom-in; }
+.work-media-btn img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.work-card .card-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.work-card h3 { margin-bottom: 8px; }
+.work-card > .card-body > p { margin-bottom: 14px; }
+.work-meta { margin: 0 0 16px; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.7; }
+.work-meta div { display: grid; grid-template-columns: 86px 1fr; gap: 8px; }
+.work-meta dt { font-weight: 800; color: var(--ink); }
+.work-meta dd { margin: 0; color: var(--muted); }
+.work-foot { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.work-foot .btn { margin-top: 0; }
+.work-tabs { margin-bottom: 26px; }
+.work-tabs button[role="tab"] { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line-strong) !important; border-radius: 999px !important; padding: 9px 20px !important; margin: 0 !important; font-family: var(--head) !important; font-weight: 800 !important; font-size: 15px !important; cursor: pointer; min-height: 44px; }
+.work-tabs button[role="tab"]:hover { border-color: var(--red) !important; color: var(--red-text) !important; }
+.work-tabs button[role="tab"][aria-selected="true"] { background: var(--red-deep) !important; border-color: var(--red-deep) !important; color: #fff !important; }
+.work-tabs button[role="tab"][aria-selected="true"]:hover { color: #fff !important; }
+.trainee-sec { margin-top: 56px; }
+.trainee-note { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+.lightbox button.lb-btn { position: absolute; z-index: 95; width: 46px; height: 46px; border-radius: 50% !important; padding: 0 !important; margin: 0 !important; display: grid !important; place-items: center; background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line-strong) !important; font-size: 20px; cursor: pointer; box-shadow: var(--shadow-md); }
+.lightbox button.lb-btn:hover { border-color: var(--red) !important; color: var(--red-text) !important; background: var(--surface) !important; }
+.lb-close { top: 18px; inset-inline-end: 18px; }
+.lb-prev { top: 50%; transform: translateY(-50%); inset-inline-start: 14px; }
+.lb-next { top: 50%; transform: translateY(-50%); inset-inline-end: 14px; }
+.lb-counter { position: absolute; bottom: 18px; inset-inline-start: 50%; transform: translateX(50%); background: rgba(20,20,20,.72); color: #fff; font-size: 13.5px; font-weight: 700; padding: 5px 14px; border-radius: 999px; z-index: 95; }
+@media (max-width: 640px) { .lb-prev { inset-inline-start: 6px; } .lb-next { inset-inline-end: 6px; } }
+</style>
+<script src="/assets/site-prefs.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap site-header-inner">
+<a class="brand" href="/en"><span class="brand-mark">ن</span><span class="brand-text"><b>Nawaf Albosta</b><span>AI Training &amp; Automation</span></span></a>
+<button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav class="site-nav" id="siteNav" aria-label="Main Navigation"><a href="/en">Home</a><a href="/en/institutes">For Institutes</a><a href="/en/companies">For Companies</a><div class="has-submenu"><a href="/en/courses" aria-haspopup="true">Courses</a><div class="submenu"><a href="/en/courses">All Courses</a><a href="/courses/ai-for-teachers">AI for Teachers</a></div></div><a href="/en/works" class="active" aria-current="page">Work</a><div class="has-submenu"><a href="/en/blog" aria-haspopup="true">Articles &amp; Resources</a><div class="submenu"><a href="/en/blog">Articles &amp; Guides</a><a href="/en#guide">Free Guide</a><a href="/en#resources">Resource Library</a></div></div><div class="has-submenu"><a href="/en/about" aria-haspopup="true">About Nawaf</a><div class="submenu"><a href="/en/about">Bio &amp; Story</a><a href="/assets/nawaf-cv.pdf" target="_blank" rel="noopener">CV (PDF)</a><a href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">Portfolio (PDF)</a></div></div><a href="/contact">Contact</a><a class="btn btn-red btn-sm nav-cta" href="/contact">Contact Us</a><span class="header-controls" id="headerControls"></span></nav>
+</div></header>
+
+<main class="wide">
+  <div class="page-intro">
+    <span class="kicker">Work Portfolio</span>
+    <h1>See My Work</h1>
+    <p style="margin:0;">Real work from training, development, and content creation: teaching samples, automation systems, digital products, innovation projects, and training events. Click any image to view it enlarged, and move between images with your keyboard.</p>
+    <p style="margin:12px 0 0;color:var(--muted);font-size:15px;">The teaching samples come from the Syrian context and can be adapted to Gulf institutions' needs. They are not a numeric measure of training impact, and they do not imply the program has previously run in Gulf curricula. No sample is attributed to a specific author without evidence.</p>
+  </div>
+
+  <div class="tabs work-tabs" role="tablist" aria-label="Filter work by category">
+    <button type="button" role="tab" aria-selected="true" data-filter="all">All (21)</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="teaching">Teaching Samples (5)</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="content">Content Creation (3)</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="automation">Automation &amp; Smart Systems (4)</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="digital">Programming &amp; Digital Products (3)</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="innovation">Innovation Projects (2)</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="training">Training &amp; Events (4)</button>
+  </div>
+
+  <div class="works-grid" id="worksGrid">
+
+    <!-- Teaching samples -->
+    <article class="card work-card" data-cat="teaching" data-title="The Time Detective">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-time-detective.webp" data-caption="The Time Detective — a 9-slide teaching presentation in English" aria-label="Enlarge image: The Time Detective"><img src="/assets/gallery-time-detective.webp" alt="The Time Detective — a teaching presentation explaining Present Simple vs Present Continuous" width="900" height="506" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">Presentations &amp; Stories · English</span>
+        <h3>The Time Detective</h3>
+        <p>A nine-slide presentation explaining the difference between Present Simple and Present Continuous through investigation, with examples and practice questions.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Teaching presentation — 9 slides (PPTX)</dd></div>
+          <div><dt>Problem</dt><dd>Students confuse two tenses; a detective story makes the rule memorable</dd></div>
+          <div><dt>Output</dt><dd>Classroom-ready slides with examples and practice questions</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Sample from the AI for Teachers program</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1rrAzoYm7co-u4rFnqWaBjlTE-CjpPUrZ/view" target="_blank" rel="noopener">View the original sample ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="teaching" data-title="The Hungry Factory">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-hungry-factory.webp" data-caption="The Hungry Factory — an illustrated history story" aria-label="Enlarge image: The Hungry Factory"><img src="/assets/gallery-hungry-factory.webp" alt="The Hungry Factory — an illustrated story linking the Industrial Revolution and colonial expansion" width="637" height="900" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">Presentations &amp; Stories · History</span>
+        <h3>The Hungry Factory</h3>
+        <p>An illustrated story linking the Industrial Revolution and colonial expansion in simple narration, with discussion questions and learning activities.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Illustrated teaching story (PDF)</dd></div>
+          <div><dt>Problem</dt><dd>An abstract history lesson becomes a visual story students follow and remember</dd></div>
+          <div><dt>Output</dt><dd>Classroom-ready illustrated story with discussion questions and activities</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Sample from the AI for Teachers program</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1vUXQXil-bDbnJwJpd_QF9_9s8ByJSOI8/view" target="_blank" rel="noopener">View the original sample ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="teaching" data-title="Sequences Guide">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-sequences.webp" data-caption="Sequences Guide — a teaching visual in maths" aria-label="Enlarge image: Sequences Guide"><img src="/assets/gallery-sequences.webp" alt="Sequences monotonicity guide — a teaching visual in maths" width="900" height="502" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">Visual Aids · Maths</span>
+        <h3>Sequences Guide</h3>
+        <p>A teaching visual comparing monotonicity cases and showing how to study a sequence through difference, ratio, and the associated function.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Teaching visual (WEBP)</dd></div>
+          <div><dt>Problem</dt><dd>Monotonicity cases scattered across notes; one visual organizes them for revision</dd></div>
+          <div><dt>Output</dt><dd>A visual comparing monotonicity cases and study methods</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Sample from the AI for Teachers program</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/11a52KqaQTnRsKaTg25a15OodmQWe86Ht/view" target="_blank" rel="noopener">View the original sample ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="teaching" data-title="Verse Meaning Map">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-verses-map.webp" data-caption="Verse Meaning Map — a mind map in Arabic" aria-label="Enlarge image: Verse Meaning Map"><img src="/assets/gallery-verses-map.webp" alt="Mind map of the first three verses — Arabic" width="900" height="450" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">Visual Aids · Arabic</span>
+        <h3>Verse Meaning Map</h3>
+        <p>A mind map clarifying the central meanings of the first three verses (“Until when will you remain heedless?!” by Jameel Sidqi al-Zahawi), linking vocabulary to connotations and ideas.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Teaching mind map (PNG)</dd></div>
+          <div><dt>Problem</dt><dd>Breaking a poem into clear themes so students grasp and retain its meanings</dd></div>
+          <div><dt>Output</dt><dd>A three-theme mind map linking vocabulary to connotations</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Sample from the AI for Teachers program</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1v7wFvwNXd2LfGRTjmIlp6OdzVi9KdL2y/view" target="_blank" rel="noopener">View the original sample ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="teaching" data-title="The Sentence Lab">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-sentence-lab.webp" data-caption="The Sentence Lab — sentence correction exercises in English" aria-label="Enlarge image: The Sentence Lab"><img src="/assets/gallery-sentence-lab.webp" alt="The Sentence Lab — sentence correction exercises with an answer key" width="636" height="900" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">Preparation &amp; Assessment · English</span>
+        <h3>The Sentence Lab</h3>
+        <p>Exercises for correcting sentences and choosing the right tense, with an answer key for review.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Exercise and assessment sheet (PDF)</dd></div>
+          <div><dt>Problem</dt><dd>Training students to spot the error themselves instead of memorizing the rule</dd></div>
+          <div><dt>Output</dt><dd>Classroom-ready exercises with an answer key</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Sample from the AI for Teachers program</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1WiWd_ioW7WPiiUIoy8M99RAVJWGMKN2u/view" target="_blank" rel="noopener">View the original sample ↗</a></div>
+      </div>
+    </article>
+
+    <!-- Content creation -->
+    <article class="card work-card" data-cat="content" data-title="Learn Claude series">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/nawaf-portrait.webp" data-caption="“Learn Claude” series — 100+ short training videos" aria-label="Enlarge image: Learn Claude series"><img src="/assets/nawaf-portrait.webp" alt="Nawaf Albosta — creator and host of the Learn Claude series" width="1122" height="1402" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">Short Training Video Series</span>
+        <h3>“Learn Claude” Series</h3>
+        <p>100+ short training videos on using AI, each clip teaching one practical application in a direct, concise style.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Short video series (reels)</dd></div>
+          <div><dt>Problem</dt><dd>Short, practical teaching: one clear skill per clip</dd></div>
+          <div><dt>Output</dt><dd>100+ clips published on Instagram and Facebook</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Series creator and host</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://www.instagram.com/noaf.ai/" target="_blank" rel="noopener">Watch the series on Instagram ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="content" data-title="Practical Articles &amp; Guides">
+      <div class="card-body">
+        <span class="badge">Written Content Library</span>
+        <h3>Practical Articles &amp; Guides</h3>
+        <p>A library of practical articles and guides on using AI in daily work for teachers, marketers, and content creators.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Published articles and free guides</dd></div>
+          <div><dt>Problem</dt><dd>Documented, practical explanations instead of tool lists</dd></div>
+          <div><dt>Output</dt><dd>Articles with summaries, FAQs, and internal links</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Author and trainer</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/en/blog">Browse the articles &amp; guides →</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="content" data-title="Free Prompt Guide">
+      <div class="card-body">
+        <span class="badge">Free Guide · PDF</span>
+        <h3>Free Prompt Guide</h3>
+        <p>Five ready-to-copy prompts for daily work: lesson preparation, simplifying ideas, writing content, and organizing tasks.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Free downloadable digital guide</dd></div>
+          <div><dt>Problem</dt><dd>An immediate practical start with no prior technical experience</dd></div>
+          <div><dt>Output</dt><dd>PDF with five ready-to-use prompts</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Author and trainer</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/en#guide">Download the free guide →</a></div>
+      </div>
+    </article>
+
+    <!-- Automation & smart systems -->
+    <article class="card work-card" data-cat="automation" data-title="Agricultural Task Automation">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/agri-automation-01.webp" data-caption="Agricultural task-automation workshop — ICT Incubator, Homs" aria-label="Enlarge image: Agricultural task automation"><img src="/assets/agri-automation-01.webp" alt="Agricultural task-automation workshop at the ICT Incubator in Homs" width="1080" height="810" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">Hands-on Automation Workshop</span>
+        <h3>Agricultural Task Automation</h3>
+        <p>A hands-on workshop at the ICT Incubator in Homs (6 July 2025) on automating repetitive agricultural tasks with AI.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>In-person automation workshop</dd></div>
+          <div><dt>Problem</dt><dd>Cutting repetitive agricultural work with practical, applicable solutions</dd></div>
+          <div><dt>Output</dt><dd>In-person workshop with direct hands-on practice</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Workshop trainer</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/en/about">More about Nawaf →</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="automation" data-title="Smart Customer-Service Assistants">
+      <div class="card-body">
+        <span class="badge">Smart System</span>
+        <h3>Smart Customer-Service Assistants</h3>
+        <p>Smart assistants that answer customer questions, extract information from company files, and prepare reports and summaries.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>AI agent</dd></div>
+          <div><dt>Problem</dt><dd>Fast, accurate answers without waiting for staff — with data staying inside the organization</dd></div>
+          <div><dt>Output</dt><dd>A smart assistant working on the organization's own data and files</dd></div>
+          <div><dt>Nawaf's role</dt><dd>System designer and implementer</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/en/companies">Automation services for companies →</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="automation" data-title="Communication, Follow-up &amp; Sales Automation">
+      <div class="card-body">
+        <span class="badge">Automation System</span>
+        <h3>Communication, Follow-up &amp; Sales Automation</h3>
+        <p>Automating message organization, follow-up, and sales, so every message reaches its place and every customer is followed up without repetitive manual work.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Business automation system</dd></div>
+          <div><dt>Problem</dt><dd>Removing repetitive manual work from communication and follow-up</dd></div>
+          <div><dt>Output</dt><dd>An organized automation flow for messages, follow-up, and sales</dd></div>
+          <div><dt>Nawaf's role</dt><dd>System designer and implementer</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/en/companies">Automation services for companies →</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="automation" data-title="Health Automation — Northern Border University">
+      <div class="card-body">
+        <span class="badge">Automation within a project team</span>
+        <h3>Health Automation — Northern Border University</h3>
+        <p>Implementing the automation side within the “Smart Rescuer Ring — Pulse Ring” project team at Northern Border University, Saudi Arabia.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Automation side of a group innovation project</dd></div>
+          <div><dt>Problem</dt><dd>Supporting emergency response through automation and wearables</dd></div>
+          <div><dt>Output</dt><dd>Automation implemented within the project team</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Project team member — automation implementation</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/en/about#science">Scientific participation →</a></div>
+      </div>
+    </article>
+
+    <!-- Programming & digital products -->
+    <article class="card work-card" data-cat="digital" data-title="Manasa Digital Platform">
+      <div class="card-body">
+        <span class="badge">Web Platform</span>
+        <h3>Manasa Digital Platform</h3>
+        <p>An Arabic platform for buying and selling digital products and training courses, bringing content creators and buyers together in one place.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Live web platform</dd></div>
+          <div><dt>Problem</dt><dd>Enabling Arabic content creators to sell their digital products</dd></div>
+          <div><dt>Output</dt><dd>Live platform: manasadigital.com</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Founder and developer</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://manasadigital.com/">Visit the platform ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="digital" data-title="Course Platform">
+      <div class="card-body">
+        <span class="badge">Learning Platform</span>
+        <h3>Course Platform</h3>
+        <p>The recorded-courses platform and teaching-material sample library, hosting the AI for Teachers course.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Live learning platform</dd></div>
+          <div><dt>Problem</dt><dd>Self-paced, organized learning in Arabic, any time</dd></div>
+          <div><dt>Output</dt><dd>Live platform: course.manasadigital.com</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Founder and trainer</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://course.manasadigital.com/" target="_blank" rel="noopener">Visit the course platform ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="digital" data-title="AI for Teachers Course">
+      <div class="card-body">
+        <span class="badge">Digital Product · Recorded Course</span>
+        <h3>AI for Teachers Course</h3>
+        <p>A recorded course on applying AI to lesson preparation, explanation, and assessment: about 12 units (about 5.5 hours) with 4 live follow-up sessions.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Recorded digital course</dd></div>
+          <div><dt>Problem</dt><dd>Faster preparation, clearer explanation, more accurate assessment for teachers</dd></div>
+          <div><dt>Output</dt><dd>12 recorded units + PDF files + prompt library + final project</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Trainer and course designer</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/courses/ai-for-teachers">Course details →</a></div>
+      </div>
+    </article>
+
+    <!-- Innovation projects -->
+    <article class="card work-card" data-cat="innovation" data-title="Smart Rescuer Ring — Pulse Ring">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/pulse-ring.webp" data-caption="Smart Rescuer Ring — Pulse Ring: project display board" aria-label="Enlarge image: Smart Rescuer Ring"><img src="/assets/pulse-ring.webp" alt="Smart Rescuer Ring — Pulse Ring project display board" width="1200" height="1600" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">Group Innovation Project</span>
+        <h3>Smart Rescuer Ring — Pulse Ring</h3>
+        <p>A group innovation project using AI and wearables to monitor vital signs, alert to health risks, and support emergency response.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Innovation project — concept model and display board</dd></div>
+          <div><dt>Problem</dt><dd>Faster emergency response through monitoring and alerts</dd></div>
+          <div><dt>Output</dt><dd>Display board and concept model presented at the Scientific Forum 2026</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Project team member — automation implementation</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/en/about#science">Scientific participation →</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="innovation" data-title="Scientific Forum 2026">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/forum-board.webp" data-caption="Scientific Forum 2026 — Northern Border University, Saudi Arabia" aria-label="Enlarge image: Scientific Forum 2026"><img src="/assets/forum-board.webp" alt="Scientific Forum 2026 board — Northern Border University" width="1200" height="675" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">Scientific Participation</span>
+        <h3>Scientific Forum 2026 — Northern Border University</h3>
+        <p>Participation as part of the “Smart Rescuer Ring — Pulse Ring” project team at the Scientific Forum 2026, Northern Border University, Saudi Arabia.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Group scientific participation</dd></div>
+          <div><dt>Problem</dt><dd>Presenting an innovation project to a scientific community</dd></div>
+          <div><dt>Output</dt><dd>Certificate of appreciation for the participation</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Project team member</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/en/about#science">Scientific participation →</a></div>
+      </div>
+    </article>
+
+    <!-- Training & events -->
+    <article class="card work-card" data-cat="training" data-title="Digital Teacher Preparation Course">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/digital-teacher-01.webp" data-caption="Digital Teacher Preparation Course — Sawaed Center, Homs" aria-label="Enlarge image: Digital Teacher course"><img src="/assets/digital-teacher-01.webp" alt="Part of the Digital Teacher Preparation Course at Sawaed Center in Homs" width="945" height="516" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">In-person Training</span>
+        <h3>Digital Teacher Preparation Course — Sawaed Center, Homs</h3>
+        <p>In-person training for teachers on using AI tools in daily teaching tasks, from preparation to assessment.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>In-person training course</dd></div>
+          <div><dt>Problem</dt><dd>A digital teacher who handles daily tasks with practical AI tools</dd></div>
+          <div><dt>Output</dt><dd>Teachers trained in AI preparation, presentations, and assessment</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Trainer</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/en/institutes">Institute teachers program →</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="training" data-title="“How to Study with AI” Workshop">
+      <div class="card-body">
+        <span class="badge">University Workshop</span>
+        <h3>“How to Study with AI” Workshop — Hama University</h3>
+        <p>A workshop for university students (40–50 students) on 29 November 2026, in cooperation with the Student Union: hands-on studying with AI.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>University training workshop</dd></div>
+          <div><dt>Problem</dt><dd>A practical study method instead of random memorization</dd></div>
+          <div><dt>Output</dt><dd>In-person university workshop with direct practice</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Trainer</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/en/about">More about Nawaf →</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="training" data-title="AI for Teachers Institute Program">
+      <div class="card-body">
+        <span class="badge">Institutional Program · 12 live hours</span>
+        <h3>AI for Teachers Institute Program</h3>
+        <p>A training partnership program for institutes and schools: 6 live sessions × 2 hours, with a teaching-portfolio project, output review, and two months of follow-up.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Institutional training program</dd></div>
+          <div><dt>Problem</dt><dd>Institute teachers produce a teaching portfolio from their own subjects</dd></div>
+          <div><dt>Output</dt><dd>A teaching portfolio per teacher + a corrected final project</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Trainer and program designer</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/en/institutes">Program details →</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="training" data-title="Syria Marketing Trip Forum">
+      <div class="card-body">
+        <span class="badge">Talk at a Forum</span>
+        <h3>Syria Marketing Trip Forum</h3>
+        <p>Speaking at the forum by invitation from Khibra Training Company, delivering a talk on using AI in marketing.</p>
+        <dl class="work-meta">
+          <div><dt>Project type</dt><dd>Talk at a professional forum</dd></div>
+          <div><dt>Problem</dt><dd>Direct marketing applications of AI</dd></div>
+          <div><dt>Output</dt><dd>An interactive talk; attendance of the segment exceeded 1,100 people, per the trainer's estimate</dd></div>
+          <div><dt>Nawaf's role</dt><dd>Speaker</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/en/about">More about Nawaf →</a></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Trainees' work: a section fully separate from the trainer's work -->
+  <section class="trainee-sec" aria-labelledby="trainee-h">
+    <div class="sec-head">
+      <span class="kicker">Separate Section</span>
+      <h2 id="trainee-h">Trainees' Work</h2>
+      <p>Outputs from trainees of the AI Content Creation course — shown here separately from the trainer's work, to illustrate what a trainee produces after training.</p>
+    </div>
+    <p class="trainee-note">These are training samples from trainees' work, not a claim of sales results or commercial endorsement.</p>
+    <div class="works-grid">
+      <article class="card work-card">
+        <div class="card-body">
+          <span class="badge">Visual Identity · Trainee work</span>
+          <h3>Al-Qaisi Veterinary Center Identity</h3>
+          <p>A complete visual identity — from logo to print and social designs — one of the outputs of the AI Content Creation course trainees.</p>
+          <dl class="work-meta">
+            <div><dt>Output</dt><dd>Full identity project (14 pages)</dd></div>
+            <div><dt>Role</dt><dd>Trainee output — supervision &amp; training: Nawaf Albosta</dd></div>
+          </dl>
+          <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1GoIRsOphIDtRyRfU4PeTIvmCZ0dxXVR1/view" target="_blank" rel="noopener">View the full project ↗</a></div>
+        </div>
+      </article>
+      <article class="card work-card">
+        <div class="card-body">
+          <span class="badge">Video Ad · Trainee work</span>
+          <h3>Sweets Ad</h3>
+          <p>A product-showcase AI video ad — a short ad from the AI Content Creation course trainees.</p>
+          <dl class="work-meta">
+            <div><dt>Output</dt><dd>Video ad — 25 seconds</dd></div>
+            <div><dt>Role</dt><dd>Trainee output — supervision &amp; training: Nawaf Albosta</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="card work-card">
+        <div class="card-body">
+          <span class="badge">Video Ad · Trainee work</span>
+          <h3>“Talat Qamar” Ad</h3>
+          <p>A store AI video ad — a short ad from the AI Content Creation course trainees.</p>
+          <dl class="work-meta">
+            <div><dt>Output</dt><dd>Video ad — 46 seconds</dd></div>
+            <div><dt>Role</dt><dd>Trainee output — supervision &amp; training: Nawaf Albosta</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="card work-card">
+        <div class="card-body">
+          <span class="badge">Video Ad · Trainee work</span>
+          <h3>PETAL &amp; POEM Ad</h3>
+          <p>A flowers AI video ad — a short ad from the AI Content Creation course trainees.</p>
+          <dl class="work-meta">
+            <div><dt>Output</dt><dd>Video ad — 32 seconds</dd></div>
+            <div><dt>Role</dt><dd>Trainee output — supervision &amp; training: Nawaf Albosta</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="card work-card">
+        <div class="card-body">
+          <span class="badge">Visual Story · Trainee work</span>
+          <h3>The Visual Story</h3>
+          <p>Connected cinematic scenes about the grandmother and the old Quran — a visual story from the AI Content Creation course trainees.</p>
+          <dl class="work-meta">
+            <div><dt>Output</dt><dd>Visual-story clip</dd></div>
+            <div><dt>Role</dt><dd>Trainee output — supervision &amp; training: Nawaf Albosta</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="card work-card">
+        <div class="card-body">
+          <span class="badge">Portfolio</span>
+          <h3>All Trainees' Work in One File</h3>
+          <p>Preview links for the four video ads are in the full portfolio file (PDF).</p>
+          <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">View the portfolio (PDF) ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:48px;">
+    <a class="btn btn-red" href="/en/institutes">Discuss a Training Partnership</a>
+    <a class="btn btn-ghost" href="/en/about">About Nawaf</a>
+    <a class="btn btn-ghost" href="/contact">Contact Us</a>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close preview">✕</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next image">›</button>
+  <span class="lb-counter" id="lbCounter" aria-live="polite"></span>
+</div>
+
+<footer class="site-footer"><div class="wrap">
+<span>© 2026 Nawaf Albosta — All rights reserved</span>
+<span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/links">Links</a></span>
+</div></footer>
+
+<script>
+(function () {
+  /* Category filter tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.work-tabs [role="tab"]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#worksGrid .work-card'));
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      var f = tab.getAttribute('data-filter');
+      cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
+    });
+  });
+
+  /* Lightbox: navigates only within the currently visible (filtered) images.
+     In RTL: ArrowLeft = next, ArrowRight = previous. */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbCounter = document.getElementById('lbCounter');
+  var lastFocused = null;
+  var current = 0;
+
+  function visibleItems() {
+    return Array.prototype.slice.call(document.querySelectorAll('#worksGrid .work-card:not([hidden]) .work-media-btn'));
+  }
+  function show(i) {
+    var items = visibleItems();
+    if (!items.length) return;
+    current = (i + items.length) % items.length;
+    var btn = items[current];
+    lbImg.src = btn.getAttribute('data-full');
+    lbImg.alt = btn.getAttribute('data-caption') || '';
+    lbCap.textContent = btn.getAttribute('data-caption') || '';
+    lbCounter.textContent = (current + 1) + ' / ' + items.length;
+  }
+  function open(i, trigger) {
+    lastFocused = trigger || document.activeElement;
+    lb.hidden = false;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    show(i);
+    document.getElementById('lbClose').focus();
+  }
+  function close() {
+    lb.classList.remove('open');
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+  document.querySelectorAll('.work-media-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      open(visibleItems().indexOf(btn), btn);
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function () { show(current - 1); });
+  document.getElementById('lbNext').addEventListener('click', function () { show(current + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(current + 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(current - 1); }
+    else if (e.key === 'Tab') {
+      var f = [document.getElementById('lbClose'), document.getElementById('lbPrev'), document.getElementById('lbNext')];
+      var idx = f.indexOf(document.activeElement);
+      if (e.shiftKey && idx <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && idx === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

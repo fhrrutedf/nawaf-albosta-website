@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('nawaf_theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+<title>معرض الأعمال — نواف أحمد الإبراهيم البوسطة | نماذج تعليمية وأتمتة ومشاريع</title>
+<meta name="description" content="معرض أعمال نواف البوسطة: نماذج تعليمية من السياق السوري، صناعة محتوى، أتمتة وأنظمة ذكية، منتجات رقمية، مشاريع ابتكارية، وتدريب وفعاليات — مع أعمال المتدربين في قسم مستقل.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="canonical" href="https://manasadigital.com/works">
+<link rel="alternate" hreflang="ar" href="https://manasadigital.com/works">
+<link rel="alternate" hreflang="en" href="https://manasadigital.com/en/works">
+<meta property="og:type" content="website">
+<meta property="og:title" content="معرض الأعمال — نواف البوسطة">
+<meta property="og:description" content="نماذج تعليمية، صناعة محتوى، أتمتة وأنظمة ذكية، منتجات رقمية، مشاريع ابتكارية، وتدريب وفعاليات.">
+<meta property="og:image" content="https://manasadigital.com/assets/nawaf-portrait.webp">
+<link rel="stylesheet" href="/assets/design-system.css">
+<link rel="stylesheet" href="/campaign/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "معرض الأعمال — نواف البوسطة",
+  "url": "https://manasadigital.com/works",
+  "inLanguage": "ar",
+  "author": { "@type": "Person", "name": "نواف أحمد الإبراهيم البوسطة", "url": "https://manasadigital.com/about" }
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBJLWZSD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<style>
+/* خاص بصفحة المعرض فقط — بقية الأنماط من نظام التصميم.
+   ملاحظة: campaign/style.css يفرض قاعدة button عامة (خلفية حمراء ونص
+   أبيض !important)، لذلك أزرار التبويبات والـ Lightbox هنا تُعاد
+   صياغتها صراحةً لتتجاوز تلك القاعدة. */
+.works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 960px) { .works-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .works-grid { grid-template-columns: 1fr; } }
+.works-grid > article + article { margin-top: 0; }
+.work-card .card-media { margin-bottom: 0; padding: 0; }
+.work-media-btn { display: block !important; width: 100%; padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; cursor: zoom-in; }
+.work-media-btn img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.work-card .card-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.work-card h3 { margin-bottom: 8px; }
+.work-card > .card-body > p { margin-bottom: 14px; }
+.work-meta { margin: 0 0 16px; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.7; }
+.work-meta div { display: grid; grid-template-columns: 86px 1fr; gap: 8px; }
+.work-meta dt { font-weight: 800; color: var(--ink); }
+.work-meta dd { margin: 0; color: var(--muted); }
+.work-foot { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.work-foot .btn { margin-top: 0; }
+.work-tabs { margin-bottom: 26px; }
+.work-tabs button[role="tab"] { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line-strong) !important; border-radius: 999px !important; padding: 9px 20px !important; margin: 0 !important; font-family: var(--head) !important; font-weight: 800 !important; font-size: 15px !important; cursor: pointer; min-height: 44px; }
+.work-tabs button[role="tab"]:hover { border-color: var(--red) !important; color: var(--red-text) !important; }
+.work-tabs button[role="tab"][aria-selected="true"] { background: var(--red-deep) !important; border-color: var(--red-deep) !important; color: #fff !important; }
+.work-tabs button[role="tab"][aria-selected="true"]:hover { color: #fff !important; }
+.trainee-sec { margin-top: 56px; }
+.trainee-note { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+.lightbox button.lb-btn { position: absolute; z-index: 95; width: 46px; height: 46px; border-radius: 50% !important; padding: 0 !important; margin: 0 !important; display: grid !important; place-items: center; background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line-strong) !important; font-size: 20px; cursor: pointer; box-shadow: var(--shadow-md); }
+.lightbox button.lb-btn:hover { border-color: var(--red) !important; color: var(--red-text) !important; background: var(--surface) !important; }
+.lb-close { top: 18px; inset-inline-end: 18px; }
+.lb-prev { top: 50%; transform: translateY(-50%); inset-inline-start: 14px; }
+.lb-next { top: 50%; transform: translateY(-50%); inset-inline-end: 14px; }
+.lb-counter { position: absolute; bottom: 18px; inset-inline-start: 50%; transform: translateX(50%); background: rgba(20,20,20,.72); color: #fff; font-size: 13.5px; font-weight: 700; padding: 5px 14px; border-radius: 999px; z-index: 95; }
+@media (max-width: 640px) { .lb-prev { inset-inline-start: 6px; } .lb-next { inset-inline-end: 6px; } }
+</style>
+<script src="/assets/site-prefs.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap site-header-inner">
+<a class="brand" href="/"><span class="brand-mark">ن</span><span class="brand-text"><b>نواف البوسطة</b><span>مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال</span></span></a>
+<button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="siteNav"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav class="site-nav" id="siteNav" aria-label="التنقل الرئيسي"><a href="/">الرئيسية</a><a href="/institutes">المعاهد</a><a href="/companies">الشركات</a><div class="has-submenu"><a href="/courses" aria-haspopup="true">الكورسات</a><div class="submenu"><a href="/courses">كل الكورسات</a><a href="/courses/ai-for-teachers">الذكاء الاصطناعي للمعلمين</a></div></div><a href="/works" class="active" aria-current="page">الأعمال</a><div class="has-submenu"><a href="/learn/" aria-haspopup="true">المقالات والموارد</a><div class="submenu"><a href="/learn/">المقالات والأدلة</a><a href="/#guide">الدليل المجاني</a><a href="/#resources">مكتبة الموارد</a></div></div><div class="has-submenu"><a href="/about" aria-haspopup="true">عن نواف</a><div class="submenu"><a href="/about">السيرة والقصة</a><a href="/assets/nawaf-cv.pdf" target="_blank" rel="noopener">السيرة الذاتية (PDF)</a><a href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">ملف الأعمال (PDF)</a></div></div><a href="/contact">تواصل</a><a class="btn btn-red btn-sm nav-cta" href="/contact">تواصل معنا</a><span class="header-controls" id="headerControls"></span></nav>
+</div></header>
+
+<main class="wide">
+  <div class="page-intro">
+    <span class="kicker">معرض الأعمال</span>
+    <h1>شوف شغلي</h1>
+    <p style="margin:0;">أعمال حقيقية من التدريب والبرمجة وصناعة المحتوى: نماذج تعليمية، وأنظمة أتمتة، ومنتجات رقمية، ومشاريع ابتكارية، وفعاليات تدريبية. اضغط على أي صورة لمعاينتها مكبّرة، وتنقّل بين الصور بلوحة المفاتيح.</p>
+    <p style="margin:12px 0 0;color:var(--muted);font-size:15px;">النماذج التعليمية من السياق السوري، قابلة للتكييف مع احتياجات المؤسسات الخليجية، وليست قياساً رقمياً لأثر التدريب، ولا تدل على تنفيذ سابق للبرنامج في المناهج الخليجية. لا يُنسب أي نموذج لمؤلف معين دون إثبات.</p>
+  </div>
+
+  <div class="tabs work-tabs" role="tablist" aria-label="تصفية الأعمال حسب التصنيف">
+    <button type="button" role="tab" aria-selected="true" data-filter="all">الكل (21)</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="teaching">نماذج تعليمية (5)</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="content">صناعة المحتوى (3)</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="automation">الأتمتة والأنظمة الذكية (4)</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="digital">البرمجة والمنتجات الرقمية (3)</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="innovation">المشاريع الابتكارية (2)</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="training">التدريب والفعاليات (4)</button>
+  </div>
+
+  <div class="works-grid" id="worksGrid">
+
+    <!-- نماذج تعليمية -->
+    <article class="card work-card" data-cat="teaching" data-title="محقق الزمن">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-time-detective.webp" data-caption="محقق الزمن — عرض تعليمي من 9 شرائح في اللغة الإنجليزية" aria-label="تكبير صورة: محقق الزمن"><img src="/assets/gallery-time-detective.webp" alt="محقق الزمن — عرض تعليمي يشرح الفرق بين المضارع البسيط والمستمر" width="900" height="506" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">عروض وقصص · اللغة الإنجليزية</span>
+        <h3>محقق الزمن</h3>
+        <p>عرض تعليمي يشرح الفرق بين المضارع البسيط والمستمر بأسلوب استقصائي، مع أمثلة وأسئلة تطبيقية.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>عرض تقديمي تعليمي — 9 شرائح (PPTX)</dd></div>
+          <div><dt>الهدف</dt><dd>تبسيط قاعدة زمنية يخلط فيها الطلاب، عبر قصة تحقيق بدل الشرح المجرد</dd></div>
+          <div><dt>المخرج</dt><dd>عرض جاهز للصف بأمثلة وأسئلة تطبيقية</dd></div>
+          <div><dt>دور نواف</dt><dd>نموذج من مخرجات برنامج الذكاء الاصطناعي للمعلمين</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1rrAzoYm7co-u4rFnqWaBjlTE-CjpPUrZ/view" target="_blank" rel="noopener">استعراض النموذج الأصلي ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="teaching" data-title="المصنع الجائع">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-hungry-factory.webp" data-caption="المصنع الجائع — قصة مصورة في التاريخ" aria-label="تكبير صورة: المصنع الجائع"><img src="/assets/gallery-hungry-factory.webp" alt="المصنع الجائع — قصة مصورة تربط الثورة الصناعية والتوسع الاستعماري" width="637" height="900" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">عروض وقصص · التاريخ</span>
+        <h3>المصنع الجائع</h3>
+        <p>قصة مصورة تربط الثورة الصناعية والتوسع الاستعماري بسرد مبسط، مع أسئلة للنقاش وأنشطة تعليمية.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>قصة مصورة تعليمية (PDF)</dd></div>
+          <div><dt>الهدف</dt><dd>تحويل درس تاريخي مجرد إلى سرد بصري يفهمه الطالب ويتذكره</dd></div>
+          <div><dt>المخرج</dt><dd>قصة مصورة جاهزة للصف مع أسئلة نقاش وأنشطة</dd></div>
+          <div><dt>دور نواف</dt><dd>نموذج من مخرجات برنامج الذكاء الاصطناعي للمعلمين</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1vUXQXil-bDbnJwJpd_QF9_9s8ByJSOI8/view" target="_blank" rel="noopener">استعراض النموذج الأصلي ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="teaching" data-title="دليل المتتاليات">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-sequences.webp" data-caption="دليل المتتاليات — رسم تعليمي في الرياضيات" aria-label="تكبير صورة: دليل المتتاليات"><img src="/assets/gallery-sequences.webp" alt="دليل دراسة اطراد المتتاليات — رسم تعليمي في الرياضيات" width="900" height="502" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">وسائل بصرية · الرياضيات</span>
+        <h3>دليل المتتاليات</h3>
+        <p>رسم تعليمي يقارن حالات الاطراد ويعرض طرق دراسة المتتالية من خلال الفرق والنسبة والتابع المرتبط.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>وسيلة تعليمية بصرية (WEBP)</dd></div>
+          <div><dt>الهدف</dt><dd>تنظيم مفهوم الاطراد في صورة واحدة يرجع إليها الطالب عند المراجعة</dd></div>
+          <div><dt>المخرج</dt><dd>رسم تعليمي يقارن حالات الاطراد وطرق الدراسة</dd></div>
+          <div><dt>دور نواف</dt><dd>نموذج من مخرجات برنامج الذكاء الاصطناعي للمعلمين</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/11a52KqaQTnRsKaTg25a15OodmQWe86Ht/view" target="_blank" rel="noopener">استعراض النموذج الأصلي ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="teaching" data-title="خريطة فهم الأبيات">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-verses-map.webp" data-caption="خريطة فهم الأبيات — خريطة ذهنية في اللغة العربية" aria-label="تكبير صورة: خريطة فهم الأبيات"><img src="/assets/gallery-verses-map.webp" alt="خريطة فهم الأبيات الثلاثة الأولى — خريطة ذهنية في اللغة العربية" width="900" height="450" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">وسائل بصرية · اللغة العربية</span>
+        <h3>خريطة فهم الأبيات</h3>
+        <p>خريطة ذهنية توضح المعاني المحورية للأبيات الثلاثة الأولى «حتّام تغفل؟!» للشاعر جميل صدقي الزهاوي، وتربط المفردات بالدلالات والأفكار.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>خريطة ذهنية تعليمية (PNG)</dd></div>
+          <div><dt>الهدف</dt><dd>تفكيك نص شعري إلى محاور واضحة تسهل فهمه وحفظ معانيه</dd></div>
+          <div><dt>المخرج</dt><dd>خريطة ذهنية من ثلاثة محاور تربط المفردات بالدلالات</dd></div>
+          <div><dt>دور نواف</dt><dd>نموذج من مخرجات برنامج الذكاء الاصطناعي للمعلمين</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1v7wFvwNXd2LfGRTjmIlp6OdzVi9KdL2y/view" target="_blank" rel="noopener">استعراض النموذج الأصلي ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="teaching" data-title="مختبر الجملة">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-sentence-lab.webp" data-caption="مختبر الجملة — تدريبات تصحيح الجمل في اللغة الإنجليزية" aria-label="تكبير صورة: مختبر الجملة"><img src="/assets/gallery-sentence-lab.webp" alt="مختبر الجملة — تدريبات تصحيح الجمل واختيار الزمن المناسب" width="636" height="900" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">تحضير وتقويم · اللغة الإنجليزية</span>
+        <h3>مختبر الجملة</h3>
+        <p>تدريبات لتصحيح الجمل واختيار الزمن المناسب، مع مفتاح إجابات للمراجعة.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>ورقة تدريبات وتقويم (PDF)</dd></div>
+          <div><dt>الهدف</dt><dd>تدريب الطالب على اكتشاف الخطأ بنفسه بدل حفظ القاعدة فقط</dd></div>
+          <div><dt>المخرج</dt><dd>تدريبات قابلة للاستخدام داخل الصف مع مفتاح إجابات</dd></div>
+          <div><dt>دور نواف</dt><dd>نموذج من مخرجات برنامج الذكاء الاصطناعي للمعلمين</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1WiWd_ioW7WPiiUIoy8M99RAVJWGMKN2u/view" target="_blank" rel="noopener">استعراض النموذج الأصلي ↗</a></div>
+      </div>
+    </article>
+
+    <!-- صناعة المحتوى -->
+    <article class="card work-card" data-cat="content" data-title="سلسلة «تعلّم كلود»">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/nawaf-portrait.webp" data-caption="سلسلة «تعلّم كلود» — أكثر من 100 فيديو تدريبي قصير" aria-label="تكبير صورة: سلسلة تعلّم كلود"><img src="/assets/nawaf-portrait.webp" alt="نواف البوسطة — مقدّم سلسلة تعلّم كلود" width="1122" height="1402" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">سلسلة فيديو تعليمية قصيرة</span>
+        <h3>سلسلة «تعلّم كلود»</h3>
+        <p>أكثر من 100 فيديو تدريبي قصير حول استخدام الذكاء الاصطناعي، كل مقطع يشرح تطبيقاً عملياً واحداً بأسلوب مباشر.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>سلسلة فيديو قصيرة (ريلز)</dd></div>
+          <div><dt>الهدف</dt><dd>تعليم عملي موجز: مهارة واحدة واضحة في كل مقطع</dd></div>
+          <div><dt>المخرج</dt><dd>أكثر من 100 مقطع منشور على إنستغرام وفيسبوك</dd></div>
+          <div><dt>دور نواف</dt><dd>صانع السلسلة ومقدّمها</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://www.instagram.com/noaf.ai/" target="_blank" rel="noopener">شاهد السلسلة على إنستغرام ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="content" data-title="المقالات والأدلة العملية">
+      <div class="card-body">
+        <span class="badge">مكتبة محتوى مكتوب</span>
+        <h3>المقالات والأدلة العملية</h3>
+        <p>مكتبة مقالات وأدلة عملية عن توظيف الذكاء الاصطناعي في الشغل اليومي للمعلمين والمسوّقين وصنّاع المحتوى.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>مقالات وأدلة مجانية منشورة</dd></div>
+          <div><dt>الهدف</dt><dd>شرح تطبيقي موثق بدل استعراض الأدوات</dd></div>
+          <div><dt>المخرج</dt><dd>مقالات بملخصات وأسئلة شائعة وروابط داخلية</dd></div>
+          <div><dt>دور نواف</dt><dd>الكاتب والمدرّب</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/learn/">تصفح المقالات والأدلة ←</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="content" data-title="دليل البرومبتات المجاني">
+      <div class="card-body">
+        <span class="badge">دليل مجاني · PDF</span>
+        <h3>دليل البرومبتات المجاني</h3>
+        <p>خمسة برومبتات جاهزة للنسخ في العمل اليومي: تحضير الدروس، وتبسيط الأفكار، وكتابة المحتوى، وتنظيم المهام.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>دليل رقمي مجاني قابل للتحميل</dd></div>
+          <div><dt>الهدف</dt><dd>بداية عملية فورية دون خبرة تقنية سابقة</dd></div>
+          <div><dt>المخرج</dt><dd>ملف PDF بخمسة برومبتات جاهزة للاستخدام</dd></div>
+          <div><dt>دور نواف</dt><dd>المؤلف والمدرّب</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/#guide">حمّل الدليل المجاني ←</a></div>
+      </div>
+    </article>
+
+    <!-- الأتمتة والأنظمة الذكية -->
+    <article class="card work-card" data-cat="automation" data-title="أتمتة المهام الزراعية">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/agri-automation-01.webp" data-caption="ورشة أتمتة المهام الزراعية — حاضنة تقانة المعلومات والاتصالات، حمص" aria-label="تكبير صورة: أتمتة المهام الزراعية"><img src="/assets/agri-automation-01.webp" alt="ورشة أتمتة المهام الزراعية في حاضنة تقانة المعلومات والاتصالات بحمص" width="1080" height="810" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">ورشة أتمتة تطبيقية</span>
+        <h3>أتمتة المهام الزراعية</h3>
+        <p>ورشة تطبيقية في حاضنة تقانة المعلومات والاتصالات بحمص (6 تموز 2025) حول أتمتة المهام الزراعية المتكررة بالذكاء الاصطناعي.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>ورشة تدريبية حضورية في الأتمتة</dd></div>
+          <div><dt>الهدف</dt><dd>اختصار المهام الزراعية المتكررة بحلول عملية قابلة للتطبيق</dd></div>
+          <div><dt>المخرج</dt><dd>ورشة حضورية مع تطبيق مباشر للمشاركين</dd></div>
+          <div><dt>دور نواف</dt><dd>مدرب الورشة</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/about">المزيد عن خبرة نواف ←</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="automation" data-title="مساعدون أذكياء لخدمة العملاء">
+      <div class="card-body">
+        <span class="badge">نظام ذكي</span>
+        <h3>مساعدون أذكياء لخدمة العملاء</h3>
+        <p>مساعدون أذكياء يجيبون عن استفسارات العملاء، ويستخرجون المعلومات من ملفات الشركة، ويعدّون التقارير والملخصات.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>وكيل ذكاء اصطناعي (AI Agent)</dd></div>
+          <div><dt>الهدف</dt><dd>رد سريع ودقيق دون انتظار موظف، مع بقاء البيانات داخل الجهة</dd></div>
+          <div><dt>المخرج</dt><dd>مساعد ذكي يعمل على بيانات الجهة وملفاتها</dd></div>
+          <div><dt>دور نواف</dt><dd>مصمم النظام ومنفذه</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/companies">خدمات الأتمتة للشركات ←</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="automation" data-title="أتمتة التواصل والمتابعة والمبيعات">
+      <div class="card-body">
+        <span class="badge">نظام أتمتة</span>
+        <h3>أتمتة التواصل والمتابعة والمبيعات</h3>
+        <p>أتمتة تنظيم الرسائل والمتابعة والمبيعات، بحيث تصل كل رسالة إلى مكانها ويُتابَع كل عميل دون عمل يدوي متكرر.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>نظام أتمتة أعمال</dd></div>
+          <div><dt>الهدف</dt><dd>إلغاء العمل اليدوي المتكرر في التواصل والمتابعة</dd></div>
+          <div><dt>المخرج</dt><dd>تدفق أتمتة منظم للرسائل والمتابعة والمبيعات</dd></div>
+          <div><dt>دور نواف</dt><dd>مصمم النظام ومنفذه</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/companies">خدمات الأتمتة للشركات ←</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="automation" data-title="أتمتة الصحة — جامعة الحدود الشمالية">
+      <div class="card-body">
+        <span class="badge">أتمتة ضمن فريق مشروع</span>
+        <h3>أتمتة الصحة — جامعة الحدود الشمالية</h3>
+        <p>تنفيذ جانب الأتمتة ضمن فريق مشروع «الخاتم الذكي للإنقاذ — Pulse Ring» في جامعة الحدود الشمالية، السعودية.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>جانب أتمتة في مشروع ابتكاري جماعي</dd></div>
+          <div><dt>الهدف</dt><dd>دعم الاستجابة للحالات الطارئة عبر الأتمتة والأجهزة القابلة للارتداء</dd></div>
+          <div><dt>المخرج</dt><dd>تنفيذ جانب الأتمتة ضمن فريق المشروع</dd></div>
+          <div><dt>دور نواف</dt><dd>عضو فريق المشروع — تنفيذ الأتمتة</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/about#science">المشاركة العلمية ←</a></div>
+      </div>
+    </article>
+
+    <!-- البرمجة والمنتجات الرقمية -->
+    <article class="card work-card" data-cat="digital" data-title="منصة مناسة الرقمية">
+      <div class="card-body">
+        <span class="badge">منصة ويب</span>
+        <h3>منصة مناسة الرقمية</h3>
+        <p>منصة عربية لبيع وشراء المنتجات الرقمية والدورات التدريبية، تجمع صنّاع المحتوى والمشترين في مكان واحد.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>منصة ويب حية</dd></div>
+          <div><dt>الهدف</dt><dd>تمكين صنّاع المحتوى العرب من بيع منتجاتهم الرقمية</dd></div>
+          <div><dt>المخرج</dt><dd>منصة حية: manasadigital.com</dd></div>
+          <div><dt>دور نواف</dt><dd>المؤسس والمطور</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://manasadigital.com/">زيارة المنصة ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="digital" data-title="منصة الدورات">
+      <div class="card-body">
+        <span class="badge">منصة تعليمية</span>
+        <h3>منصة الدورات</h3>
+        <p>منصة الكورسات المسجلة ومكتبة نماذج المواد التعليمية، وتضم كورس الذكاء الاصطناعي للمعلمين.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>منصة تعليمية حية</dd></div>
+          <div><dt>الهدف</dt><dd>تعلّم ذاتي منظم بالعربية في أي وقت</dd></div>
+          <div><dt>المخرج</dt><dd>منصة حية: course.manasadigital.com</dd></div>
+          <div><dt>دور نواف</dt><dd>المؤسس والمدرب</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://course.manasadigital.com/" target="_blank" rel="noopener">زيارة منصة الدورات ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="digital" data-title="كورس الذكاء الاصطناعي للمعلمين">
+      <div class="card-body">
+        <span class="badge">منتج رقمي · كورس مسجل</span>
+        <h3>كورس الذكاء الاصطناعي للمعلمين</h3>
+        <p>كورس مسجل لتطبيق الذكاء الاصطناعي في التحضير والشرح والتقييم: نحو 12 وحدة (5.5 ساعات تقريباً) مع 4 جلسات مباشرة للمتابعة والتطبيق.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>كورس رقمي مسجل</dd></div>
+          <div><dt>الهدف</dt><dd>تحضير أسرع وشرح أوضح وتقييم أدق للمعلم</dd></div>
+          <div><dt>المخرج</dt><dd>12 وحدة مسجلة + ملفات PDF + مكتبة أوامر + مشروع نهائي</dd></div>
+          <div><dt>دور نواف</dt><dd>المدرّب ومصمم الكورس</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/courses/ai-for-teachers">تفاصيل الكورس ←</a></div>
+      </div>
+    </article>
+
+    <!-- المشاريع الابتكارية -->
+    <article class="card work-card" data-cat="innovation" data-title="الخاتم الذكي للإنقاذ — Pulse Ring">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/pulse-ring.webp" data-caption="الخاتم الذكي للإنقاذ — Pulse Ring: لوحة عرض المشروع" aria-label="تكبير صورة: الخاتم الذكي للإنقاذ"><img src="/assets/pulse-ring.webp" alt="لوحة عرض مشروع الخاتم الذكي للإنقاذ — Pulse Ring" width="1200" height="1600" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">مشروع ابتكاري جماعي</span>
+        <h3>الخاتم الذكي للإنقاذ — Pulse Ring</h3>
+        <p>مشروع ابتكاري جماعي يهدف إلى توظيف الذكاء الاصطناعي والأجهزة القابلة للارتداء لمراقبة المؤشرات الحيوية والتنبيه للمخاطر الصحية ودعم الاستجابة للحالات الطارئة.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>مشروع ابتكاري — نموذج مفهوم ولوحة عرض</dd></div>
+          <div><dt>الهدف</dt><dd>استجابة أسرع للحالات الطارئة عبر المراقبة والتنبيه</dd></div>
+          <div><dt>المخرج</dt><dd>لوحة عرض ونموذج مفهوم قُدّما في الملتقى العلمي 2026</dd></div>
+          <div><dt>دور نواف</dt><dd>عضو فريق المشروع — تنفيذ جانب الأتمتة</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/about#science">المشاركة العلمية ←</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="innovation" data-title="الملتقى العلمي 2026">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/forum-board.webp" data-caption="الملتقى العلمي 2026 — جامعة الحدود الشمالية، السعودية" aria-label="تكبير صورة: الملتقى العلمي 2026"><img src="/assets/forum-board.webp" alt="لوحة الملتقى العلمي 2026 — جامعة الحدود الشمالية" width="1200" height="675" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">مشاركة علمية</span>
+        <h3>الملتقى العلمي 2026 — جامعة الحدود الشمالية</h3>
+        <p>مشاركة ضمن فريق مشروع «الخاتم الذكي للإنقاذ — Pulse Ring» في الملتقى العلمي 2026 بجامعة الحدود الشمالية، السعودية.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>مشاركة علمية جماعية</dd></div>
+          <div><dt>الهدف</dt><dd>عرض مشروع ابتكاري أمام مجتمع علمي</dd></div>
+          <div><dt>المخرج</dt><dd>شهادة شكر وتقدير عن المشاركة</dd></div>
+          <div><dt>دور نواف</dt><dd>عضو فريق المشروع</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/about#science">المشاركة العلمية ←</a></div>
+      </div>
+    </article>
+
+    <!-- التدريب والفعاليات -->
+    <article class="card work-card" data-cat="training" data-title="دورة إعداد المعلم الرقمي">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/digital-teacher-01.webp" data-caption="دورة إعداد المعلم الرقمي — مركز سواعد، حمص" aria-label="تكبير صورة: دورة إعداد المعلم الرقمي"><img src="/assets/digital-teacher-01.webp" alt="جانب من دورة إعداد المعلم الرقمي في مركز سواعد بحمص" width="945" height="516" loading="lazy"></button></div>
+      <div class="card-body">
+        <span class="badge">تدريب حضوري</span>
+        <h3>دورة إعداد المعلم الرقمي — مركز سواعد، حمص</h3>
+        <p>تدريب حضوري للمعلمين على توظيف أدوات الذكاء الاصطناعي في مهام المعلم اليومية، من التحضير إلى التقييم.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>دورة تدريبية حضورية</dd></div>
+          <div><dt>الهدف</dt><dd>معلم رقمي ينجز مهامه اليومية بأدوات ذكية عملية</dd></div>
+          <div><dt>المخرج</dt><dd>معلمون مدرَّبون على التحضير والعروض والتقييم بالذكاء الاصطناعي</dd></div>
+          <div><dt>دور نواف</dt><dd>المدرب</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/institutes">برنامج المعلمين للمعاهد ←</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="training" data-title="ورشة «كيف تدرس بالذكاء الاصطناعي»">
+      <div class="card-body">
+        <span class="badge">ورشة جامعية</span>
+        <h3>ورشة «كيف تدرس بالذكاء الاصطناعي» — جامعة حماة</h3>
+        <p>ورشة لطلاب الجامعة (40–50 طالباً) في 29 تشرين الثاني 2026، بالتعاون مع اتحاد الطلبة: تطبيق مباشر للدراسة بالذكاء الاصطناعي.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>ورشة تدريبية جامعية</dd></div>
+          <div><dt>الهدف</dt><dd>طريقة دراسة عملية بدل الحفظ العشوائي</dd></div>
+          <div><dt>المخرج</dt><dd>ورشة حضورية لطلاب الجامعة مع تطبيق مباشر</dd></div>
+          <div><dt>دور نواف</dt><dd>المدرب</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/about">المزيد عن خبرة نواف ←</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="training" data-title="برنامج الذكاء الاصطناعي للمعلمين للمعاهد">
+      <div class="card-body">
+        <span class="badge">برنامج مؤسسي · 12 ساعة مباشرة</span>
+        <h3>برنامج الذكاء الاصطناعي للمعلمين للمعاهد</h3>
+        <p>برنامج شراكة تدريبية للمعاهد والمدارس: 6 جلسات مباشرة × ساعتين، مع مشروع حقيبة تعليمية ومراجعة مخرجات ومتابعة لمدة شهرين.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>برنامج تدريبي مؤسسي</dd></div>
+          <div><dt>الهدف</dt><dd>معلمو المعهد ينتجون حقيبة تعليمية من موادهم</dd></div>
+          <div><dt>المخرج</dt><dd>حقيبة تعليمية لكل معلم + مشروع نهائي مصحح</dd></div>
+          <div><dt>دور نواف</dt><dd>المدرب ومصمم البرنامج</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/institutes">تفاصيل البرنامج ←</a></div>
+      </div>
+    </article>
+
+    <article class="card work-card" data-cat="training" data-title="ملتقى «رحلة التسويق في سوريا»">
+      <div class="card-body">
+        <span class="badge">محاضرة في ملتقى</span>
+        <h3>ملتقى «رحلة التسويق في سوريا»</h3>
+        <p>مشاركة متحدثاً في الملتقى بدعوة من شركة خبرة للتدريب، لتقديم محاضرة عن توظيف الذكاء الاصطناعي في التسويق.</p>
+        <dl class="work-meta">
+          <div><dt>نوع المشروع</dt><dd>محاضرة في ملتقى مهني</dd></div>
+          <div><dt>الهدف</dt><dd>تطبيقات تسويقية مباشرة بالذكاء الاصطناعي</dd></div>
+          <div><dt>المخرج</dt><dd>محاضرة تفاعلية؛ تجاوز حضور الفقرة 1,100 شخص بحسب تقدير المدرب</dd></div>
+          <div><dt>دور نواف</dt><dd>المتحدث</dd></div>
+        </dl>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/about">المزيد عن خبرة نواف ←</a></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- أعمال المتدربين: قسم مستقل تماماً عن أعمال المدرب -->
+  <section class="trainee-sec" aria-labelledby="trainee-h">
+    <div class="sec-head">
+      <span class="kicker">قسم مستقل</span>
+      <h2 id="trainee-h">أعمال المتدربين</h2>
+      <p>مخرجات متدربي كورس صناعة المحتوى بالذكاء الاصطناعي — معروضة هنا منفصلة عن أعمال المدرب، لتوضيح ما ينتجه المتدرب بعد التدريب.</p>
+    </div>
+    <p class="trainee-note">هذه نماذج تدريبية من أعمال المتدربين، وليست ادعاءً بنتائج مبيعات أو اعتماد تجاري.</p>
+    <div class="works-grid">
+      <article class="card work-card">
+        <div class="card-body">
+          <span class="badge">هوية بصرية · عمل متدرب</span>
+          <h3>هوية مركز القيسي البيطري</h3>
+          <p>هوية بصرية متكاملة: من الشعار إلى المطبوعات وتصاميم التواصل — أحد مخرجات متدربي كورس صناعة المحتوى بالذكاء الاصطناعي.</p>
+          <dl class="work-meta">
+            <div><dt>المخرج</dt><dd>مشروع هوية كامل (14 صفحة)</dd></div>
+            <div><dt>الدور</dt><dd>مخرج متدرب — إشراف وتدريب: نواف البوسطة</dd></div>
+          </dl>
+          <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1GoIRsOphIDtRyRfU4PeTIvmCZ0dxXVR1/view" target="_blank" rel="noopener">استعراض المشروع الكامل ↗</a></div>
+        </div>
+      </article>
+      <article class="card work-card">
+        <div class="card-body">
+          <span class="badge">فيديو إعلاني · عمل متدرب</span>
+          <h3>إعلان الحلويات</h3>
+          <p>عرض منتجات بالذكاء الاصطناعي — إعلان قصير من مخرجات متدربي كورس صناعة المحتوى.</p>
+          <dl class="work-meta">
+            <div><dt>المخرج</dt><dd>فيديو إعلاني — 25 ثانية</dd></div>
+            <div><dt>الدور</dt><dd>مخرج متدرب — إشراف وتدريب: نواف البوسطة</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="card work-card">
+        <div class="card-body">
+          <span class="badge">فيديو إعلاني · عمل متدرب</span>
+          <h3>إعلان «طلة قمر»</h3>
+          <p>إعلان متجر بالذكاء الاصطناعي — إعلان قصير من مخرجات متدربي كورس صناعة المحتوى.</p>
+          <dl class="work-meta">
+            <div><dt>المخرج</dt><dd>فيديو إعلاني — 46 ثانية</dd></div>
+            <div><dt>الدور</dt><dd>مخرج متدرب — إشراف وتدريب: نواف البوسطة</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="card work-card">
+        <div class="card-body">
+          <span class="badge">فيديو إعلاني · عمل متدرب</span>
+          <h3>إعلان PETAL &amp; POEM</h3>
+          <p>إعلان زهور بالذكاء الاصطناعي — إعلان قصير من مخرجات متدربي كورس صناعة المحتوى.</p>
+          <dl class="work-meta">
+            <div><dt>المخرج</dt><dd>فيديو إعلاني — 32 ثانية</dd></div>
+            <div><dt>الدور</dt><dd>مخرج متدرب — إشراف وتدريب: نواف البوسطة</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="card work-card">
+        <div class="card-body">
+          <span class="badge">قصة بصرية · عمل متدرب</span>
+          <h3>القصة البصرية</h3>
+          <p>مشاهد سينمائية مترابطة حول الجدة والمصحف القديم — قصة بصرية من مخرجات متدربي كورس صناعة المحتوى.</p>
+          <dl class="work-meta">
+            <div><dt>المخرج</dt><dd>مقطع قصة بصرية</dd></div>
+            <div><dt>الدور</dt><dd>مخرج متدرب — إشراف وتدريب: نواف البوسطة</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="card work-card">
+        <div class="card-body">
+          <span class="badge">ملف الأعمال</span>
+          <h3>كل أعمال المتدربين في ملف واحد</h3>
+          <p>روابط معاينة الفيديوهات الإعلانية الأربعة موجودة في ملف الأعمال الكامل (PDF).</p>
+          <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">استعراض ملف الأعمال (PDF) ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:48px;">
+    <a class="btn btn-red" href="/institutes">ناقش شراكة تدريبية</a>
+    <a class="btn btn-ghost" href="/about">تعرّف على نواف</a>
+    <a class="btn btn-ghost" href="/contact">تواصل معنا</a>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="معاينة الصورة" hidden>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="إغلاق المعاينة">✕</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="الصورة السابقة">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="الصورة التالية">›</button>
+  <span class="lb-counter" id="lbCounter" aria-live="polite"></span>
+</div>
+
+<footer class="site-footer"><div class="wrap">
+<span>© 2026 نواف البوسطة — جميع الحقوق محفوظة</span>
+<span><a href="/privacy.html">سياسة الخصوصية</a> · <a href="/terms.html">شروط الاستخدام</a> · <a href="/links">الروابط</a></span>
+</div></footer>
+
+<script>
+(function () {
+  /* تبويبات التصنيف */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.work-tabs [role="tab"]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#worksGrid .work-card'));
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      var f = tab.getAttribute('data-filter');
+      cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
+    });
+  });
+
+  /* Lightbox: يتنقل ضمن الصور الظاهرة فقط (بعد التصفية).
+     في RTL: السهم الأيسر = التالي، والسهم الأيمن = السابق. */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbCounter = document.getElementById('lbCounter');
+  var lastFocused = null;
+  var current = 0;
+
+  function visibleItems() {
+    return Array.prototype.slice.call(document.querySelectorAll('#worksGrid .work-card:not([hidden]) .work-media-btn'));
+  }
+  function show(i) {
+    var items = visibleItems();
+    if (!items.length) return;
+    current = (i + items.length) % items.length;
+    var btn = items[current];
+    lbImg.src = btn.getAttribute('data-full');
+    lbImg.alt = btn.getAttribute('data-caption') || '';
+    lbCap.textContent = btn.getAttribute('data-caption') || '';
+    lbCounter.textContent = (current + 1) + ' / ' + items.length;
+  }
+  function open(i, trigger) {
+    lastFocused = trigger || document.activeElement;
+    lb.hidden = false;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    show(i);
+    document.getElementById('lbClose').focus();
+  }
+  function close() {
+    lb.classList.remove('open');
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+  document.querySelectorAll('.work-media-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      open(visibleItems().indexOf(btn), btn);
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function () { show(current - 1); });
+  document.getElementById('lbNext').addEventListener('click', function () { show(current + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(current + 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(current - 1); }
+    else if (e.key === 'Tab') {
+      var f = [document.getElementById('lbClose'), document.getElementById('lbPrev'), document.getElementById('lbNext')];
+      var idx = f.indexOf(document.activeElement);
+      if (e.shiftKey && idx <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && idx === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

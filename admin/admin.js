@@ -14,6 +14,77 @@ const crmStatus = document.querySelector('#crmStatus');
 
 const typeLabels = { article: 'مقال', guide: 'دليل', course: 'كورس' };
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* CRM field helpers — pure functions (tested in tests/forms-automation.spec.js) — BEGIN */
+// قيم «موضوع الرسالة» الخمس التي كان نموذج التواصل القديم (contact.html)
+// يخزّنها خطأً في عمود city. أي صف قديم يحمل إحداها في city فموضوعه معروف،
+// ومدينته الحقيقية غير محفوظة — لا تُعرض القيمة كمدينة أبداً.
+// (نفس القائمة في api/workshop-request.js: contactTopicServices — أبقِهما متطابقتين.)
+const KNOWN_CONTACT_TOPICS = [
+  'استشارة فردية أو للشركات',
+  'طلب ورشة تدريبية',
+  'تعاون إعلاني أو رعاية',
+  'مقابلة أو بودكاست',
+  'استفسار عام'
+];
+// القيم المنظَّمة التي يُلحقها الـ API داخل notes عند غياب الأعمدة الجديدة
+// (fallback قبل تطبيق migration 20261209000000/20261209000001)، وعند حفظ
+// الموضوع (لا عمود subject في قاعدة البيانات).
+const NOTES_FIELD_LABELS = ['الموضوع:', 'نوع الدفعة:', 'نوع التعاون:', 'البريد:', 'الدولة:'];
+// يستخرج قيمة «التسمية: القيمة» من مقاطع notes المفصولة بـ ' | '.
+function extractNotesField(notes, label) {
+  for (const part of String(notes || '').split(' | ')) {
+    const t = part.trim();
+    if (t.startsWith(label + ':')) return t.slice(label.length + 1).trim();
+  }
+  return '';
+}
+// يعيد نص الملاحظات بعد حذف المقاطع المنظَّمة الملحقة (تُعرض في حقولها).
+function stripNotesFields(notes) {
+  return String(notes || '').split(' | ')
+    .filter(p => !NOTES_FIELD_LABELS.some(l => p.trim().startsWith(l)))
+    .join(' | ');
+}
+// نوع الدفعة: العمود عند وجوده (بعد migration 20261209000001)، وإلا من notes.
+function batchTypeOf(item) {
+  return (item.batch_type || '').trim()
+    || extractNotesField(item.notes, 'نوع الدفعة');
+}
+// موضوع رسالة التواصل: من notes (الصفوف الجديدة) أو من city إن كان أحد
+// مواضيع النموذج القديم (الصفوف القديمة) أو من عمود subject إن أُضيف لاحقاً.
+function topicOf(item) {
+  if (item.subject) return String(item.subject).trim();
+  const fromNotes = extractNotesField(item.notes, 'الموضوع');
+  if (fromNotes) return fromNotes;
+  const city = String(item.city || '').trim();
+  return KNOWN_CONTACT_TOPICS.includes(city) ? city : '';
+}
+// المدينة الحقيقية فقط — قيمة city التي هي موضوع رسالة قديم ليست مدينة.
+function realCityOf(item) {
+  const city = String(item.city || '').trim();
+  return KNOWN_CONTACT_TOPICS.includes(city) ? '' : city;
+}
+function countryOf(item) {
+  return (item.country || '').trim() || extractNotesField(item.notes, 'الدولة');
+}
+function emailOf(item) {
+  return (item.email || '').trim() || extractNotesField(item.notes, 'البريد');
+}
+function cooperationOf(item) {
+  return (item.cooperation_type || '').trim() || extractNotesField(item.notes, 'نوع التعاون');
+}
+// ما يظهر في شارة البطاقة كـ «نوع الطلب»: الموضوع الدقيق وحده عندما يوجد
+// (وهو أدق من service_type للصفوف القديمة التي حُفظت بالافتراضي الخاطئ
+// 'تدريب معلمين' — فيُحجب الافتراضي)، وإلا نوع التعاون القديم + service_type
+// معاً عندما يوجدان (صفوف المعاهد القديمة)، وإلا service_type.
+function requestLabelOf(item) {
+  const topic = topicOf(item);
+  if (topic) return topic;
+  const coop = cooperationOf(item);
+  const service = (item.service_type || '').trim();
+  return [coop, service].filter(Boolean).join(' · ') || 'تدريب';
+}
+/* CRM field helpers — END */
 let editingSlug = null;
 let slugTouched = false;
 
@@ -574,7 +645,27 @@ function renderCrm(data) {
   data.workshops.forEach(item => {
     const card = document.createElement('div');
     card.className = 'content-item';
-    card.innerHTML = `<span class="badge">${esc(item.cooperation_type ? item.cooperation_type + ' · ' : '')}${esc(item.service_type || 'تدريب')} · فريق: ${esc(item.team_size || item.teachers_count || '—')}</span><h3>${esc(item.organization_name)}</h3><p>${esc(item.contact_name ? item.contact_name + ' · ' : '')}${esc(item.phone)} ${esc(item.country || '')} ${esc(item.city)} ${esc(item.email || '')} ${esc(item.notes)}</p>`;
+    // نوع الدفعة يقرأ من العمود عند وجوده (migration 20261209000001) وإلا
+    // من notes (fallback الطلبات القديمة) — فلا يختفي من العرض بعد تطبيقها.
+    // والموضوع يقرأ من notes أو من city القديمة (انظر topicOf/realCityOf).
+    const batch = batchTypeOf(item);
+    const city = realCityOf(item);
+    const country = countryOf(item);
+    const email = emailOf(item);
+    const userNotes = stripNotesFields(item.notes);
+    const badgeParts = [
+      batch ? `دفعة: ${batch}` : '',
+      requestLabelOf(item),
+      `فريق: ${item.team_size || item.teachers_count || '—'}`
+    ].filter(Boolean).join(' · ');
+    const infoParts = [
+      item.contact_name ? `الاسم: ${item.contact_name}` : '',
+      item.phone ? `الهاتف: ${item.phone}` : '',
+      country ? `الدولة: ${country}` : '',
+      city ? `المدينة: ${city}` : '',
+      email ? `البريد: ${email}` : ''
+    ].filter(Boolean).join(' · ');
+    card.innerHTML = `<span class="badge">${esc(badgeParts)}</span><h3>${esc(item.organization_name)}</h3><p>${esc(infoParts)}${userNotes ? `<br>ملاحظات: ${esc(userNotes)}` : ''}</p>`;
     const actions = document.createElement('div');
     actions.className = 'item-actions';
     actions.append(
@@ -617,7 +708,9 @@ function renderCrm(data) {
   data.events.forEach(item => {
     const card = document.createElement('div');
     card.className = 'content-item';
-    card.innerHTML = `<span class="badge">${esc(item.event_type)} · ${esc(item.webhook_status)}</span><p>الجدول: ${esc(item.entity_table)} (#${esc(item.entity_id)}) — ${esc(new Date(item.created_at).toLocaleString('ar'))}</p>`;
+    // webhook_response يحمل تفصيل القنوات — بدونه يبدو فشل جزئي (تيليغرام
+    // نجح والبريد فشل) كأنه نجاح كامل لأن الحالة 'dispatched'.
+    card.innerHTML = `<span class="badge">${esc(item.event_type)} · ${esc(item.webhook_status)}</span><p>الجدول: ${esc(item.entity_table)} (#${esc(item.entity_id)}) — ${esc(new Date(item.created_at).toLocaleString('ar'))}${item.webhook_response ? `<br>${esc(item.webhook_response)}` : ''}</p>`;
     evBox.append(card);
   });
 }
@@ -676,6 +769,12 @@ form.addEventListener('submit', async event => {
     const data = await response.json();
     if (!response.ok) throw Error(data.error || 'تعذّر الحفظ.');
     statusEl.textContent = editingSlug ? 'تم تحديث المادة بنجاح.' : 'تم نشر المادة وحفظها بنجاح.';
+    // إشعار النشر قد يفشل كلياً أو جزئياً رغم نجاح الحفظ — يُعرض التحذير
+    // هنا بدل نجاح صامت (النتيجة الحقيقية في data.notification).
+    if (data.notification && data.notification.status && data.notification.status !== 'ok') {
+      const warn = { failed: 'فشل إشعار النشر كلياً', partial: 'إشعار النشر فشل جزئياً', skipped: 'إشعار النشر متخطى (إعدادات ناقصة)' }[data.notification.status] || 'إشعار النشر غير مكتمل';
+      statusEl.textContent += ` تنبيه: ${warn} (${data.notification.channels || ''}) — راجع تبويب الأحداث.`;
+    }
     if (data.githubSync && data.githubSync !== 'ok') {
       statusEl.textContent += ' تنبيه: ' + (data.githubWarning || 'لم تتحدّث النسخة الاحتياطية على GitHub.');
     }

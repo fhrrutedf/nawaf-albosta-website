@@ -81,12 +81,24 @@
     <p>أرسل تفاصيل مشروعك أو جهتك وسنتواصل معك خلال 24 ساعة.</p>
     <label for="pOrg">اسم الشركة / المعهد / البراند</label>
     <input id="pOrg" name="organization_name" required maxlength="150" placeholder="مثال: شركة النور / معهد الأمل">
-    <label for="pCity">المدينة / الدولة</label>
-    <input id="pCity" name="city" maxlength="80" placeholder="مثال: دمشق / الرياض">
+    <!-- كان حقلاً واحداً «المدينة / الدولة» باسم city فيُحفظ نص مركّب في عمود
+         واحد — الآن حقلان منفصلان يطابقان عمودي city وcountry. -->
+    <label for="pCity">المدينة</label>
+    <input id="pCity" name="city" maxlength="80" placeholder="مثال: دمشق">
+    <label for="pCountry">الدولة</label>
+    <input id="pCountry" name="country" maxlength="80" placeholder="مثال: سوريا / السعودية">
+    <label for="pService">نوع التعاون المطلوب</label>
+    <select id="pService" name="service_type" required>
+      <option value="" selected disabled>اختر نوع التعاون</option>
+      <option value="تدريب معلمين">ورشة تدريبية للمعلمين</option>
+      <option value="أتمتة">أتمتة مهام وبناء أنظمة</option>
+      <option value="رعاية / تعاون تجاري">رعاية أو شراكة محتوى</option>
+      <option value="تواصل عام">تعاون آخر / استفسار</option>
+    </select>
     <label for="pPhone">رقم واتساب أو هاتف التواصل</label>
     <input id="pPhone" name="phone" required maxlength="40" placeholder="00963...">
-    <label for="pNotes">نوع التعاون المطلوب وتفاصيل إضافية</label>
-    <textarea id="pNotes" name="notes" rows="4" maxlength="1000" placeholder="ورشة معلمين، أتمتة شركة، أو رعاية محتوى..."></textarea>
+    <label for="pNotes">تفاصيل إضافية عن التعاون</label>
+    <textarea id="pNotes" name="notes" rows="4" maxlength="1000" placeholder="اكتب تفاصيل مشروعك أو جهتك..."></textarea>
     <button type="submit" id="pBtn">إرسال طلب التعاون</button>
     <p id="pStatus" role="status" style="margin-top:12px;font-weight:700;"></p>
   </form>
@@ -110,16 +122,26 @@ document.getElementById('partnerForm').addEventListener('submit', async (e) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         organization_name: f.organization_name.value.trim(),
+        // الحقل الوحيد للاسم يملأ الاسم والجهة معاً.
+        contact_name: f.organization_name.value.trim(),
         city: f.city.value.trim(),
+        country: f.country.value.trim(),
+        service_type: f.service_type.value,
         phone: f.phone.value.trim(),
         notes: f.notes.value.trim(),
-        channel: 'email'
+        // نموذج ويب: القناة 'web' (القيمة القديمة 'email' كانت خاطئة).
+        channel: 'web'
       })
     });
     if (!res.ok) throw new Error();
-    st.textContent = 'تم استلام طلب التعاون بنجاح! سأتواصل معك قريباً.';
+    const data = await res.json().catch(() => ({}));
+    // الطلب محفوظ؛ إن فشل الإشعار كلياً يُقال ذلك صراحة بدل نجاح صامت.
+    st.textContent = data.notification && data.notification.status === 'failed'
+      ? 'تم استلام طلب التعاون وحفظه، لكن تعذّر إرسال الإشعار الفوري — سأطّلع عليه من لوحة الإدارة وأتواصل معك.'
+      : 'تم استلام طلب التعاون بنجاح! سأتواصل معك قريباً.';
     f.reset();
   } catch {
+    // لا reset هنا عمداً: المدخلات تبقى كما كتبها الزائر عند حدوث خطأ.
     st.textContent = 'تعذّر الإرسال حالياً. يمكنك التواصل مباشرة عبر واتساب.';
   } finally {
     btn.disabled = false;

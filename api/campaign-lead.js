@@ -63,8 +63,27 @@ module.exports = async function handler(req, res) {
     }
 
     const saved = Array.isArray(dbRes.data) ? dbRes.data[0] : cleanPayload;
-    await dispatchAutomation('lead.created', 'leads', { ...saved, guideDownload, guideTitle }).catch(() => console.error('Lead notification failed'));
-    return res.status(200).json({ ok: true, download });
+    // The lead is saved — but the API must NOT answer a bare {ok:true}
+    // while every notification channel failed. The true automation outcome
+    // (ok/partial/failed/skipped + per-channel detail) travels in
+    // `notification`, and total failure is also logged server-side.
+    let automationResult;
+    try {
+      automationResult = await dispatchAutomation('lead.created', 'leads', { ...saved, guideDownload, guideTitle });
+    } catch (err) {
+      console.error('Lead notification failed', err);
+      automationResult = { status: 'failed', summary: 'dispatch:error', failedChannels: ['all'], missingConfig: [] };
+    }
+    return res.status(200).json({
+      ok: true,
+      download,
+      notification: {
+        status: automationResult.status,
+        channels: automationResult.summary,
+        failedChannels: automationResult.failedChannels || [],
+        missingConfig: automationResult.missingConfig || []
+      }
+    });
   } catch {
     return res.status(502).json({ ok: false });
   }

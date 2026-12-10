@@ -377,10 +377,15 @@
   }
 
   function injectControls() {
+    /* الترويسة الجديدة تحجز مكاناً للأزرار (#headerControls) داخل التنقل؛
+       الصفحات القديمة بلا حاجز تعود للسلوك السابق (إلحاق داخل nav). */
+    var slot = document.getElementById('headerControls');
     var nav = document.querySelector('header nav');
-    if (!nav || document.getElementById('themeToggleBtn')) return;
+    if (!slot && !nav) return;
+    if (document.getElementById('themeToggleBtn')) return;
 
     var wrap = document.createElement('span');
+    wrap.className = 'header-controls';
     wrap.style.cssText = 'display:inline-flex;align-items:center;gap:6px;';
 
     var langBtn = document.createElement('button');
@@ -430,7 +435,37 @@
     });
 
     wrap.append(langBtn, themeBtn);
-    nav.append(wrap);
+    if (slot) slot.appendChild(wrap);
+    else nav.append(wrap);
+  }
+
+  /* قائمة الهاتف (برغر) — مشتركة بين الرئيسية والصفحات المولّدة خادماً.
+     الإغلاق: زر القائمة، أو أي رابط داخلها، أو Escape، أو النقر خارج
+     الترويسة — ويعود التركيز إلى زر القائمة عند الإغلاق. */
+  function initNav() {
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('siteNav');
+    if (!toggle || !nav) return;
+    if (toggle.dataset.wired) return;
+    toggle.dataset.wired = '1';
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+      if (!open) toggle.focus();
+    }
+    toggle.addEventListener('click', function () {
+      setOpen(!nav.classList.contains('open'));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) setOpen(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false);
+    });
   }
 
   var style = document.createElement('style');
@@ -448,7 +483,9 @@
 
   function init() {
     injectControls();
-    var savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+    initNav();
+    /* الافتراضي للزائر الجديد: فاتح — يُحترم التفضيل المحفوظ إن وُجد. */
+    var savedTheme = localStorage.getItem(THEME_KEY) || 'light';
     applyTheme(savedTheme);
     var p = window.location.pathname || '/';
     var isEnPath = p === '/en' || p.indexOf('/en/') === 0;

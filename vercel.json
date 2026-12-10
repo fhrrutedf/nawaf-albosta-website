@@ -274,6 +274,22 @@
       "destination": "/about.html"
     },
     {
+      "source": "/works",
+      "destination": "/works.html"
+    },
+    {
+      "source": "/works/",
+      "destination": "/works.html"
+    },
+    {
+      "source": "/en/works",
+      "destination": "/en/works.html"
+    },
+    {
+      "source": "/en/works/",
+      "destination": "/en/works.html"
+    },
+    {
       "source": "/work-with-me",
       "destination": "/work-with-me.html"
     },

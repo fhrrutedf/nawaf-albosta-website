@@ -29,7 +29,10 @@ module.exports = async function handler(req, res) {
         supabaseFetch('leads?select=*&order=created_at.desc&limit=50', { useSecret: true }),
         supabaseFetch('workshop_requests?select=*&order=created_at.desc&limit=50', { useSecret: true }),
         supabaseFetch('course_orders?select=*&order=created_at.desc&limit=50', { useSecret: true }),
-        supabaseFetch('automation_events?select=id,event_type,entity_table,entity_id,webhook_status,created_at&order=created_at.desc&limit=30', { useSecret: true }),
+        // webhook_response is selected so the admin events tab can show the
+        // per-channel detail (a 'dispatched' row may still hide a partial
+        // failure, e.g. telegram:ok | owner_email:smtp:error).
+        supabaseFetch('automation_events?select=id,event_type,entity_table,entity_id,webhook_status,webhook_response,created_at&order=created_at.desc&limit=30', { useSecret: true }),
         supabaseFetch('site_settings?select=value&key=eq.b2b_config', { useSecret: true })
       ]);
       const b2bConfig = Array.isArray(settingsRes.data) && settingsRes.data[0]?.value ? settingsRes.data[0].value : {};

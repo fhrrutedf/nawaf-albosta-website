@@ -224,8 +224,17 @@ module.exports = async (req, res) => {
     }
 
     const saved = Array.isArray(dbResult.data) ? dbResult.data[0] : null;
+    let automationResult = null;
     if (req.method === 'POST' && dbResult.ok) {
-      await dispatchAutomation('content.published', 'contents', saved || payload).catch(() => console.error('Content notification failed'));
+      // The content is published — but the response must carry the true
+      // automation outcome (ok/partial/failed/skipped + per-channel detail),
+      // never a silent success while every channel failed.
+      try {
+        automationResult = await dispatchAutomation('content.published', 'contents', saved || payload);
+      } catch (err) {
+        console.error('Content notification failed', err);
+        automationResult = { status: 'failed', summary: 'dispatch:error', failedChannels: ['all'], missingConfig: [] };
+      }
     }
 
     // Refresh the bundled fallback (learn/content.json) so it never drifts
@@ -245,7 +254,20 @@ module.exports = async (req, res) => {
     }
 
     const publicPath = type === 'article' ? `/blog/${slug}` : type === 'course' ? `/courses/${slug}` : `/learn/${slug}/`;
-    return res.status(req.method === 'POST' ? 201 : 200).json({ ok: true, path: publicPath, githubSync, ...(githubWarning ? { githubWarning } : {}) });
+    return res.status(req.method === 'POST' ? 201 : 200).json({
+      ok: true,
+      path: publicPath,
+      githubSync,
+      ...(githubWarning ? { githubWarning } : {}),
+      ...(automationResult ? {
+        notification: {
+          status: automationResult.status,
+          channels: automationResult.summary,
+          failedChannels: automationResult.failedChannels || [],
+          missingConfig: automationResult.missingConfig || []
+        }
+      } : {})
+    });
   } catch {
     return res.status(502).json({ error: 'تعذّر إكمال الاتصال أثناء الحفظ.' });
   }

@@ -1,17 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Almarai:wght@400;700;800&display=swap');
 
+/* الرموز — مطابقة لنظام التصميم (assets/design-system.css §1).
+   أي تغيير هنا يُزامَن هناك. */
 :root {
-  --bg: #FDFDFC;
-  --bg-soft: #FFF7F8;
+  --bg: #FFFFFF;
+  --bg-soft: #FFF0F2;
   --surface: #FFFFFF;
   --surface-2: #FFF0F2;
-  --line: #EEE0E2;
-  --line-strong: #E3CFD3;
+  --line: #E8DADE;
+  --line-strong: #E8DADE;
   --ink: #141414;
-  --muted: #5C554F;
-  --faint: #8D8172;
+  --muted: #5C5053;
+  --faint: #5C5053;
   --red: #E31E24;
-  --red-deep: #B8151B;
+  --red-deep: #B51823;
   --red-soft: #FFF0F2;
   --radius: 20px;
   --head: 'Cairo', system-ui, sans-serif;
@@ -19,7 +21,10 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+[id] { scroll-margin-top: 88px; } /* الترويسة الثابتة لا تغطي العناوين عند الانتقال */
+:focus-visible { outline: 3px solid var(--red-deep); outline-offset: 2px; border-radius: 6px; }
+:focus:not(:focus-visible) { outline: none; }
 body {
   margin: 0;
   background: var(--bg);
@@ -43,30 +48,34 @@ p { margin: 0 0 14px; color: var(--muted); }
 a { color: var(--red-deep); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* Header & Navigation */
+/* Header & Navigation — مطابقة لنظام التصميم (assets/design-system.css §6).
+   أي تغيير هنا يُزامَن هناك. القاعدة القديمة التي حوّلت الترويسة إلى عمود
+   دون 640px (سبب ارتفاع 213px على الهاتف) حُذفت؛ الترويسة صف واحد مضغوط
+   وقائمة برغر دون 1120px. الصفحات الثابتة القديمة بلا زر برغر تحصل على
+   صف تنقل قابل للتمرير أفقياً (انظر media أدناه) حتى لا تنكسر. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(253, 253, 252, 0.92);
-  backdrop-filter: blur(12px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 .site-header .wrap {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: auto;
-  padding: 12px 20px;
+  padding: 0 20px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
-  flex-wrap: wrap;
+  min-height: 72px;
 }
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   text-decoration: none !important;
+  flex-shrink: 1;
+  min-width: 0;
 }
 .brand-mark {
   width: 38px;
@@ -81,20 +90,106 @@ a:hover { text-decoration: underline; }
   font-size: 20px;
   flex-shrink: 0;
 }
-.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
-.brand-text b { font-family: var(--head); font-size: 16px; color: var(--ink); }
-.brand-text span { font-size: 12px; color: var(--muted); }
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.brand-text b { font-family: var(--head); font-size: 16px; color: var(--ink); white-space: nowrap; }
+.brand-text span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+.site-nav,
 nav[aria-label] {
   display: flex;
   align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 4px;
+  margin-inline-start: auto;
   font-size: 15px;
   font-weight: 700;
 }
-nav[aria-label] a { color: var(--ink); padding: 6px 10px; border-radius: 10px; transition: background 0.15s, color 0.15s; }
-nav[aria-label] a:hover { background: var(--red-soft); color: var(--red-deep); text-decoration: none; }
+.site-nav > a,
+nav[aria-label] > a,
+.has-submenu > a {
+  color: var(--ink);
+  padding: 10px;
+  border-radius: 10px;
+  transition: background 0.15s, color 0.15s;
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.site-nav > a:hover,
+nav[aria-label] > a:hover,
+.has-submenu > a:hover { background: var(--red-soft); color: var(--red-deep); text-decoration: none; }
+.site-nav .nav-cta { margin-inline-start: 8px; }
+.has-submenu { position: relative; }
+.has-submenu > a::after {
+  content: ""; width: 8px; height: 8px; flex-shrink: 0;
+  border-inline-end: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  margin-inline-start: 6px;
+}
+.submenu {
+  position: absolute; top: calc(100% + 8px); inset-inline-start: 0;
+  min-width: 240px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(20, 20, 20, 0.10);
+  padding: 8px; display: none; z-index: 70;
+}
+.has-submenu:hover .submenu,
+.has-submenu:focus-within .submenu { display: block; }
+.submenu a {
+  display: flex; align-items: center; min-height: 44px;
+  padding: 10px 14px; border-radius: 10px; text-decoration: none;
+  font-size: 15px; font-weight: 700; color: var(--ink);
+}
+.submenu a:hover { background: var(--red-soft); color: var(--red-deep); }
+.header-controls { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; min-width: 84px; }
+.header-controls:empty { min-width: 0; }
+.nav-toggle {
+  display: none; background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: 11px; width: 46px; height: 46px; cursor: pointer; place-items: center;
+  flex-shrink: 0; color: var(--ink);
+}
+.nav-toggle svg { width: 22px; height: 22px; stroke: currentColor; }
+.nav-toggle .ic-close { display: none; }
+.nav-toggle[aria-expanded="true"] .ic-menu { display: none; }
+.nav-toggle[aria-expanded="true"] .ic-close { display: block; }
+
+@media (max-width: 1120px) {
+  .site-header .wrap { flex-wrap: wrap; gap: 10px; row-gap: 0; }
+  .nav-toggle { display: grid; }
+  .site-header .site-nav {
+    display: none; flex: 1 1 100%; order: 3;
+    flex-direction: column; align-items: stretch;
+    margin-inline-start: 0; padding: 10px 0 16px; gap: 2px;
+    border-top: 1px solid var(--line);
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+  }
+  .site-header .site-nav.open { display: flex; }
+  .site-header .site-nav > a,
+  .has-submenu > a { padding: 12px 10px; }
+  .site-header .site-nav .nav-cta { margin: 10px 0 0; align-self: stretch; }
+  .has-submenu > a::after { display: none; }
+  .submenu {
+    position: static; display: block; box-shadow: none; border: 0;
+    padding: 0; padding-inline-start: 18px; min-width: 0;
+    background: transparent;
+  }
+  .submenu a { padding: 10px 12px; font-size: 14.5px; }
+  .header-controls { margin-inline-start: auto; }
+}
+
+/* صفحات ثابتة قديمة بلا زر برغر (about.html وغيرها): ترويسة مضغوطة
+   بصف تنقل قابل للتمرير أفقياً دون 640px — بلا عمود وبلا 213px. */
+@media (max-width: 640px) {
+  .site-header:not(:has(.nav-toggle)) .wrap { flex-wrap: nowrap; }
+  .site-header:not(:has(.nav-toggle)) .brand-text span { display: none; }
+  .site-header:not(:has(.nav-toggle)) nav[aria-label] {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px;
+  }
+  .site-header:not(:has(.nav-toggle)) nav[aria-label]::-webkit-scrollbar { display: none; }
+  .site-header:not(:has(.nav-toggle)) nav[aria-label] a { white-space: nowrap; }
+}
 
 /* Main Container */
 main {
@@ -202,7 +297,10 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 3px rgba(227, 30, 36, 0.12);
 }
 
-button, .button {
+/* القاعدة العامة للأزرار — تستثني زر البرغر وأزرار التفضيلات في الترويسة
+   (قاعدة button السابقة كانت تفرض color:#fff !important فتُخفي أيقونة البرغر
+   البيضاء على زر أبيض في الصفحات المولّدة خادماً). */
+button:not(.nav-toggle):not(.pref-btn), .button {
   background: var(--red);
   color: #fff !important;
   padding: 11px 22px;
@@ -251,10 +349,7 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 }
 .site-footer a { color: var(--ink); font-weight: 700; }
 
-@media (max-width: 640px) {
-  .site-header .wrap { flex-direction: column; align-items: flex-start; }
-  nav[aria-label] { gap: 8px; }
-}
+/* (حُذفت قاعدة العمود القديمة دون 640px — الترويسة مضغوطة الآن، انظر أعلاه) */
 
 /* Articles Hub (ihsanalapsi-style) */
 .articles-hero {
@@ -309,6 +404,9 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 20px;
 }
+/* بطاقات الأرشيف متساوية الصف: إلغاء قاعدة article + article العامة
+   (كانت تدفع كل بطاقة بعد الأولى 18px للأسفل داخل صفها). */
+.hub-grid > article + article { margin-top: 0; }
 .hub-card {
   background: var(--surface);
   border: 1px solid var(--line);

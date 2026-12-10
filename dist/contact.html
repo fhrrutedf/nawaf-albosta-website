@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تواصل معي والحجز | نواف البوسطة</title>
+<meta name="description" content="تواصل مع نواف البوسطة لحجز استشارة، ورشة تدريبية، مقابلة إعلامية، أو للاستفسارات التجارية.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="canonical" href="https://manasadigital.com/contact">
+<link rel="stylesheet" href="/campaign/style.css">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBJLWZSD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<script src="/assets/site-prefs.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><span class="brand-mark">ن</span><span class="brand-text"><b>نواف البوسطة</b><span>مدرّب ذكاء اصطناعي</span></span></a>
+<nav aria-label="التنقّل الرئيسي"><a href="/institutes">للمعاهد والمدارس</a><a href="/companies">للشركات والأتمتة</a><a href="/courses">الكورسات</a><a href="/learn/">المحتوى</a><a href="/about">عني</a><a class="button" style="margin:0;padding:7px 14px;font-size:13.5px;" href="/institutes#b2b-form">اطلب عرض سعر / ورشة</a></nav>
+</div></header>
+
+<main>
+  <div class="page-intro">
+    <span class="kicker">التواصل والحجز</span>
+    <h1>تواصل معي مباشرة</h1>
+    <p>للاستفسارات التجارية، حجز استشارة، تنسيق مقابلة، أو طلب تدريب خاص — أرسل رسالتك هنا أو تواصل عبر واتساب.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+      <a class="button" href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5..." target="_blank" rel="noopener">محادثة واتساب مباشرة</a>
+      <a class="button secondary" href="mailto:info@manasadigital.com">info@manasadigital.com</a>
+    </div>
+  </div>
+
+  <form id="contactForm">
+    <h2 style="margin-top:0;">نموذج التواصل والحجز</h2>
+    <label for="cName">الاسم أو اسم الجهة</label>
+    <input id="cName" name="organization_name" required minlength="2" maxlength="150" placeholder="اسمك الكامل أو اسم شركتك">
+
+    <label for="cPhone">رقم واتساب / الهاتف</label>
+    <input id="cPhone" name="phone" required maxlength="40" placeholder="00963...">
+
+    <label for="cTopic">موضوع الرسالة</label>
+    <!-- name="subject": كان name="city" خطأً — الموضوع ليس مدينة. لا عمود
+         subject في قاعدة البيانات؛ الـ API يحفظه كبادئة «الموضوع: …» في notes
+         ويحوّله إلى service_type الصحيح (انظر api/workshop-request.js). -->
+    <select id="cTopic" name="subject" required>
+      <option value="استشارة فردية أو للشركات">حجز استشارة</option>
+      <option value="طلب ورشة تدريبية">طلب ورشة تدريبية</option>
+      <option value="تعاون إعلاني أو رعاية">تعاون تجاري أو رعاية</option>
+      <option value="مقابلة أو بودكاست">دعوة لمقابلة أو بودكاست</option>
+      <option value="استفسار عام">استفسار عام</option>
+    </select>
+
+    <label for="cNotes">تفاصيل الرسالة والموعد المقترح</label>
+    <textarea id="cNotes" name="notes" rows="5" required maxlength="1000" placeholder="اكتب رسالتك هنا..."></textarea>
+
+    <button type="submit" id="cBtn">إرسال الرسالة</button>
+    <p id="cStatus" role="status" style="margin-top:12px;font-weight:700;"></p>
+  </form>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+<span>© 2026 نواف البوسطة — جميع الحقوق محفوظة</span>
+<span><a href="/privacy.html">سياسة الخصوصية</a> · <a href="/terms.html">شروط الاستخدام</a> · <a href="/links">الروابط</a></span>
+</div></footer>
+<script>
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const btn = document.getElementById('cBtn');
+  const st = document.getElementById('cStatus');
+  btn.disabled = true;
+  st.textContent = 'جاري إرسال رسالتك…';
+  try {
+    const res = await fetch('/api/workshop-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        organization_name: f.organization_name.value.trim(),
+        // الحقل الوحيد للاسم يملأ الاسم والجهة معاً.
+        contact_name: f.organization_name.value.trim(),
+        subject: f.subject.value,
+        phone: f.phone.value.trim(),
+        notes: f.notes.value.trim(),
+        // نموذج ويب: القناة 'web' (القيمة القديمة 'email' كانت خاطئة).
+        // service_type لا يُرسل هنا — الـ API يشتقه من الموضوع.
+        channel: 'web'
+      })
+    });
+    if (!res.ok) throw new Error();
+    const data = await res.json().catch(() => ({}));
+    // الطلب محفوظ؛ إن فشل الإشعار كلياً يُقال ذلك صراحة بدل نجاح صامت.
+    st.textContent = data.notification && data.notification.status === 'failed'
+      ? 'تم استلام رسالتك وحفظها، لكن تعذّر إرسال الإشعار الفوري — سأطّلع عليها من لوحة الإدارة وأرد عليك.'
+      : 'تم استلام رسالتك بنجاح! سأرد عليك في أقرب وقت.';
+    f.reset();
+  } catch {
+    // لا reset هنا عمداً: المدخلات تبقى كما كتبها الزائر عند حدوث خطأ.
+    st.textContent = 'تعذّر الإرسال حالياً. جرّب التواصل عبر واتساب.';
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

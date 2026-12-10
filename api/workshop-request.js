@@ -18,6 +18,19 @@ function parseBody(body) {
 // requests (the old form sent it), but the live form no longer sends one.
 // The 2 original institute offers (90-min workshop / 4-session program) and
 // the 4 extra programs were removed from the institutes page in the rework.
+//
+// Field reconciliation (checked against supabase/migrations/*):
+// - subject: the contact form's topic select (contact.html). There is NO
+//   `subject` column in workshop_requests, so it is stored as a labelled
+//   `الموضوع: …` prefix inside notes (never in `city` — that was the old bug)
+//   and shown by the admin from notes (see admin/admin.js topicOf()).
+// - company_name: no such column/field exists anywhere; accepted here only
+//   as an alias for organization_name so a future form using it still works.
+// - contact_method: no such column/field exists; the existing field is
+//   `channel` ('web' for web forms — the old 'email' value sent by the
+//   static pages was wrong and is fixed in contact.html/work-with-me.html).
+// - city: a real city only. Legacy rows may hold a contact topic or a
+//   "city / country" composite in it — the admin tells those apart.
 const allowedBatches = [
   'دفعة داخلية',
   'دفعة خارجية',
@@ -33,8 +46,21 @@ const allowedServices = [
   'الذكاء الاصطناعي للمعلمين',
   'ورشة عملية ٩٠ دقيقة', 'برنامج تأهيل الكادر ٤ جلسات',
   'الذكاء الاصطناعي في بيئة العمل', 'الذكاء الاصطناعي للتسويق وصناعة المحتوى',
-  'الذكاء الاصطناعي لرواد الأعمال', 'أتمتة الأعمال بالذكاء الاصطناعي'
+  'الذكاء الاصطناعي لرواد الأعمال', 'أتمتة الأعمال بالذكاء الاصطناعي',
+  // Contact / partnership requests (contact.html, work-with-me.html) must
+  // NOT fall back to 'تدريب معلمين': a sponsorship is not teacher training.
+  'تواصل عام', 'رعاية / تعاون تجاري'
 ];
+// Contact-form topic (subject) -> service_type. Used only when the caller
+// did not send an explicit service_type (the contact form sends subject
+// alone; institutes/companies/work-with-me send service_type explicitly).
+const contactTopicServices = {
+  'استشارة فردية أو للشركات': 'استشارة',
+  'طلب ورشة تدريبية': 'تدريب معلمين',
+  'تعاون إعلاني أو رعاية': 'رعاية / تعاون تجاري',
+  'مقابلة أو بودكاست': 'تواصل عام',
+  'استفسار عام': 'تواصل عام'
+};
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -42,13 +68,15 @@ module.exports = async function handler(req, res) {
 
   const {
     organization_name,
+    company_name = '',
     teachers_count,
     city = '',
     contact_name = '',
-    service_type = 'تدريب معلمين',
+    service_type,
     team_size = '',
     phone = '',
     notes = '',
+    subject = '',
     channel = 'web',
     website,
     cooperation_type = '',
@@ -58,7 +86,9 @@ module.exports = async function handler(req, res) {
     consent = false
   } = parseBody(req.body);
 
-  if (website || typeof organization_name !== 'string' || organization_name.trim().length < 2 || organization_name.length > 150) {
+  // company_name is only an alias — the column is organization_name.
+  const orgName = typeof organization_name === 'string' ? organization_name : String(company_name || '');
+  if (website || typeof orgName !== 'string' || orgName.trim().length < 2 || orgName.length > 150) {
     return res.status(400).json({ ok: false, error: 'اسم الجهة مطلوب.' });
   }
 
@@ -74,6 +104,18 @@ module.exports = async function handler(req, res) {
   const cleanEmail = String(email).trim().slice(0, 150);
   const cleanCountry = String(country).trim().slice(0, 80);
   const cleanCity = String(city).trim().slice(0, 80);
+  const cleanSubject = String(subject).trim().slice(0, 80);
+  // service_type: explicit value wins; a contact topic maps to its service;
+  // the 'تدريب معلمين' default applies ONLY when neither was given — never
+  // silently relabel a contact/sponsorship request as teacher training.
+  const explicitService = typeof service_type === 'string' ? service_type.trim() : '';
+  const service = allowedServices.includes(explicitService) ? explicitService
+    : (contactTopicServices[cleanSubject] || 'تدريب معلمين');
+  // The subject has no DB column: store it as a labelled prefix at the
+  // START of notes so it survives the 1000-char cut and the legacy fallback,
+  // and so the admin can read it back (admin/admin.js topicOf()).
+  const cleanNotes = String(notes).trim();
+  const storedNotes = (cleanSubject ? `الموضوع: ${cleanSubject}` + (cleanNotes ? ' | ' + cleanNotes : '') : cleanNotes).slice(0, 1000);
   // The institutes form (batch select) requires country + city + consent;
   // email is optional ("if available") but must be well-formed when given.
   // Legacy cooperation requests keep the same gate. Companies/legacy
@@ -93,14 +135,14 @@ module.exports = async function handler(req, res) {
   if (!(await allowRequest(req, res, 'workshop-request', 8, 600))) return;
 
   const record = {
-    organization_name: organization_name.trim(),
+    organization_name: orgName.trim(),
     teachers_count: count,
     city: cleanCity,
     contact_name: String(contact_name).trim().slice(0, 120),
-    service_type: allowedServices.includes(service_type) ? service_type : 'تدريب معلمين',
+    service_type: service,
     team_size: String(team_size).trim().slice(0, 60),
     phone: String(phone).trim().slice(0, 40),
-    notes: String(notes).trim().slice(0, 1000),
+    notes: storedNotes,
     channel: ['whatsapp', 'email', 'web'].includes(channel) ? channel : 'web',
     cooperation_type: coop,
     batch_type: batch,
@@ -151,9 +193,30 @@ module.exports = async function handler(req, res) {
     }
 
     const savedRow = Array.isArray(dbRes.data) ? dbRes.data[0] : null;
-    const notifyData = { ...record, ...(savedRow || {}) };
-    await dispatchAutomation('workshop.requested', 'workshop_requests', notifyData).catch(() => console.error('Workshop notification failed'));
-    return res.status(200).json({ ok: true });
+    // `subject` is NOT a DB column — it travels inside notes (see above);
+    // it is added to the notification payload only, so Telegram/e-mail show
+    // the topic on its own line instead of burying it in the notes text.
+    const notifyData = { ...record, ...(savedRow || {}), ...(cleanSubject ? { subject: cleanSubject } : {}) };
+    // The request is saved — but the API must NOT answer a bare {ok:true}
+    // while every notification channel failed. The true automation outcome
+    // (ok/partial/failed/skipped + per-channel detail) travels in
+    // `notification`, and total failure is also logged server-side.
+    let automationResult;
+    try {
+      automationResult = await dispatchAutomation('workshop.requested', 'workshop_requests', notifyData);
+    } catch (err) {
+      console.error('Workshop notification failed', err);
+      automationResult = { status: 'failed', summary: 'dispatch:error', failedChannels: ['all'], missingConfig: [] };
+    }
+    return res.status(200).json({
+      ok: true,
+      notification: {
+        status: automationResult.status,
+        channels: automationResult.summary,
+        failedChannels: automationResult.failedChannels || [],
+        missingConfig: automationResult.missingConfig || []
+      }
+    });
   } catch {
     return res.status(502).json({ ok: false });
   }
