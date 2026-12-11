@@ -24,7 +24,7 @@ const robots = [
   'User-agent: ClaudeBot',
   'Allow: /',
   '',
-  'Sitemap: https://manasadigital.com/sitemap.xml',
+  'Sitemap: https://www.manasadigital.com/sitemap.xml',
   ''
 ].join('\n');
 
@@ -45,5 +45,6 @@ for (const file of publicFiles) {
   fs.mkdirSync(dirname(destination), { recursive: true });
   fs.copyFileSync(file, destination);
 }
+require('./scripts/sync-site-headers').syncSiteHeaders('dist');
 fs.cpSync('assets', 'dist/assets', { recursive: true });
 fs.writeFileSync('dist/robots.txt', robots);

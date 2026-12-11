@@ -48,12 +48,12 @@ function stripNotesFields(notes) {
 // نوع الدفعة: العمود عند وجوده (بعد migration 20261209000001)، وإلا من notes.
 function batchTypeOf(item) {
   return (item.batch_type || '').trim()
-    || extractNotesField(item.notes, 'نوع الدفعة');
+    || (typeof item.subject === 'string' ? '' : extractNotesField(item.notes, 'نوع الدفعة'));
 }
 // موضوع رسالة التواصل: من notes (الصفوف الجديدة) أو من city إن كان أحد
 // مواضيع النموذج القديم (الصفوف القديمة) أو من عمود subject إن أُضيف لاحقاً.
 function topicOf(item) {
-  if (item.subject) return String(item.subject).trim();
+  if (typeof item.subject === 'string') return item.subject.trim();
   const fromNotes = extractNotesField(item.notes, 'الموضوع');
   if (fromNotes) return fromNotes;
   const city = String(item.city || '').trim();
@@ -62,27 +62,28 @@ function topicOf(item) {
 // المدينة الحقيقية فقط — قيمة city التي هي موضوع رسالة قديم ليست مدينة.
 function realCityOf(item) {
   const city = String(item.city || '').trim();
-  return KNOWN_CONTACT_TOPICS.includes(city) ? '' : city;
+  return typeof item.subject !== 'string' && KNOWN_CONTACT_TOPICS.includes(city) ? '' : city;
 }
 function countryOf(item) {
-  return (item.country || '').trim() || extractNotesField(item.notes, 'الدولة');
+  return (item.country || '').trim() || (typeof item.subject === 'string' ? '' : extractNotesField(item.notes, 'الدولة'));
 }
 function emailOf(item) {
-  return (item.email || '').trim() || extractNotesField(item.notes, 'البريد');
+  return (item.email || '').trim() || (typeof item.subject === 'string' ? '' : extractNotesField(item.notes, 'البريد'));
 }
 function cooperationOf(item) {
-  return (item.cooperation_type || '').trim() || extractNotesField(item.notes, 'نوع التعاون');
+  return (item.cooperation_type || '').trim() || (typeof item.subject === 'string' ? '' : extractNotesField(item.notes, 'نوع التعاون'));
 }
 // ما يظهر في شارة البطاقة كـ «نوع الطلب»: الموضوع الدقيق وحده عندما يوجد
 // (وهو أدق من service_type للصفوف القديمة التي حُفظت بالافتراضي الخاطئ
 // 'تدريب معلمين' — فيُحجب الافتراضي)، وإلا نوع التعاون القديم + service_type
 // معاً عندما يوجدان (صفوف المعاهد القديمة)، وإلا service_type.
 function requestLabelOf(item) {
+  if (item.service_type === 'جلسة استشارية مجانية للشركات') return item.service_type;
   const topic = topicOf(item);
   if (topic) return topic;
   const coop = cooperationOf(item);
   const service = (item.service_type || '').trim();
-  return [coop, service].filter(Boolean).join(' · ') || 'تدريب';
+  return [coop, service].filter(Boolean).join(' · ') || 'طلب تواصل';
 }
 /* CRM field helpers — END */
 let editingSlug = null;
@@ -652,18 +653,22 @@ function renderCrm(data) {
     const city = realCityOf(item);
     const country = countryOf(item);
     const email = emailOf(item);
-    const userNotes = stripNotesFields(item.notes);
+    const userNotes = typeof item.subject === 'string' ? (item.notes || '') : stripNotesFields(item.notes);
+    const received = item.created_at ? new Date(item.created_at) : null;
+    const receivedText = received && Number.isFinite(received.getTime())
+      ? new Intl.DateTimeFormat('ar', { dateStyle: 'medium', timeStyle: 'short' }).format(received) : '';
     const badgeParts = [
       batch ? `دفعة: ${batch}` : '',
       requestLabelOf(item),
-      `فريق: ${item.team_size || item.teachers_count || '—'}`
+      item.team_size || item.teachers_count ? `فريق: ${item.team_size || item.teachers_count}` : ''
     ].filter(Boolean).join(' · ');
     const infoParts = [
       item.contact_name ? `الاسم: ${item.contact_name}` : '',
       item.phone ? `الهاتف: ${item.phone}` : '',
       country ? `الدولة: ${country}` : '',
       city ? `المدينة: ${city}` : '',
-      email ? `البريد: ${email}` : ''
+      email ? `البريد: ${email}` : '',
+      receivedText ? `الاستلام: ${receivedText}` : ''
     ].filter(Boolean).join(' · ');
     card.innerHTML = `<span class="badge">${esc(badgeParts)}</span><h3>${esc(item.organization_name)}</h3><p>${esc(infoParts)}${userNotes ? `<br>ملاحظات: ${esc(userNotes)}` : ''}</p>`;
     const actions = document.createElement('div');

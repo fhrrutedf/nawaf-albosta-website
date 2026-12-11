@@ -1,6 +1,8 @@
 (function () {
   var THEME_KEY = 'nawaf_theme';
   var LANG_KEY = 'nawaf_lang';
+  var readPref = function (key) { try { return localStorage.getItem(key); } catch (_) { return null; } };
+  var savePref = function (key, value) { try { localStorage.setItem(key, value); } catch (_) {} };
 
   var dict = {
     'نواف البوسطة': 'Nawaf Albosta',
@@ -309,11 +311,15 @@
   });
 
   function applyTheme(theme) {
+    theme = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.style.colorScheme = theme;
-    localStorage.setItem(THEME_KEY, theme);
+    savePref(THEME_KEY, theme);
     var btn = document.getElementById('themeToggleBtn');
-    if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    if (btn) {
+      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    }
   }
 
   function translateTextValue(val, toEn) {
@@ -350,7 +356,7 @@
     var isEn = lang === 'en';
     document.documentElement.lang = isEn ? 'en' : 'ar';
     document.documentElement.dir = isEn ? 'ltr' : 'rtl';
-    localStorage.setItem(LANG_KEY, lang);
+    savePref(LANG_KEY, lang);
     translateNodeText(document.body, isEn);
 
     var h1 = document.querySelector('.hero h1');
@@ -380,6 +386,8 @@
     /* الترويسة الجديدة تحجز مكاناً للأزرار (#headerControls) داخل التنقل؛
        الصفحات القديمة بلا حاجز تعود للسلوك السابق (إلحاق داخل nav). */
     var slot = document.getElementById('headerControls');
+    var shared = document.querySelector('.unified-header');
+    var en = document.documentElement.lang === 'en';
     var nav = document.querySelector('header nav');
     if (!slot && !nav) return;
     if (document.getElementById('themeToggleBtn')) return;
@@ -392,9 +400,18 @@
     langBtn.type = 'button';
     langBtn.id = 'langToggleBtn';
     langBtn.className = 'pref-btn';
-    langBtn.setAttribute('aria-label', 'Switch language');
+    var paired = shared && shared.dataset.hasLanguageEquivalent === 'true';
+    langBtn.setAttribute('aria-label', en ? 'عرض النسخة العربية' : (paired ? 'English version' : 'English home — this page is in Arabic'));
+    langBtn.lang = en ? 'ar' : 'en';
     langBtn.addEventListener('click', function () {
       var p = window.location.pathname || '/';
+      if (shared) {
+        var next = en ? 'ar' : 'en';
+        savePref(LANG_KEY, next);
+        document.cookie = 'nawaf_lang_pref=' + next + '; Path=/; Max-Age=2592000; SameSite=Lax';
+        window.location.assign(shared.dataset.altLanguageUrl + (paired ? window.location.search + window.location.hash : ''));
+        return;
+      }
       if (p === '/en' || p.indexOf('/en/') === 0) {
         var arUrl = p.slice(3) || '/';
         localStorage.setItem(LANG_KEY, 'ar');
@@ -428,7 +445,7 @@
     themeBtn.type = 'button';
     themeBtn.id = 'themeToggleBtn';
     themeBtn.className = 'pref-btn';
-    themeBtn.setAttribute('aria-label', 'Toggle dark mode');
+    themeBtn.setAttribute('aria-label', en ? 'Dark mode' : 'الوضع الداكن');
     themeBtn.addEventListener('click', function () {
       var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(cur);
@@ -448,23 +465,43 @@
     if (!toggle || !nav) return;
     if (toggle.dataset.wired) return;
     toggle.dataset.wired = '1';
-    function setOpen(open) {
+    function setOpen(open, restoreFocus) {
       nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
-      if (!open) toggle.focus();
+      toggle.setAttribute('aria-label', open ? (toggle.dataset.labelClose || 'إغلاق القائمة') : (toggle.dataset.labelOpen || 'فتح القائمة'));
+      if (restoreFocus) toggle.focus();
     }
     toggle.addEventListener('click', function () {
-      setOpen(!nav.classList.contains('open'));
+      setOpen(!nav.classList.contains('open'), false);
     });
     nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setOpen(false);
+      if (nav.classList.contains('open') && e.target.closest('a')) setOpen(false, false);
+    });
+    nav.querySelectorAll('.has-submenu').forEach(function (item) {
+      var trigger = item.querySelector('a');
+      trigger.addEventListener('focus', function () { item.classList.remove('submenu-dismissed'); });
+      item.addEventListener('pointerenter', function () { item.classList.remove('submenu-dismissed'); });
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('open')) setOpen(false);
+      if (e.key !== 'Escape') return;
+      if (nav.classList.contains('open')) {
+        e.preventDefault();
+        setOpen(false, true);
+        return;
+      }
+      var item = document.activeElement && document.activeElement.closest('.unified-header .has-submenu');
+      if (item) {
+        e.preventDefault();
+        item.querySelector('a').focus();
+        item.classList.add('submenu-dismissed');
+      }
     });
     document.addEventListener('click', function (e) {
-      if (nav.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false);
+      if (nav.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false, false);
+    });
+    var compact = window.matchMedia('(max-width: 1200px)');
+    compact.addEventListener('change', function (e) {
+      if (!e.matches && nav.classList.contains('open')) setOpen(false, false);
     });
   }
 
@@ -485,7 +522,7 @@
     injectControls();
     initNav();
     /* الافتراضي للزائر الجديد: فاتح — يُحترم التفضيل المحفوظ إن وُجد. */
-    var savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+    var savedTheme = readPref(THEME_KEY) || 'light';
     applyTheme(savedTheme);
     var p = window.location.pathname || '/';
     var isEnPath = p === '/en' || p.indexOf('/en/') === 0;
@@ -494,7 +531,11 @@
       if (lbtn) lbtn.textContent = 'عربي';
       return;
     }
-    var savedLang = localStorage.getItem(LANG_KEY) || 'ar';
+    if (document.querySelector('.unified-header')) {
+      if (lbtn) lbtn.textContent = 'EN';
+      return;
+    }
+    var savedLang = readPref(LANG_KEY) || 'ar';
     if (savedLang === 'en' && document.documentElement.lang !== 'en') applyLang('en');
     else if (lbtn) lbtn.textContent = document.documentElement.lang === 'en' ? 'عربي' : 'EN';
   }

@@ -1,0 +1,22 @@
+/* Scoped improvements for the course media and article resource cards. */
+.course-video { margin: 0; min-width: 0; }
+.course-video-player { display: grid; aspect-ratio: 16 / 9; overflow: hidden; position: relative; border: 1px solid var(--line); border-radius: 16px; background: var(--surface, #141414); }
+.course-video-player img, .course-video-player iframe { display: block; grid-area: 1 / 1; width: 100%; height: 100%; aspect-ratio: auto; margin: 0; border: 0; border-radius: 0; object-fit: cover; }
+.course-video-player button { grid-area: 1 / 1; place-self: end center; z-index: 1; margin: 0 12px 12px; }
+.course-video-player button[hidden] { display: none; }
+.course-video-caption { margin: 8px 0 0; color: var(--ink); font-size: .9rem; }
+.course-video-caption a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.article-cover-frame { aspect-ratio: 2 / 1; overflow: hidden; border-radius: 14px; margin: 0 0 20px; border: 1px solid var(--line); }
+.article-cover-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.article-related { margin-block-start: 28px; }
+.article-related-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; list-style: none; padding: 0; }
+.article-related-list a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: underline; text-underline-offset: .16em; }
+.article-related-list a:focus-visible, .course-video-caption a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sector-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,48px);padding:clamp(20px,4vw,42px);margin-block-end:clamp(28px,5vw,56px);border:1px solid var(--line);border-radius:20px}
+.sector-hero h1{max-width:22ch;line-height:1.26;text-wrap:balance}.sector-hero p{max-width:56ch}.sector-actions{display:flex;flex-wrap:wrap;gap:10px;margin-block-start:14px;align-items:center}.sector-actions a{min-height:44px}.sector-facts{margin-block:14px 0;font-weight:700;line-height:1.6}.sector-hero figure{margin:0;min-width:0}.sector-hero figure img{display:block;width:100%;height:auto;max-height:300px;aspect-ratio:4/3;object-fit:contain;object-position:center;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px}.sector-hero figcaption{font-size:.875rem;line-height:1.55;margin-block-start:8px}.sector-company{background:var(--card,#fff)}
+.sector-flow{border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,24px);background:#141414;color:#fff;line-height:1.55}.sector-flow h2{color:#fff;margin-block:0 12px;font-size:clamp(1.05rem,3vw,1.35rem)}.sector-flow dl{display:grid;gap:8px;margin:0;padding:0}.sector-flow dl div{border:1px solid #625156;padding:9px 10px;border-radius:8px;background:#272226}.sector-flow dt{font-weight:700;color:#ffc1c8}.sector-flow dd{margin:3px 0 0}.sector-kicker{display:inline-block;font-size:.81rem;font-weight:700;padding:4px 10px;border-radius:20px;background:#fff0f2;color:#8f1722}
+.sector-request{scroll-margin-block-start:6rem;margin-block-start:24px}.sector-request h2:focus{outline:2px solid currentColor;outline-offset:3px}.sector-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sector-contact{border:0;padding:0;margin:6px 0 12px;min-width:0}.sector-contact legend{font-weight:700;padding:0}.sector-contact p,.sector-private{font-size:.875rem}.sector-consent{display:flex;align-items:baseline;gap:9px;min-height:44px}.sector-consent input{inline-size:auto;flex:none}.sector-request button{min-height:44px}.sector-request [role=status]{min-height:1.6em}.sector-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-block:14px}.sector-steps div{padding:10px 12px;border:1px solid var(--line);border-radius:10px}.sector-steps dt{font-weight:700}.sector-steps dd{margin:2px 0 0}
+:root[data-theme=dark] .stat .badge,:root[data-theme=dark] .institute-facts .badge{color:#ffc1c8}
+@media(max-width:720px){.sector-hero{grid-template-columns:minmax(0,1fr);gap:16px}.sector-hero figure img{max-height:200px}.sector-fields,.sector-steps{grid-template-columns:minmax(0,1fr)}.sector-hero h1{max-width:none}}
+
+@media (max-width: 700px){body:has(#page-home)>.wa-float{display:none}}

@@ -6,15 +6,16 @@
 <meta name="color-scheme" content="light dark">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('nawaf_theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <title>معرض الأعمال — نواف أحمد الإبراهيم البوسطة | نماذج تعليمية وأتمتة ومشاريع</title>
-<meta name="description" content="معرض أعمال نواف البوسطة: نماذج تعليمية من السياق السوري، صناعة محتوى، أتمتة وأنظمة ذكية، منتجات رقمية، مشاريع ابتكارية، وتدريب وفعاليات — مع أعمال المتدربين في قسم مستقل.">
+<meta name="description" content="معرض أعمال نواف البوسطة: نماذج تعليمية من السياق السوري، صناعة محتوى، أتمتة وأنظمة ذكية، منتجات رقمية، مشاريع ابتكارية، وتدريب وفعاليات — مع نماذج تطبيقية في قسم مستقل.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="canonical" href="https://manasadigital.com/works">
-<link rel="alternate" hreflang="ar" href="https://manasadigital.com/works">
-<link rel="alternate" hreflang="en" href="https://manasadigital.com/en/works">
+<link rel="canonical" href="https://www.manasadigital.com/works">
+<meta property="og:url" content="https://www.manasadigital.com/works">
+<link rel="alternate" hreflang="ar" href="https://www.manasadigital.com/works">
+<link rel="alternate" hreflang="en" href="https://www.manasadigital.com/en/works">
 <meta property="og:type" content="website">
 <meta property="og:title" content="معرض الأعمال — نواف البوسطة">
 <meta property="og:description" content="نماذج تعليمية، صناعة محتوى، أتمتة وأنظمة ذكية، منتجات رقمية، مشاريع ابتكارية، وتدريب وفعاليات.">
-<meta property="og:image" content="https://manasadigital.com/assets/nawaf-portrait.webp">
+<meta property="og:image" content="https://www.manasadigital.com/assets/nawaf-portrait.webp">
 <link rel="stylesheet" href="/assets/design-system.css">
 <link rel="stylesheet" href="/campaign/style.css">
 <script type="application/ld+json">
@@ -51,10 +52,10 @@
 .work-foot { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .work-foot .btn { margin-top: 0; }
 .work-tabs { margin-bottom: 26px; }
-.work-tabs button[role="tab"] { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line-strong) !important; border-radius: 999px !important; padding: 9px 20px !important; margin: 0 !important; font-family: var(--head) !important; font-weight: 800 !important; font-size: 15px !important; cursor: pointer; min-height: 44px; }
-.work-tabs button[role="tab"]:hover { border-color: var(--red) !important; color: var(--red-text) !important; }
-.work-tabs button[role="tab"][aria-selected="true"] { background: var(--red-deep) !important; border-color: var(--red-deep) !important; color: #fff !important; }
-.work-tabs button[role="tab"][aria-selected="true"]:hover { color: #fff !important; }
+.work-tabs button[data-filter] { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line-strong) !important; border-radius: 999px !important; padding: 9px 20px !important; margin: 0 !important; font-family: var(--head) !important; font-weight: 800 !important; font-size: 15px !important; cursor: pointer; min-height: 44px; }
+.work-tabs button[data-filter]:hover { border-color: var(--red) !important; color: var(--red-text) !important; }
+.work-tabs button[data-filter][aria-pressed="true"] { background: var(--red-deep) !important; border-color: var(--red-deep) !important; color: #fff !important; }
+.work-tabs button[data-filter][aria-pressed="true"]:hover { color: #fff !important; }
 .trainee-sec { margin-top: 56px; }
 .trainee-note { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
 .lightbox button.lb-btn { position: absolute; z-index: 95; width: 46px; height: 46px; border-radius: 50% !important; padding: 0 !important; margin: 0 !important; display: grid !important; place-items: center; background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line-strong) !important; font-size: 20px; cursor: pointer; box-shadow: var(--shadow-md); }
@@ -66,13 +67,24 @@
 @media (max-width: 640px) { .lb-prev { inset-inline-start: 6px; } .lb-next { inset-inline-end: 6px; } }
 </style>
 <script src="/assets/site-prefs.js" defer></script>
+<link rel="stylesheet" href="/assets/site-header.css">
+<link rel="stylesheet" href="/assets/works-layout.css">
 </head>
 <body>
-<header class="site-header"><div class="wrap site-header-inner">
-<a class="brand" href="/"><span class="brand-mark">ن</span><span class="brand-text"><b>نواف البوسطة</b><span>مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال</span></span></a>
-<button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="siteNav"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<nav class="site-nav" id="siteNav" aria-label="التنقل الرئيسي"><a href="/">الرئيسية</a><a href="/institutes">المعاهد</a><a href="/companies">الشركات</a><div class="has-submenu"><a href="/courses" aria-haspopup="true">الكورسات</a><div class="submenu"><a href="/courses">كل الكورسات</a><a href="/courses/ai-for-teachers">الذكاء الاصطناعي للمعلمين</a></div></div><a href="/works" class="active" aria-current="page">الأعمال</a><div class="has-submenu"><a href="/learn/" aria-haspopup="true">المقالات والموارد</a><div class="submenu"><a href="/learn/">المقالات والأدلة</a><a href="/#guide">الدليل المجاني</a><a href="/#resources">مكتبة الموارد</a></div></div><div class="has-submenu"><a href="/about" aria-haspopup="true">عن نواف</a><div class="submenu"><a href="/about">السيرة والقصة</a><a href="/assets/nawaf-cv.pdf" target="_blank" rel="noopener">السيرة الذاتية (PDF)</a><a href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">ملف الأعمال (PDF)</a></div></div><a href="/contact">تواصل</a><a class="btn btn-red btn-sm nav-cta" href="/contact">تواصل معنا</a><span class="header-controls" id="headerControls"></span></nav>
-</div></header>
+<header class="site-header unified-header" data-alt-language-url="/en/works" data-has-language-equivalent="true"><div class="wrap site-header-inner">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ن</span><span class="brand-text"><b>نواف البوسطة</b><span>تدريب وأتمتة الذكاء الاصطناعي</span></span></a>
+<button type="button" class="nav-toggle" id="navToggle" aria-label="فتح القائمة" data-label-open="فتح القائمة" data-label-close="إغلاق القائمة" aria-expanded="false" aria-controls="siteNav"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav class="site-nav" id="siteNav" aria-label="التنقل الرئيسي">
+<a href="/">الرئيسية</a>
+<a href="/institutes">المعاهد</a>
+<a href="/companies">الشركات</a>
+<div class="has-submenu"><a href="/courses">الكورسات</a><div class="submenu"><a href="/courses">كل الكورسات</a><a href="/courses/ai-for-teachers">الذكاء الاصطناعي للمعلمين</a></div></div>
+<a href="/works" aria-current="page">الأعمال</a>
+<div class="has-submenu"><a href="/learn/">المقالات والموارد</a><div class="submenu"><a href="/learn/">المقالات والأدلة</a><a href="/#guide">الدليل المجاني</a><a href="/#resources">مكتبة الموارد</a></div></div>
+<div class="has-submenu"><a href="/about">عن نواف</a><div class="submenu"><a href="/about">السيرة والقصة</a><a href="/assets/nawaf-cv.pdf" target="_blank" rel="noopener">السيرة الذاتية (PDF)</a><a href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">ملف الأعمال (PDF)</a></div></div>
+<a href="/contact" class="btn btn-red btn-sm nav-cta">تواصل معنا</a>
+<span class="header-controls" id="headerControls"></span>
+</nav></div></header>
 
 <main class="wide">
   <div class="page-intro">
@@ -82,14 +94,14 @@
     <p style="margin:12px 0 0;color:var(--muted);font-size:15px;">النماذج التعليمية من السياق السوري، قابلة للتكييف مع احتياجات المؤسسات الخليجية، وليست قياساً رقمياً لأثر التدريب، ولا تدل على تنفيذ سابق للبرنامج في المناهج الخليجية. لا يُنسب أي نموذج لمؤلف معين دون إثبات.</p>
   </div>
 
-  <div class="tabs work-tabs" role="tablist" aria-label="تصفية الأعمال حسب التصنيف">
-    <button type="button" role="tab" aria-selected="true" data-filter="all">الكل (21)</button>
-    <button type="button" role="tab" aria-selected="false" data-filter="teaching">نماذج تعليمية (5)</button>
-    <button type="button" role="tab" aria-selected="false" data-filter="content">صناعة المحتوى (3)</button>
-    <button type="button" role="tab" aria-selected="false" data-filter="automation">الأتمتة والأنظمة الذكية (4)</button>
-    <button type="button" role="tab" aria-selected="false" data-filter="digital">البرمجة والمنتجات الرقمية (3)</button>
-    <button type="button" role="tab" aria-selected="false" data-filter="innovation">المشاريع الابتكارية (2)</button>
-    <button type="button" role="tab" aria-selected="false" data-filter="training">التدريب والفعاليات (4)</button>
+  <div class="tabs work-tabs" role="group" aria-label="تصفية الأعمال حسب التصنيف">
+    <button type="button" aria-pressed="true" data-filter="all">الكل (21)</button>
+    <button type="button" aria-pressed="false" data-filter="teaching">نماذج تعليمية (5)</button>
+    <button type="button" aria-pressed="false" data-filter="content">صناعة المحتوى (3)</button>
+    <button type="button" aria-pressed="false" data-filter="automation">الأتمتة والأنظمة الذكية (4)</button>
+    <button type="button" aria-pressed="false" data-filter="digital">البرمجة والمنتجات الرقمية (3)</button>
+    <button type="button" aria-pressed="false" data-filter="innovation">المشاريع الابتكارية (2)</button>
+    <button type="button" aria-pressed="false" data-filter="training">التدريب والفعاليات (4)</button>
   </div>
 
   <div class="works-grid" id="worksGrid">
@@ -105,7 +117,7 @@
           <div><dt>نوع المشروع</dt><dd>عرض تقديمي تعليمي — 9 شرائح (PPTX)</dd></div>
           <div><dt>الهدف</dt><dd>تبسيط قاعدة زمنية يخلط فيها الطلاب، عبر قصة تحقيق بدل الشرح المجرد</dd></div>
           <div><dt>المخرج</dt><dd>عرض جاهز للصف بأمثلة وأسئلة تطبيقية</dd></div>
-          <div><dt>دور نواف</dt><dd>نموذج من مخرجات برنامج الذكاء الاصطناعي للمعلمين</dd></div>
+          <div><dt>دور نواف</dt><dd>نموذج تعليمي معروض ضمن مواد البرنامج</dd></div>
         </dl>
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1rrAzoYm7co-u4rFnqWaBjlTE-CjpPUrZ/view" target="_blank" rel="noopener">استعراض النموذج الأصلي ↗</a></div>
       </div>
@@ -121,7 +133,7 @@
           <div><dt>نوع المشروع</dt><dd>قصة مصورة تعليمية (PDF)</dd></div>
           <div><dt>الهدف</dt><dd>تحويل درس تاريخي مجرد إلى سرد بصري يفهمه الطالب ويتذكره</dd></div>
           <div><dt>المخرج</dt><dd>قصة مصورة جاهزة للصف مع أسئلة نقاش وأنشطة</dd></div>
-          <div><dt>دور نواف</dt><dd>نموذج من مخرجات برنامج الذكاء الاصطناعي للمعلمين</dd></div>
+          <div><dt>دور نواف</dt><dd>نموذج تعليمي معروض ضمن مواد البرنامج</dd></div>
         </dl>
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1vUXQXil-bDbnJwJpd_QF9_9s8ByJSOI8/view" target="_blank" rel="noopener">استعراض النموذج الأصلي ↗</a></div>
       </div>
@@ -137,7 +149,7 @@
           <div><dt>نوع المشروع</dt><dd>وسيلة تعليمية بصرية (WEBP)</dd></div>
           <div><dt>الهدف</dt><dd>تنظيم مفهوم الاطراد في صورة واحدة يرجع إليها الطالب عند المراجعة</dd></div>
           <div><dt>المخرج</dt><dd>رسم تعليمي يقارن حالات الاطراد وطرق الدراسة</dd></div>
-          <div><dt>دور نواف</dt><dd>نموذج من مخرجات برنامج الذكاء الاصطناعي للمعلمين</dd></div>
+          <div><dt>دور نواف</dt><dd>نموذج تعليمي معروض ضمن مواد البرنامج</dd></div>
         </dl>
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/11a52KqaQTnRsKaTg25a15OodmQWe86Ht/view" target="_blank" rel="noopener">استعراض النموذج الأصلي ↗</a></div>
       </div>
@@ -153,7 +165,7 @@
           <div><dt>نوع المشروع</dt><dd>خريطة ذهنية تعليمية (PNG)</dd></div>
           <div><dt>الهدف</dt><dd>تفكيك نص شعري إلى محاور واضحة تسهل فهمه وحفظ معانيه</dd></div>
           <div><dt>المخرج</dt><dd>خريطة ذهنية من ثلاثة محاور تربط المفردات بالدلالات</dd></div>
-          <div><dt>دور نواف</dt><dd>نموذج من مخرجات برنامج الذكاء الاصطناعي للمعلمين</dd></div>
+          <div><dt>دور نواف</dt><dd>نموذج تعليمي معروض ضمن مواد البرنامج</dd></div>
         </dl>
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1v7wFvwNXd2LfGRTjmIlp6OdzVi9KdL2y/view" target="_blank" rel="noopener">استعراض النموذج الأصلي ↗</a></div>
       </div>
@@ -169,7 +181,7 @@
           <div><dt>نوع المشروع</dt><dd>ورقة تدريبات وتقويم (PDF)</dd></div>
           <div><dt>الهدف</dt><dd>تدريب الطالب على اكتشاف الخطأ بنفسه بدل حفظ القاعدة فقط</dd></div>
           <div><dt>المخرج</dt><dd>تدريبات قابلة للاستخدام داخل الصف مع مفتاح إجابات</dd></div>
-          <div><dt>دور نواف</dt><dd>نموذج من مخرجات برنامج الذكاء الاصطناعي للمعلمين</dd></div>
+          <div><dt>دور نواف</dt><dd>نموذج تعليمي معروض ضمن مواد البرنامج</dd></div>
         </dl>
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1WiWd_ioW7WPiiUIoy8M99RAVJWGMKN2u/view" target="_blank" rel="noopener">استعراض النموذج الأصلي ↗</a></div>
       </div>
@@ -296,7 +308,7 @@
           <div><dt>المخرج</dt><dd>منصة حية: manasadigital.com</dd></div>
           <div><dt>دور نواف</dt><dd>المؤسس والمطور</dd></div>
         </dl>
-        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://manasadigital.com/">زيارة المنصة ↗</a></div>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://www.manasadigital.com/">زيارة المنصة ↗</a></div>
       </div>
     </article>
 
@@ -426,75 +438,75 @@
     </article>
   </div>
 
-  <!-- أعمال المتدربين: قسم مستقل تماماً عن أعمال المدرب -->
+  <!-- نماذج تطبيقية مستقلة -->
   <section class="trainee-sec" aria-labelledby="trainee-h">
     <div class="sec-head">
       <span class="kicker">قسم مستقل</span>
-      <h2 id="trainee-h">أعمال المتدربين</h2>
-      <p>مخرجات متدربي كورس صناعة المحتوى بالذكاء الاصطناعي — معروضة هنا منفصلة عن أعمال المدرب، لتوضيح ما ينتجه المتدرب بعد التدريب.</p>
+      <h2 id="trainee-h">نماذج تطبيقية</h2>
+      <p>أمثلة مختارة على استخدام الذكاء الاصطناعي في الهوية البصرية والفيديو، معروضة منفصلة عن المشاريع الموثّقة أعلاه.</p>
     </div>
-    <p class="trainee-note">هذه نماذج تدريبية من أعمال المتدربين، وليست ادعاءً بنتائج مبيعات أو اعتماد تجاري.</p>
+    <p class="trainee-note">أمثلة للتوضيح، لا تُنسب إلى متدرب بعينه ولا تمثّل نتائج مبيعات أو اعتمادًا تجاريًا.</p>
     <div class="works-grid">
       <article class="card work-card">
         <div class="card-body">
-          <span class="badge">هوية بصرية · عمل متدرب</span>
+          <span class="badge">هوية بصرية · نموذج تطبيقي</span>
           <h3>هوية مركز القيسي البيطري</h3>
-          <p>هوية بصرية متكاملة: من الشعار إلى المطبوعات وتصاميم التواصل — أحد مخرجات متدربي كورس صناعة المحتوى بالذكاء الاصطناعي.</p>
+          <p>هوية بصرية متكاملة: من الشعار إلى المطبوعات وتصاميم التواصل.</p>
           <dl class="work-meta">
             <div><dt>المخرج</dt><dd>مشروع هوية كامل (14 صفحة)</dd></div>
-            <div><dt>الدور</dt><dd>مخرج متدرب — إشراف وتدريب: نواف البوسطة</dd></div>
+            <div><dt>الدور</dt><dd>نموذج توضيحي؛ لم يثبت مصدره الفردي</dd></div>
           </dl>
           <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1GoIRsOphIDtRyRfU4PeTIvmCZ0dxXVR1/view" target="_blank" rel="noopener">استعراض المشروع الكامل ↗</a></div>
         </div>
       </article>
       <article class="card work-card">
         <div class="card-body">
-          <span class="badge">فيديو إعلاني · عمل متدرب</span>
+          <span class="badge">فيديو إعلاني · نموذج تطبيقي</span>
           <h3>إعلان الحلويات</h3>
-          <p>عرض منتجات بالذكاء الاصطناعي — إعلان قصير من مخرجات متدربي كورس صناعة المحتوى.</p>
+          <p>عرض منتجات بالذكاء الاصطناعي — إعلان قصير.</p>
           <dl class="work-meta">
             <div><dt>المخرج</dt><dd>فيديو إعلاني — 25 ثانية</dd></div>
-            <div><dt>الدور</dt><dd>مخرج متدرب — إشراف وتدريب: نواف البوسطة</dd></div>
+            <div><dt>الدور</dt><dd>نموذج توضيحي؛ لم يثبت مصدره الفردي</dd></div>
           </dl>
         </div>
       </article>
       <article class="card work-card">
         <div class="card-body">
-          <span class="badge">فيديو إعلاني · عمل متدرب</span>
+          <span class="badge">فيديو إعلاني · نموذج تطبيقي</span>
           <h3>إعلان «طلة قمر»</h3>
-          <p>إعلان متجر بالذكاء الاصطناعي — إعلان قصير من مخرجات متدربي كورس صناعة المحتوى.</p>
+          <p>إعلان متجر بالذكاء الاصطناعي — إعلان قصير.</p>
           <dl class="work-meta">
             <div><dt>المخرج</dt><dd>فيديو إعلاني — 46 ثانية</dd></div>
-            <div><dt>الدور</dt><dd>مخرج متدرب — إشراف وتدريب: نواف البوسطة</dd></div>
+            <div><dt>الدور</dt><dd>نموذج توضيحي؛ لم يثبت مصدره الفردي</dd></div>
           </dl>
         </div>
       </article>
       <article class="card work-card">
         <div class="card-body">
-          <span class="badge">فيديو إعلاني · عمل متدرب</span>
+          <span class="badge">فيديو إعلاني · نموذج تطبيقي</span>
           <h3>إعلان PETAL &amp; POEM</h3>
-          <p>إعلان زهور بالذكاء الاصطناعي — إعلان قصير من مخرجات متدربي كورس صناعة المحتوى.</p>
+          <p>إعلان زهور بالذكاء الاصطناعي — إعلان قصير.</p>
           <dl class="work-meta">
             <div><dt>المخرج</dt><dd>فيديو إعلاني — 32 ثانية</dd></div>
-            <div><dt>الدور</dt><dd>مخرج متدرب — إشراف وتدريب: نواف البوسطة</dd></div>
+            <div><dt>الدور</dt><dd>نموذج توضيحي؛ لم يثبت مصدره الفردي</dd></div>
           </dl>
         </div>
       </article>
       <article class="card work-card">
         <div class="card-body">
-          <span class="badge">قصة بصرية · عمل متدرب</span>
+          <span class="badge">قصة بصرية · نموذج تطبيقي</span>
           <h3>القصة البصرية</h3>
-          <p>مشاهد سينمائية مترابطة حول الجدة والمصحف القديم — قصة بصرية من مخرجات متدربي كورس صناعة المحتوى.</p>
+          <p>مشاهد سينمائية مترابطة حول الجدة والمصحف القديم — قصة بصرية.</p>
           <dl class="work-meta">
             <div><dt>المخرج</dt><dd>مقطع قصة بصرية</dd></div>
-            <div><dt>الدور</dt><dd>مخرج متدرب — إشراف وتدريب: نواف البوسطة</dd></div>
+            <div><dt>الدور</dt><dd>نموذج توضيحي؛ لم يثبت مصدره الفردي</dd></div>
           </dl>
         </div>
       </article>
       <article class="card work-card">
         <div class="card-body">
           <span class="badge">ملف الأعمال</span>
-          <h3>كل أعمال المتدربين في ملف واحد</h3>
+          <h3>نماذج إضافية في ملف الأعمال</h3>
           <p>روابط معاينة الفيديوهات الإعلانية الأربعة موجودة في ملف الأعمال الكامل (PDF).</p>
           <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">استعراض ملف الأعمال (PDF) ↗</a></div>
         </div>
@@ -528,11 +540,11 @@
 <script>
 (function () {
   /* تبويبات التصنيف */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.work-tabs [role="tab"]'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.work-tabs button[data-filter]'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('#worksGrid .work-card'));
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
       var f = tab.getAttribute('data-filter');
       cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
     });

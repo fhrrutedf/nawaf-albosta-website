@@ -85,17 +85,13 @@ module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     const b2bConfig = await readB2BConfig();
-    const gcc = new Set(['SA', 'AE', 'QA', 'KW', 'BH', 'OM']);
-    const country = String(req.headers['x-vercel-ip-country'] || '').toUpperCase();
-    const cookieHeader = String(req.headers.cookie || '');
-    const prefMatch = cookieHeader.match(/(?:^|;\s*)nawaf_lang_pref=(ar|en)/);
-    let compLang = req.query.lang === 'en' ? 'en' : prefMatch ? prefMatch[1] : (gcc.has(country) ? 'en' : 'ar');
-    return res.status(200).send(renderCompaniesPage(b2bConfig, compLang));
+    // The URL is the language contract. Country and cookies cannot change an explicitly opened URL.
+    return res.status(200).send(renderCompaniesPage(b2bConfig, lang));
   }
 
   if (kind === 'sitemap') {
-    const arStatic = ['/', '/institutes', '/companies', '/about', '/work-with-me', '/contact', '/programs', '/links/', '/learn/', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
-    const enStatic = ['/en', '/en/institutes', '/en/companies', '/en/about', '/en/blog', '/en/courses'];
+    const arStatic = ['/', '/institutes', '/companies', '/about', '/works', '/work-with-me', '/contact', '/programs', '/links/', '/blog', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
+    const enStatic = ['/en', '/en/institutes', '/en/companies', '/en/about', '/en/works', '/en/blog', '/en/courses'];
     // Static pages carry no per-page updated date, so they share the newest
     // content update as the site's last-update signal (approximation: the
     // static pages themselves change rarely, but the site as a whole was last
@@ -130,7 +126,7 @@ module.exports = async function handler(req, res) {
   if (kind === 'listing') return res.status(200).send(listing(entries, lang));
   if (kind === 'detail' && typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     const article = entries.find(item => item.slug === slug);
-    if (article) return res.status(200).send(detail(article, lang));
+    if (article) return res.status(200).send(detail(article, lang, entries));
     if (lang === 'en' && withPaths(content.entries).some(item => item.slug === slug)) {
       res.setHeader('Location', withPaths(content.entries).find(item => item.slug === slug).path);
       return res.status(302).end();

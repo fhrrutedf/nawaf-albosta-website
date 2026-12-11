@@ -8,13 +8,14 @@
 <title>Work Portfolio — Nawaf Ahmed Albostaa | Teaching Samples, Automation &amp; Projects</title>
 <meta name="description" content="Nawaf Albosta's work portfolio: teaching samples from the Syrian context, content creation, automation and smart systems, digital products, innovation projects, and training events — with trainees' work in a separate section.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="canonical" href="https://manasadigital.com/en/works">
-<link rel="alternate" hreflang="ar" href="https://manasadigital.com/works">
-<link rel="alternate" hreflang="en" href="https://manasadigital.com/en/works">
+<link rel="canonical" href="https://www.manasadigital.com/en/works">
+<meta property="og:url" content="https://www.manasadigital.com/en/works">
+<link rel="alternate" hreflang="ar" href="https://www.manasadigital.com/works">
+<link rel="alternate" hreflang="en" href="https://www.manasadigital.com/en/works">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Work Portfolio — Nawaf Albosta">
 <meta property="og:description" content="Teaching samples, content creation, automation and smart systems, digital products, innovation projects, and training events.">
-<meta property="og:image" content="https://manasadigital.com/assets/nawaf-portrait.webp">
+<meta property="og:image" content="https://www.manasadigital.com/assets/nawaf-portrait.webp">
 <link rel="stylesheet" href="/assets/design-system.css">
 <link rel="stylesheet" href="/campaign/style.css">
 <script type="application/ld+json">
@@ -51,10 +52,10 @@
 .work-foot { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .work-foot .btn { margin-top: 0; }
 .work-tabs { margin-bottom: 26px; }
-.work-tabs button[role="tab"] { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line-strong) !important; border-radius: 999px !important; padding: 9px 20px !important; margin: 0 !important; font-family: var(--head) !important; font-weight: 800 !important; font-size: 15px !important; cursor: pointer; min-height: 44px; }
-.work-tabs button[role="tab"]:hover { border-color: var(--red) !important; color: var(--red-text) !important; }
-.work-tabs button[role="tab"][aria-selected="true"] { background: var(--red-deep) !important; border-color: var(--red-deep) !important; color: #fff !important; }
-.work-tabs button[role="tab"][aria-selected="true"]:hover { color: #fff !important; }
+.work-tabs button[data-filter] { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line-strong) !important; border-radius: 999px !important; padding: 9px 20px !important; margin: 0 !important; font-family: var(--head) !important; font-weight: 800 !important; font-size: 15px !important; cursor: pointer; min-height: 44px; }
+.work-tabs button[data-filter]:hover { border-color: var(--red) !important; color: var(--red-text) !important; }
+.work-tabs button[data-filter][aria-pressed="true"] { background: var(--red-deep) !important; border-color: var(--red-deep) !important; color: #fff !important; }
+.work-tabs button[data-filter][aria-pressed="true"]:hover { color: #fff !important; }
 .trainee-sec { margin-top: 56px; }
 .trainee-note { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
 .lightbox button.lb-btn { position: absolute; z-index: 95; width: 46px; height: 46px; border-radius: 50% !important; padding: 0 !important; margin: 0 !important; display: grid !important; place-items: center; background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line-strong) !important; font-size: 20px; cursor: pointer; box-shadow: var(--shadow-md); }
@@ -66,13 +67,24 @@
 @media (max-width: 640px) { .lb-prev { inset-inline-start: 6px; } .lb-next { inset-inline-end: 6px; } }
 </style>
 <script src="/assets/site-prefs.js" defer></script>
+<link rel="stylesheet" href="/assets/site-header.css">
+<link rel="stylesheet" href="/assets/works-layout.css">
 </head>
 <body>
-<header class="site-header"><div class="wrap site-header-inner">
-<a class="brand" href="/en"><span class="brand-mark">ن</span><span class="brand-text"><b>Nawaf Albosta</b><span>AI Training &amp; Automation</span></span></a>
-<button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<nav class="site-nav" id="siteNav" aria-label="Main Navigation"><a href="/en">Home</a><a href="/en/institutes">For Institutes</a><a href="/en/companies">For Companies</a><div class="has-submenu"><a href="/en/courses" aria-haspopup="true">Courses</a><div class="submenu"><a href="/en/courses">All Courses</a><a href="/courses/ai-for-teachers">AI for Teachers</a></div></div><a href="/en/works" class="active" aria-current="page">Work</a><div class="has-submenu"><a href="/en/blog" aria-haspopup="true">Articles &amp; Resources</a><div class="submenu"><a href="/en/blog">Articles &amp; Guides</a><a href="/en#guide">Free Guide</a><a href="/en#resources">Resource Library</a></div></div><div class="has-submenu"><a href="/en/about" aria-haspopup="true">About Nawaf</a><div class="submenu"><a href="/en/about">Bio &amp; Story</a><a href="/assets/nawaf-cv.pdf" target="_blank" rel="noopener">CV (PDF)</a><a href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">Portfolio (PDF)</a></div></div><a href="/contact">Contact</a><a class="btn btn-red btn-sm nav-cta" href="/contact">Contact Us</a><span class="header-controls" id="headerControls"></span></nav>
-</div></header>
+<header class="site-header unified-header" data-alt-language-url="/works" data-has-language-equivalent="true"><div class="wrap site-header-inner">
+<a class="brand" href="/en"><span class="brand-mark" aria-hidden="true">ن</span><span class="brand-text"><b>Nawaf Albosta</b><span>AI Training &amp; Automation</span></span></a>
+<button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu" aria-expanded="false" aria-controls="siteNav"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav class="site-nav" id="siteNav" aria-label="Main navigation">
+<a href="/en">Home</a>
+<a href="/en/institutes">Institutes</a>
+<a href="/en/companies">Companies</a>
+<div class="has-submenu"><a href="/en/courses">Courses</a><div class="submenu"><a href="/en/courses">All courses</a><a href="/courses/ai-for-teachers">AI for Teachers (Arabic)</a></div></div>
+<a href="/en/works" aria-current="page">Work</a>
+<div class="has-submenu"><a href="/en/blog">Resources</a><div class="submenu"><a href="/en/blog">Articles &amp; guides</a><a href="/#guide">Free guide (Arabic)</a><a href="/#resources">Resource library (Arabic)</a></div></div>
+<div class="has-submenu"><a href="/en/about">About</a><div class="submenu"><a href="/en/about">Bio &amp; story</a><a href="/assets/nawaf-cv.pdf" target="_blank" rel="noopener">CV (PDF)</a><a href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">Portfolio (PDF)</a></div></div>
+<a href="/contact" class="btn btn-red btn-sm nav-cta">Contact</a>
+<span class="header-controls" id="headerControls"></span>
+</nav></div></header>
 
 <main class="wide">
   <div class="page-intro">
@@ -82,14 +94,14 @@
     <p style="margin:12px 0 0;color:var(--muted);font-size:15px;">The teaching samples come from the Syrian context and can be adapted to Gulf institutions' needs. They are not a numeric measure of training impact, and they do not imply the program has previously run in Gulf curricula. No sample is attributed to a specific author without evidence.</p>
   </div>
 
-  <div class="tabs work-tabs" role="tablist" aria-label="Filter work by category">
-    <button type="button" role="tab" aria-selected="true" data-filter="all">All (21)</button>
-    <button type="button" role="tab" aria-selected="false" data-filter="teaching">Teaching Samples (5)</button>
-    <button type="button" role="tab" aria-selected="false" data-filter="content">Content Creation (3)</button>
-    <button type="button" role="tab" aria-selected="false" data-filter="automation">Automation &amp; Smart Systems (4)</button>
-    <button type="button" role="tab" aria-selected="false" data-filter="digital">Programming &amp; Digital Products (3)</button>
-    <button type="button" role="tab" aria-selected="false" data-filter="innovation">Innovation Projects (2)</button>
-    <button type="button" role="tab" aria-selected="false" data-filter="training">Training &amp; Events (4)</button>
+  <div class="tabs work-tabs" role="group" aria-label="Filter work by category">
+    <button type="button" aria-pressed="true" data-filter="all">All (21)</button>
+    <button type="button" aria-pressed="false" data-filter="teaching">Teaching Samples (5)</button>
+    <button type="button" aria-pressed="false" data-filter="content">Content Creation (3)</button>
+    <button type="button" aria-pressed="false" data-filter="automation">Automation &amp; Smart Systems (4)</button>
+    <button type="button" aria-pressed="false" data-filter="digital">Programming &amp; Digital Products (3)</button>
+    <button type="button" aria-pressed="false" data-filter="innovation">Innovation Projects (2)</button>
+    <button type="button" aria-pressed="false" data-filter="training">Training &amp; Events (4)</button>
   </div>
 
   <div class="works-grid" id="worksGrid">
@@ -273,7 +285,7 @@
       <div class="card-body">
         <span class="badge">Automation within a project team</span>
         <h3>Health Automation — Northern Border University</h3>
-        <p>Implementing the automation side within the “Smart Rescuer Ring — Pulse Ring” project team at Northern Border University, Saudi Arabia.</p>
+        <p>Contributed to automation as a team member on Pulse Ring, a prototype presented at a scientific forum hosted by Northern Border University, Saudi Arabia.</p>
         <dl class="work-meta">
           <div><dt>Project type</dt><dd>Automation side of a group innovation project</dd></div>
           <div><dt>Problem</dt><dd>Supporting emergency response through automation and wearables</dd></div>
@@ -296,7 +308,7 @@
           <div><dt>Output</dt><dd>Live platform: manasadigital.com</dd></div>
           <div><dt>Nawaf's role</dt><dd>Founder and developer</dd></div>
         </dl>
-        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://manasadigital.com/">Visit the platform ↗</a></div>
+        <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://www.manasadigital.com/">Visit the platform ↗</a></div>
       </div>
     </article>
 
@@ -331,11 +343,11 @@
     </article>
 
     <!-- Innovation projects -->
-    <article class="card work-card" data-cat="innovation" data-title="Smart Rescuer Ring — Pulse Ring">
-      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/pulse-ring.webp" data-caption="Smart Rescuer Ring — Pulse Ring: project display board" aria-label="Enlarge image: Smart Rescuer Ring"><img src="/assets/pulse-ring.webp" alt="Smart Rescuer Ring — Pulse Ring project display board" width="1200" height="1600" loading="lazy"></button></div>
+    <article class="card work-card" data-cat="innovation" data-title="Pulse Ring (presented as Smart Rescuer Ring)">
+      <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/pulse-ring.webp" data-caption="Pulse Ring (presented as Smart Rescuer Ring): project display board" aria-label="Enlarge image: Smart Rescuer Ring"><img src="/assets/pulse-ring.webp" alt="Pulse Ring (presented as Smart Rescuer Ring) project display board" width="1200" height="1600" loading="lazy"></button></div>
       <div class="card-body">
         <span class="badge">Group Innovation Project</span>
-        <h3>Smart Rescuer Ring — Pulse Ring</h3>
+        <h3>Pulse Ring (presented as Smart Rescuer Ring)</h3>
         <p>A group innovation project using AI and wearables to monitor vital signs, alert to health risks, and support emergency response.</p>
         <dl class="work-meta">
           <div><dt>Project type</dt><dd>Innovation project — concept model and display board</dd></div>
@@ -352,7 +364,7 @@
       <div class="card-body">
         <span class="badge">Scientific Participation</span>
         <h3>Scientific Forum 2026 — Northern Border University</h3>
-        <p>Participation as part of the “Smart Rescuer Ring — Pulse Ring” project team at the Scientific Forum 2026, Northern Border University, Saudi Arabia.</p>
+        <p>Participation as part of the “Pulse Ring (presented as Smart Rescuer Ring)” project team at the Scientific Forum 2026, Northern Border University, Saudi Arabia.</p>
         <dl class="work-meta">
           <div><dt>Project type</dt><dd>Group scientific participation</dd></div>
           <div><dt>Problem</dt><dd>Presenting an innovation project to a scientific community</dd></div>
@@ -426,75 +438,75 @@
     </article>
   </div>
 
-  <!-- Trainees' work: a section fully separate from the trainer's work -->
+  <!-- Separate illustrative examples -->
   <section class="trainee-sec" aria-labelledby="trainee-h">
     <div class="sec-head">
       <span class="kicker">Separate Section</span>
-      <h2 id="trainee-h">Trainees' Work</h2>
-      <p>Outputs from trainees of the AI Content Creation course — shown here separately from the trainer's work, to illustrate what a trainee produces after training.</p>
+      <h2 id="trainee-h">Illustrative Examples</h2>
+      <p>Selected examples of AI-assisted branding and video, shown separately from the documented projects above.</p>
     </div>
-    <p class="trainee-note">These are training samples from trainees' work, not a claim of sales results or commercial endorsement.</p>
+    <p class="trainee-note">These examples are illustrative. They are not attributed to individual trainees and do not demonstrate sales results or commercial endorsement.</p>
     <div class="works-grid">
       <article class="card work-card">
         <div class="card-body">
-          <span class="badge">Visual Identity · Trainee work</span>
+          <span class="badge">Visual Identity · Illustrative example</span>
           <h3>Al-Qaisi Veterinary Center Identity</h3>
-          <p>A complete visual identity — from logo to print and social designs — one of the outputs of the AI Content Creation course trainees.</p>
+          <p>A complete visual identity — from logo to print and social designs.</p>
           <dl class="work-meta">
             <div><dt>Output</dt><dd>Full identity project (14 pages)</dd></div>
-            <div><dt>Role</dt><dd>Trainee output — supervision &amp; training: Nawaf Albosta</dd></div>
+            <div><dt>Role</dt><dd>Illustrative example; individual authorship not verified</dd></div>
           </dl>
           <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1GoIRsOphIDtRyRfU4PeTIvmCZ0dxXVR1/view" target="_blank" rel="noopener">View the full project ↗</a></div>
         </div>
       </article>
       <article class="card work-card">
         <div class="card-body">
-          <span class="badge">Video Ad · Trainee work</span>
+          <span class="badge">Video Ad · Illustrative example</span>
           <h3>Sweets Ad</h3>
-          <p>A product-showcase AI video ad — a short ad from the AI Content Creation course trainees.</p>
+          <p>A product-showcase AI video ad — a short ad.</p>
           <dl class="work-meta">
             <div><dt>Output</dt><dd>Video ad — 25 seconds</dd></div>
-            <div><dt>Role</dt><dd>Trainee output — supervision &amp; training: Nawaf Albosta</dd></div>
+            <div><dt>Role</dt><dd>Illustrative example; individual authorship not verified</dd></div>
           </dl>
         </div>
       </article>
       <article class="card work-card">
         <div class="card-body">
-          <span class="badge">Video Ad · Trainee work</span>
+          <span class="badge">Video Ad · Illustrative example</span>
           <h3>“Talat Qamar” Ad</h3>
-          <p>A store AI video ad — a short ad from the AI Content Creation course trainees.</p>
+          <p>A store AI video ad — a short ad.</p>
           <dl class="work-meta">
             <div><dt>Output</dt><dd>Video ad — 46 seconds</dd></div>
-            <div><dt>Role</dt><dd>Trainee output — supervision &amp; training: Nawaf Albosta</dd></div>
+            <div><dt>Role</dt><dd>Illustrative example; individual authorship not verified</dd></div>
           </dl>
         </div>
       </article>
       <article class="card work-card">
         <div class="card-body">
-          <span class="badge">Video Ad · Trainee work</span>
+          <span class="badge">Video Ad · Illustrative example</span>
           <h3>PETAL &amp; POEM Ad</h3>
-          <p>A flowers AI video ad — a short ad from the AI Content Creation course trainees.</p>
+          <p>A flowers AI video ad — a short ad.</p>
           <dl class="work-meta">
             <div><dt>Output</dt><dd>Video ad — 32 seconds</dd></div>
-            <div><dt>Role</dt><dd>Trainee output — supervision &amp; training: Nawaf Albosta</dd></div>
+            <div><dt>Role</dt><dd>Illustrative example; individual authorship not verified</dd></div>
           </dl>
         </div>
       </article>
       <article class="card work-card">
         <div class="card-body">
-          <span class="badge">Visual Story · Trainee work</span>
+          <span class="badge">Visual Story · Illustrative example</span>
           <h3>The Visual Story</h3>
-          <p>Connected cinematic scenes about the grandmother and the old Quran — a visual story from the AI Content Creation course trainees.</p>
+          <p>Connected cinematic scenes about the grandmother and the old Quran — a visual story.</p>
           <dl class="work-meta">
             <div><dt>Output</dt><dd>Visual-story clip</dd></div>
-            <div><dt>Role</dt><dd>Trainee output — supervision &amp; training: Nawaf Albosta</dd></div>
+            <div><dt>Role</dt><dd>Illustrative example; individual authorship not verified</dd></div>
           </dl>
         </div>
       </article>
       <article class="card work-card">
         <div class="card-body">
           <span class="badge">Portfolio</span>
-          <h3>All Trainees' Work in One File</h3>
+          <h3>More Examples in the Portfolio</h3>
           <p>Preview links for the four video ads are in the full portfolio file (PDF).</p>
           <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">View the portfolio (PDF) ↗</a></div>
         </div>
@@ -528,11 +540,11 @@
 <script>
 (function () {
   /* Category filter tabs */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.work-tabs [role="tab"]'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.work-tabs button[data-filter]'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('#worksGrid .work-card'));
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
       var f = tab.getAttribute('data-filter');
       cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
     });

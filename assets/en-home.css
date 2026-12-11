@@ -1,0 +1,19 @@
+/* English counterpart: same approved portrait and spacing scale as the Arabic home. */
+.en-home-hero { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:clamp(20px,5vw,68px); align-items:center; padding:24px 0 42px; }
+.en-home-hero h1 { font-size:clamp(2rem,4.35vw,4rem); line-height:1.15; max-inline-size:15ch; }
+.en-home-hero p { font-size:clamp(1rem,1.5vw,1.1875rem); max-inline-size:54ch; }
+.en-home-portrait { max-inline-size:485px; inline-size:100%; justify-self:center; }
+.en-home-portrait img { display:block; inline-size:100%; block-size:auto; aspect-ratio:1122/1402; object-fit:cover; border-radius:20px; }
+.en-main-actions { display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
+.en-main-actions .button,.en-home-sectors .button,.en-home-request .button { margin:0; max-inline-size:100%; text-align:center; }
+.en-course-link { display:inline-flex; min-block-size:44px; align-items:center; padding:0 6px; color:var(--red-text,var(--red-deep)); text-decoration:underline; text-underline-offset:3px; }
+.en-home-sectors { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.en-home-sectors article { display:flex; flex-direction:column; padding:20px; min-inline-size:0; margin:0; }
+.en-home-sectors article .button { margin-block-start:auto; align-self:start; }
+.en-home-paths,.en-home-request { padding:24px 0 30px; }
+@media (max-width:800px) {
+  .en-home-hero,.en-home-sectors { grid-template-columns:minmax(0,1fr); }
+  .en-home-hero { padding:9px 0 28px; }
+  .en-home-hero h1 { max-inline-size:18ch; }
+  .en-home-portrait { max-inline-size:390px; }
+}
