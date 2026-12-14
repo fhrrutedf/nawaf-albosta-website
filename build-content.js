@@ -33,6 +33,7 @@ const publicFiles = [
   'index.html', 'about.html', 'works.html', 'contact.html', 'links.html',
   'privacy.html', 'programs.html', 'terms.html', 'work-with-me.html',
   'admin/admin.js', 'admin/login.html',
+  'admin/pricing.js', 'admin/pricing.css', 'admin/pricing-engine.js',
   'campaign/article.html', 'campaign/index.html',
   'campaign/lead.js', 'campaign/style.css',
   'courses/ai-for-teachers.html', 'tracks/marketers.html',
