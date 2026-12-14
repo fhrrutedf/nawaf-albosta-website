@@ -7,6 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <title>لوحة إدارة المحتوى | نواف البوسطة</title>
 <link rel="stylesheet" href="/campaign/style.css">
+<link rel="stylesheet" href="/admin/pricing.css">
 <style>
 .dash-stats {
   display: grid;
@@ -449,8 +450,14 @@
       </form>
     </div>
   </section>
+  <section id="pricingSection" aria-labelledby="pricingHeading">
+    <h2 id="pricingHeading">التسعير وعروض الأسعار</h2>
+    <div id="pricingApp"><p>جاري تحميل محرك التسعير…</p></div>
+  </section>
 </main>
 
 <script src="/admin/admin.js" defer></script>
+<script src="/admin/pricing-engine.js" defer></script>
+<script src="/admin/pricing.js" defer></script>
 </body>
 </html>
