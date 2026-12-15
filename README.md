@@ -31,3 +31,4 @@
 - `npm run build`: يبني مجلد `dist/` (نسخ الأصول العامة + `robots.txt`) — نفس أمر البناء في Vercel.
 - `GET /api/health`: يعيد `{ ok, time, supabaseConfigured }` بلا أسرار — للتحقق أن الخادم يعمل وأن Supabase مضبوط.
 - الدفع **متوقف**: لا يوجد أي مسار دفع في الموقع — التسجيل في الكورس يدوياً عبر واتساب، وملف `api/tekram-webhook.js` محذوف.
+- `services/ai-automation.html` و`en/services/ai-automation.html`: صفحة خدمة أتمتة الأعمال بالذكاء الاصطناعي؛ و`/learn` يحوّل دائماً إلى `/blog`.
