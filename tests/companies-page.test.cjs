@@ -39,6 +39,15 @@ test('problems, services, comparison, sectors counts', () => {
   assert.match(ar, /أمثلة تطبيقية توضيحية/);
 });
 
+test('integrated solution: one-month follow-up + day-30 measurement, AR and EN', () => {
+  for (const s of ['متابعة التطبيق لمدة شهر', 'قياس النتائج بعد 30 يوماً', 'تقرير نتائج وتوصيات حسب البيانات المتاحة'])
+    assert.ok(ar.includes(s), s);
+  for (const s of ['Implementation follow-up for one month', 'Measuring results after 30 days', 'results report and recommendations based on the available data'])
+    assert.ok(en.includes(s), s);
+  const integratedAr = ar.slice(ar.indexOf('id="service-integrated"'), ar.indexOf('id="compare"'));
+  assert.ok(!integratedAr.includes('ضمن نطاق متفق عليه'), 'integrated card must not rely on agreed-scope wording');
+});
+
 test('demos labelled, local-only, reset + similar-solution CTA', () => {
   assert.equal((ar.match(/نموذج توضيحي تفاعلي/g) || []).length, 3);
   assert.equal((ar.match(/أريد حلاً مشابهاً لشركتي/g) || []).length, 3);
