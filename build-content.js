@@ -31,7 +31,7 @@ const robots = [
 // Publish only browser assets. Server modules and migrations stay outside dist.
 const publicFiles = [
   'index.html', 'about.html', 'works.html', 'contact.html', 'links.html',
-  'privacy.html', 'programs.html', 'terms.html', 'work-with-me.html',
+  'privacy.html', 'programs.html', 'terms.html', 'work-with-me.html', 'homs.html',
   'admin/admin.js', 'admin/login.html',
   'admin/pricing.js', 'admin/pricing.css', 'admin/pricing-engine.js',
   'campaign/article.html', 'campaign/index.html',

@@ -90,7 +90,7 @@ module.exports = async function handler(req, res) {
   }
 
   if (kind === 'sitemap') {
-    const arStatic = ['/', '/institutes', '/companies', '/about', '/works', '/work-with-me', '/contact', '/programs', '/links/', '/blog', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
+    const arStatic = ['/', '/institutes', '/companies', '/about', '/homs', '/works', '/work-with-me', '/contact', '/programs', '/links/', '/blog', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
     const enStatic = ['/en', '/en/institutes', '/en/companies', '/en/about', '/en/works', '/en/blog', '/en/courses'];
     // Static pages carry no per-page updated date, so they share the newest
     // content update as the site's last-update signal (approximation: the

@@ -308,6 +308,14 @@
     {
       "source": "/sitemap.xml",
       "destination": "/api/content-page?kind=sitemap"
+    },
+    {
+      "source": "/homs",
+      "destination": "/homs.html"
+    },
+    {
+      "source": "/homs/",
+      "destination": "/homs.html"
     }
   ],
   "headers": [
