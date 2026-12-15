@@ -18,8 +18,19 @@ const allowedServices = [
   'ورشة عملية ٩٠ دقيقة', 'برنامج تأهيل الكادر ٤ جلسات',
   'الذكاء الاصطناعي في بيئة العمل', 'الذكاء الاصطناعي للتسويق وصناعة المحتوى',
   'الذكاء الاصطناعي لرواد الأعمال', 'أتمتة الأعمال بالذكاء الاصطناعي',
-  'تواصل عام', 'رعاية / تعاون تجاري'
+  'تواصل عام', 'رعاية / تعاون تجاري',
+  // صفحة الشركات 2026-12-15 — قيم جديدة، والقديمة تبقى مقبولة.
+  'تدريب الموظفين والقيادات', 'أتمتة العمليات والأنظمة الذكية',
+  'الحل المتكامل: بناء النظام وتدريب الفريق', 'مساعد خدمة عملاء ذكي',
+  'نظام إدارة عملاء ومتابعة مبيعات (CRM)', 'تقارير ولوحات مؤشرات',
+  'حل مخصص / غير متأكد بعد'
 ];
+const companyServices = new Set([
+  consultationService, 'تدريب الموظفين والقيادات', 'أتمتة العمليات والأنظمة الذكية',
+  'الحل المتكامل: بناء النظام وتدريب الفريق', 'مساعد خدمة عملاء ذكي',
+  'نظام إدارة عملاء ومتابعة مبيعات (CRM)', 'تقارير ولوحات مؤشرات',
+  'حل مخصص / غير متأكد بعد', 'تدريب الموظفين', 'أتمتة الأعمال', 'الوكلاء والأنظمة الذكية'
+]);
 const contactTopicServices = new Map([
   ['استشارة فردية أو للشركات', 'استشارة'],
   ['طلب ورشة تدريبية', 'تدريب معلمين'],
@@ -85,6 +96,29 @@ function normalize(body) {
   if (!phone && !email) validation('contact', 'أدخل رقم هاتف أو بريدًا إلكترونيًا.');
   const consent = body.consent === true || body.consent === 'true';
   if (institute && !consent) validation('consent', 'الموافقة على استخدام بيانات التواصل مطلوبة.');
+  const company = companyServices.has(service);
+  const country = str('country', 80);
+  if (company && country.length < 2) validation('country', 'الدولة مطلوبة لطلبات الشركات.');
+  if (company && contact.length < 2) validation('contact_name', 'الاسم مطلوب لطلبات الشركات.');
+  if (company && !consent) validation('consent', 'الموافقة على استخدام بيانات التواصل مطلوبة.');
+  const preferred = str('preferred_contact', 20);
+  if (preferred && !['whatsapp', 'email'].includes(preferred)) validation('preferred_contact', 'وسيلة التواصل المفضلة غير صالحة.');
+  if (company && preferred === 'whatsapp' && !phone) validation('phone', 'أدخل رقم واتساب أو غيّر وسيلة التواصل المفضلة.');
+  if (company && preferred === 'email' && !email) validation('email', 'أدخل البريد الإلكتروني أو غيّر وسيلة التواصل المفضلة.');
+  // حقول اختيارية لطلبات الشركات — تُحفظ في أعمدة مخصصة بعد تطبيق
+  // migration 20261215000100، وتُلحق بـ notes أيضاً حتى لا تضيع قبلها.
+  const extra = {
+    preferred_contact: preferred,
+    employees: str('employees', 60),
+    department: str('department', 80),
+    sector: str('sector', 80),
+    preferred_time: str('preferred_time', 80),
+    systems: str('systems', 500)
+  };
+  const extraLabels = { preferred_contact: 'وسيلة التواصل المفضلة', employees: 'عدد الموظفين تقريباً',
+    department: 'القسم المعني', sector: 'قطاع الشركة', preferred_time: 'الموعد المفضل للتواصل', systems: 'الأنظمة الحالية' };
+  const extraLines = Object.entries(extra).filter(([, v]) => v)
+    .map(([k, v]) => `${extraLabels[k]}: ${k === 'preferred_contact' ? (v === 'whatsapp' ? 'واتساب' : 'البريد الإلكتروني') : v}`);
   const rawCount = body.teachers_count;
   const count = rawCount === undefined || rawCount === '' || rawCount === null ? null : Number(rawCount);
   if (count !== null && (!['number', 'string'].includes(typeof rawCount) ||
@@ -92,13 +126,17 @@ function normalize(body) {
       !Number.isInteger(count) || count < 1 || count > 10000)) {
     validation('teachers_count', 'عدد المتدربين غير صالح.');
   }
+  const userNotes = str('notes', 1000);
+  const notes = extraLines.length
+    ? [userNotes, '— تفاصيل إضافية —', ...extraLines].filter(Boolean).join('\n').slice(0, 2000)
+    : userNotes;
   return {
     organization_name: org, teachers_count: count, city: str('city', 80),
     contact_name: contact, service_type: service, team_size: str('team_size', 60),
-    phone, notes: str('notes', 1000),
+    phone, notes,
     channel: ['whatsapp', 'email', 'web'].includes(body.channel) ? body.channel : 'web',
     cooperation_type: coop, batch_type: batch, email,
-    country: str('country', 80), consent, subject
+    country, consent, subject, ...extra
   };
 }
 
@@ -184,3 +222,6 @@ module.exports = async function handler(req, res) {
     notification: { status: state, ...(notificationStates.includes(state) ? { dispatched: state === 'ok' || state === 'partial' } : {}) }
   });
 };
+
+module.exports.allowedServices = allowedServices;
+module.exports.normalize = normalize;
