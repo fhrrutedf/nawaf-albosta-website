@@ -1,6 +1,6 @@
 const fallback = require('../learn/content.json');
 const { detail, listing, withPaths, cards, page, origin, renderLlmsTxt, renderInstitutesPage, renderCompaniesPage } = require('../lib/content-render');
-const { supabaseFetch, getConfig } = require('../lib/supabase');
+const { supabaseFetch } = require('../lib/supabase');
 
 async function readB2BConfig() {
   try {
@@ -42,12 +42,42 @@ async function readFromSupabase() {
   }
 }
 
+// Bundled fallback (learn/content.json) is kept in sync with Supabase on
+// every publish (api/publish-content.js) and mirrors the live entries, so a
+// Supabase outage must degrade to it — never 503 the blog/sitemap/llms.txt
+// in front of crawlers. Entries are normalised to the same shape as
+// readFromSupabase so rendering is identical either way.
+function fallbackEntries() {
+  const list = Array.isArray(fallback) ? fallback : [];
+  return list.filter(item => item && item.slug && item.title).map(item => ({
+    type: item.type || 'article',
+    slug: item.slug,
+    title: item.title || '',
+    description: item.description || '',
+    body: item.body || '',
+    link: item.link || '',
+    cover_image: item.cover_image || '',
+    cover_alt: item.cover_alt || '',
+    og_image: item.og_image || '',
+    meta_title: item.meta_title || '',
+    meta_description: item.meta_description || '',
+    tldr: item.tldr || '',
+    faqs: Array.isArray(item.faqs) ? item.faqs : [],
+    price: item.price || '',
+    course_data: item.course_data && typeof item.course_data === 'object' ? item.course_data : {},
+    en_data: item.en_data && typeof item.en_data === 'object' ? item.en_data : {},
+    date: item.date || '',
+    updated_at: item.updated_at || item.date || ''
+  }));
+}
+
 async function readPublished() {
   const fromDb = await readFromSupabase();
   if (fromDb) return { entries: fromDb, fresh: true, source: 'supabase' };
 
-  const configured = Boolean(getConfig().url);
-  return { entries: configured ? [] : fallback, fresh: !configured, source: configured ? 'unavailable' : 'bundled' };
+  const bundled = fallbackEntries();
+  if (bundled.length) return { entries: bundled, fresh: false, source: 'fallback' };
+  return { entries: [], fresh: false, source: 'unavailable' };
 }
 
 module.exports = async function handler(req, res) {
@@ -55,11 +85,13 @@ module.exports = async function handler(req, res) {
   const { kind, slug } = req.query;
   const lang = req.query.lang === 'en' ? 'en' : 'ar';
   const needsContent = !['institutes', 'companies'].includes(kind);
-  const content = needsContent ? await readPublished() : { entries: [], fresh: true };
-  if (!content.fresh) {
+  const content = needsContent ? await readPublished() : { entries: [], fresh: true, source: 'static' };
+  if (needsContent && !content.entries.length) {
+    // Only a truly empty fallback (no Supabase AND no bundled copy) is a 503.
     res.setHeader('Cache-Control', 'no-store');
     return res.status(503).send('Content is temporarily unavailable.');
   }
+  if (content.source) res.setHeader('X-Content-Source', content.source);
   const entries = withPaths(content.entries, lang);
 
   if (kind === 'json') {

@@ -206,6 +206,19 @@ module.exports = async (req, res) => {
     return res.status(409).json({ error: 'هذا الرابط مخصّص لصفحة الكورس الحالية. اختر رابطاً آخر.' });
   }
 
+  // Cover/OG must be renderable references (https:// or /assets/...).
+  // Anything else would be silently dropped by the renderer, publishing
+  // without a cover — reject loudly instead.
+  if (req.method !== 'DELETE') {
+    for (const field of ['cover_image', 'og_image']) {
+      const value = payload[field] ?? '';
+      if (typeof value !== 'string' || value.length > 2000 ||
+          (value.trim() && !/^(?:https:\/\/[^\s]+|\/assets\/[^\s]+)$/.test(value.trim()))) {
+        return res.status(400).json({ error: 'رابط الغلاف/صورة OG غير صالح: استخدم HTTPS أو مساراً يبدأ بـ /assets/.' });
+      }
+    }
+  }
+
   const translation = ['en_title', 'en_description', 'en_body'].map(key => payload[key] ?? '');
   if (req.method !== 'DELETE' && translation.some(value => value !== '') &&
       !translation.every((value, i) => typeof value === 'string' && value.trim() && value.length <= [140, 220, 40000][i])) {

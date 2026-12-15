@@ -199,9 +199,6 @@
           <span id="editBannerText">وضع التعديل</span>
           <button type="button" id="cancelEdit" class="secondary" style="margin:0;padding:5px 12px;font-size:13px;">إلغاء التعديل</button>
         </div>
-        <label for="fCover">رابط الصورة المصغرة / الغلاف (اختياري — HTTPS)</label>
-        <input id="fCover" name="cover_image" type="url" dir="ltr" placeholder="https://... (يُستخدم غلاف افتراضي إن تُرك فارغاً)">
-
         <div class="row2">
           <div>
             <label for="fType">النوع</label>
@@ -347,7 +344,7 @@
         <label for="fMetaDesc">Meta Description <small id="cntMetaDesc" style="color:var(--faint);">(0 / 160)</small></label>
         <input id="fMetaDesc" name="meta_description" maxlength="220" placeholder="وصف محركات البحث (المثالي 120–160 حرفاً)">
 
-        <label for="fBody">النص (استخدم ## للعناوين الفرعية)</label>
+        <label for="fBody">النص (## عنوان فرعي، ### عنوان أصغر، - أو 1. للقوائم، **عريض**، [نص الرابط](/blog/...) لروابط داخلية)</label>
         <textarea id="fBody" name="body" rows="10" required maxlength="40000" dir="rtl" placeholder="اكتب النص هنا..."></textarea>
 
         <details style="margin:12px 0">
@@ -362,8 +359,8 @@
 
         <div class="row2">
           <div>
-            <label for="fCover">رابط الصورة المصغرة / الغلاف (اختياري — HTTPS)</label>
-            <input id="fCover" name="cover_image" type="url" dir="ltr" placeholder="https://...">
+            <label for="fCover">رابط الصورة المصغرة / الغلاف (HTTPS أو /assets/... — يُستخدم غلاف افتراضي إن تُرك فارغاً)</label>
+            <input id="fCover" name="cover_image" type="text" inputmode="url" dir="ltr" placeholder="https://... أو /assets/cover.webp">
           </div>
           <div>
             <label for="fCoverAlt">النص البديل للصورة (Alt Text)</label>
@@ -371,8 +368,8 @@
           </div>
         </div>
 
-        <label for="fOgImage">صورة مخصصة للمشاركة (OG Image — اختياري HTTPS)</label>
-        <input id="fOgImage" name="og_image" type="url" dir="ltr" placeholder="https://... (تُستخدم صورة الغلاف إن تُركت فارغة)">
+        <label for="fOgImage">صورة مخصصة للمشاركة (OG Image — اختياري، HTTPS أو /assets/...)</label>
+        <input id="fOgImage" name="og_image" type="text" inputmode="url" dir="ltr" placeholder="https://... (تُستخدم صورة الغلاف إن تُركت فارغة)">
 
         <div style="margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg-soft);">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
@@ -392,7 +389,7 @@
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="submit" id="submitBtn">نشر المادة</button>
-          <button type="button" id="show" class="secondary">معاينة النص</button>
+          <button type="button" id="show" class="secondary">معاينة قبل النشر</button>
         </div>
         <p id="status" role="status" style="margin-top:12px;font-weight:700;"></p>
         <a id="result" class="button secondary" hidden target="_blank" rel="noopener">افتح المادة</a>

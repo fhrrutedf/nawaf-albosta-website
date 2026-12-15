@@ -294,7 +294,7 @@ function updateCourseScore() {
   const checks = [
     Boolean(form.elements.title.value.trim()),
     Boolean(cd.subtitle),
-    Boolean(cd.promo_video || form.elements.cover_image?.value.trim()),
+    Boolean(cd.promo_video || coverField()?.value.trim()),
     Boolean(cd.cta_text),
     cd.pain_points.length >= 2,
     cd.who_for.length >= 1,
@@ -411,7 +411,7 @@ function setEditMode(entry) {
   form.elements.description.value = entry.description || '';
   form.elements.body.value = entry.body || '';
   form.elements.link.value = entry.link || '';
-  if (form.elements.cover_image) form.elements.cover_image.value = entry.cover_image || '';
+  if (coverField()) coverField().value = entry.cover_image || '';
   if (form.elements.cover_alt) form.elements.cover_alt.value = entry.cover_alt || '';
   if (form.elements.og_image) form.elements.og_image.value = entry.og_image || '';
   form.elements.en_title.value = entry.en_data?.title || '';
@@ -746,9 +746,93 @@ async function loadCrm() {
 
 loadCrmBtn.addEventListener('click', loadCrm);
 
+/* Article preview + SEO gate — mirrors lib/content-render.js renderArticleBody
+   (## H2, ### H3, - / 1. lists, **bold**, [text](/internal or https://)) so
+   what the editor previews is what crawlers and readers get. */
+const coverField = () => {
+  const el = form.elements.cover_image;
+  // Defensive: if a duplicate field ever returns, form.elements yields a
+  // RadioNodeList whose .value is the checked radio (usually '') — take the
+  // first non-empty value instead of silently losing the cover.
+  if (el && typeof el.length === 'number' && !el.tagName) {
+    for (const node of el) if (node.value && node.value.trim()) return node;
+    return el[0];
+  }
+  return el;
+};
+const validImageRef = value => !value || /^https:\/\/[^\s]+$/.test(value) || /^\/assets\/[^\s]+$/.test(value);
+
+function renderInlinePreview(text) {
+  return esc(text)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|\/(?![\/\s])[^\s)]*)\)/g, (m, label, href) =>
+      `<a href="${href}"${href.startsWith('https://') ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`);
+}
+
+function renderBodyPreview(rawBody) {
+  const blocks = [];
+  let para = [];
+  let list = null;
+  const flushPara = () => { if (para.length) { blocks.push(`<p>${para.map(renderInlinePreview).join('<br>')}</p>`); para = []; } };
+  const flushList = () => { if (list) { blocks.push(`<${list.tag}>${list.items.map(i => `<li>${renderInlinePreview(i)}</li>`).join('')}</${list.tag}>`); list = null; } };
+  String(rawBody || '').split(/\r?\n/).forEach(line => {
+    const h3 = line.match(/^###\s+(.+)$/);
+    const h2 = !h3 && line.match(/^##\s+(.+)$/);
+    const ul = line.match(/^\s*[-*]\s+(.+)$/);
+    const ol = !ul && line.match(/^\s*\d+[.)]\s+(.+)$/);
+    if (h3) { flushPara(); flushList(); blocks.push(`<h3>${renderInlinePreview(h3[1].trim())}</h3>`); }
+    else if (h2) { flushPara(); flushList(); blocks.push(`<h2>${renderInlinePreview(h2[1].trim())}</h2>`); }
+    else if (ul || ol) {
+      flushPara();
+      const tag = ul ? 'ul' : 'ol';
+      if (!list || list.tag !== tag) { flushList(); list = { tag, items: [] }; }
+      list.items.push((ul || ol)[1].trim());
+    } else if (!line.trim()) { flushPara(); flushList(); }
+    else { flushList(); para.push(line); }
+  });
+  flushPara(); flushList();
+  return blocks.join('\n');
+}
+
+function seoGateWarnings(content) {
+  const warnings = [];
+  const seoTitle = (content.meta_title || content.title || '').trim();
+  const seoDesc = (content.meta_description || content.description || '').trim();
+  if (seoTitle.length > 60) warnings.push(`عنوان SEO طويل (${seoTitle.length} حرفاً، المثالي حتى 60) — سيُقتطع في نتائج البحث.`);
+  if (seoTitle.length < 15) warnings.push(`عنوان SEO قصير جداً (${seoTitle.length} حرفاً).`);
+  if (!content.meta_title) warnings.push('لا Meta Title مخصص — سيُستخدم العنوان الرئيسي.');
+  if (seoDesc.length < 70 || seoDesc.length > 160) warnings.push(`وصف SEO خارج النطاق المثالي 70–160 حرفاً (حالياً ${seoDesc.length}).`);
+  if (!content.meta_description) warnings.push('لا Meta Description مخصص — سيُستخدم الوصف المختصر.');
+  if (!content.cover_image) warnings.push('لا صورة غلاف — سيظهر الغلاف الافتراضي في البطاقات والمشاركة.');
+  else if (!content.cover_alt) warnings.push('الغلاف بلا نص بديل (Alt) — أضفه لبحث الصور وإمكانية الوصول.');
+  if (content.type !== 'course') {
+    if (!content.tldr) warnings.push('لا خلاصة TL;DR — تضعف فرصة الاقتباس في إجابات الذكاء الاصطناعي.');
+    if (!content.faqs || content.faqs.length < 2) warnings.push('الأسئلة الشائعة أقل من سؤالين — لن تُبنى FAQ Schema غنية.');
+    if (!/^##\s/m.test(content.body || '')) warnings.push('النص بلا عناوين فرعية ## — لا جدول محتويات وبنية أضعف.');
+    if (!/\[[^\]]+\]\(\//.test(content.body || '')) warnings.push('لا روابط داخلية داخل النص — أضف [نص](/blog/...) أو [نص](/companies).');
+  }
+  return warnings;
+}
+
 document.querySelector('#show').addEventListener('click', () => {
-  preview.textContent = form.elements.body.value;
-  preview.hidden = !form.elements.body.value;
+  const title = form.elements.title.value.trim();
+  const description = form.elements.description.value.trim();
+  const cover = (coverField()?.value || '').trim();
+  const coverAlt = form.elements.cover_alt?.value.trim() || title;
+  const tldr = form.elements.tldr?.value.trim() || '';
+  const faqs = collectFaqs();
+  const warnings = seoGateWarnings(Object.fromEntries(new FormData(form)));
+  preview.innerHTML =
+    `<p style="font-weight:800;color:var(--faint);margin:0 0 8px;">معاينة قبل النشر — كما ستظهر للزائر ومحركات البحث</p>` +
+    (title ? `<h1>${esc(title)}</h1>` : '') +
+    (description ? `<p>${esc(description)}</p>` : '') +
+    (cover && validImageRef(cover) ? `<img src="${esc(cover)}" alt="${esc(coverAlt)}" style="max-width:100%;border-radius:14px;">` : '') +
+    (tldr ? `<div class="tldr-box"><b>الخلاصة</b><p>${esc(tldr)}</p></div>` : '') +
+    renderBodyPreview(form.elements.body.value) +
+    (faqs.length ? `<h2>الأسئلة الشائعة</h2>${faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}` : '') +
+    (warnings.length ? `<div style="margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:12px;"><strong>فحص SEO قبل النشر:</strong><ul>${warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : '<p style="margin-top:16px;font-weight:800;">فحص SEO: لا ملاحظات.</p>');
+  preview.hidden = false;
+  preview.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 cancelEditBtn.addEventListener('click', () => setEditMode(null));
@@ -757,7 +841,22 @@ refreshBtn.addEventListener('click', loadContent);
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const content = Object.fromEntries(new FormData(form));
+  content.cover_image = (coverField()?.value || '').trim();
   content.faqs = collectFaqs();
+  // Hard gate: an invalid cover/OG reference would be silently dropped by
+  // the renderer — refuse here instead of publishing without a cover.
+  for (const [field, label] of [['cover_image', 'رابط الغلاف'], ['og_image', 'رابط صورة OG']]) {
+    if (!validImageRef((content[field] || '').trim())) {
+      statusEl.textContent = `${label} غير صالح: استخدم رابط HTTPS أو مساراً يبدأ بـ /assets/ — لم يُنشر شيء.`;
+      return;
+    }
+  }
+  // SEO gate: warn with the exact gaps and require explicit confirmation.
+  const seoWarnings = seoGateWarnings(content);
+  if (seoWarnings.length && !confirm(`فحص SEO قبل النشر وجد ${seoWarnings.length} ملاحظة:\n\n- ${seoWarnings.join('\n- ')}\n\nالنشر رغم ذلك؟`)) {
+    statusEl.textContent = 'أُلغي النشر من بوابة SEO — عالج الملاحظات أو أكّد النشر رغمها.';
+    return;
+  }
   if (content.type === 'course') {
     content.course_data = collectCourseData();
   }
