@@ -44,6 +44,55 @@
     const wanted = params.get('service') || params.get('interest');
     if (wanted && !institute) pick('service_type', wanted);
   } catch {}
+  // Company pages are long; lazy demos and assets can resize content during a
+  // smooth scroll. Align the heading instantly, then correct only layout shifts
+  // during the initial jump. Never pull the visitor back after they interact.
+  let stopCompanyAlignment = () => {};
+  function showCompanyForm(focusHeading) {
+    stopCompanyAlignment();
+    if (focusHeading) h.focus({ preventScroll: true });
+
+    const header = document.querySelector('.site-header');
+    const page = form.closest('main') || document.body;
+    const abort = new AbortController();
+    let frame = 0;
+    function align() {
+      frame = 0;
+      if (abort.signal.aborted) return;
+      const gap = (header?.offsetHeight || 0) + 16;
+      const delta = h.getBoundingClientRect().top - gap;
+      if (Math.abs(delta) > 2) window.scrollTo({ top: window.scrollY + delta, behavior: 'instant' });
+    }
+    const queue = () => { if (!frame && !abort.signal.aborted) frame = requestAnimationFrame(align); };
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(queue) : null;
+    const options = { signal: abort.signal, passive: true, capture: true };
+    const timer = setTimeout(stop, 2500);
+    function stop() {
+      abort.abort();
+      observer?.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    }
+    stopCompanyAlignment = stop;
+    for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+      window.addEventListener(event, stop, options);
+    }
+    for (const event of ['popstate', 'hashchange', 'pagehide']) {
+      window.addEventListener(event, stop, options);
+    }
+    observer?.observe(page);
+    if (header) observer?.observe(header);
+    document.fonts?.ready.then(queue);
+    window.addEventListener('load', queue, { once: true, signal: abort.signal });
+    // The browser may perform its native initial fragment scroll after scripts.
+    if (!focusHeading) {
+      window.addEventListener('scroll', queue, options);
+      window.addEventListener('pageshow', queue, { once: true, signal: abort.signal });
+    }
+    align();
+    queue();
+  }
+
   // تحديد تلقائي من أزرار الأقسام داخل الصفحة (data-service / data-batch).
   for (const a of document.querySelectorAll('a[href="#' + form.id + '"]')) {
     a.addEventListener('click', e => {
@@ -52,10 +101,15 @@
       if (a.hasAttribute('data-batch')) pick('batch_type', a.dataset.batch);
       if (a.hasAttribute('data-service')) pick('service_type', a.dataset.service);
       if (location.hash !== '#' + form.id) history.pushState(null, '', '#' + form.id);
-      form.scrollIntoView({ block: 'start' });
-      h.focus({ preventScroll: true });
+      if (institute) {
+        form.scrollIntoView({ block: 'start' });
+        h.focus({ preventScroll: true });
+      } else {
+        showCompanyForm(true);
+      }
     });
   }
+  if (!institute && location.hash === '#' + form.id) showCompanyForm(false);
 
   function showAlt() {
     if (!alt) return;
