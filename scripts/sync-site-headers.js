@@ -9,7 +9,9 @@ const pages = [
   ['contact.html', '/contact'], ['homs.html', '/homs'], ['links.html', '/links/'], ['privacy.html', '/privacy.html'],
   ['terms.html', '/terms.html'], ['programs.html', '/programs'], ['work-with-me.html', '/work-with-me'],
   ['campaign/index.html', '/campaign/'], ['campaign/article.html', '/campaign/article.html'],
-  ['courses/ai-for-teachers.html', '/courses/ai-for-teachers'], ['tracks/marketers.html', '/tracks/marketers']
+  ['courses/ai-for-teachers.html', '/courses/ai-for-teachers'], ['tracks/marketers.html', '/tracks/marketers'],
+  ['services/ai-automation.html', '/services/ai-automation', '/en/services/ai-automation'],
+  ['en/services/ai-automation.html', '/en/services/ai-automation', '/services/ai-automation']
 ];
 function syncSiteHeaders(root) {
   for (const [file, route, alternate] of pages) {

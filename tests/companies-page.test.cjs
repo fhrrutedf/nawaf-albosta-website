@@ -78,10 +78,16 @@ test('schema graph: Service, FAQPage, Breadcrumb, unified Person @id', () => {
   const m = ar.match(/application\/ld\+json">(.+?)<\/script>/);
   const schema = JSON.parse(m[1]);
   const types = schema['@graph'].map(x => x['@type']);
-  assert.deepEqual(types.sort(), ['BreadcrumbList', 'FAQPage', 'Person', 'Service']);
+  assert.deepEqual(types.sort(), ['BreadcrumbList', 'FAQPage', 'Organization', 'Person', 'Service']);
   const person = schema['@graph'].find(x => x['@type'] === 'Person');
   const service = schema['@graph'].find(x => x['@type'] === 'Service');
   assert.equal(service.provider['@id'], person['@id']);
+  const org = schema['@graph'].find(x => x['@type'] === 'Organization');
+  assert.equal(org['@id'], 'https://www.manasadigital.com/#organization');
+  assert.equal(person['@id'], 'https://www.manasadigital.com/#nawaf');
+  assert.deepEqual(person.sameAs, org.sameAs);
+  assert.ok(person.sameAs.includes('https://www.instagram.com/noaf.ai'));
+  assert.ok(ar.includes('/services/ai-automation') && en.includes('/en/services/ai-automation'));
   assert.equal(schema['@graph'].find(x => x['@type'] === 'FAQPage').mainEntity.length, 17);
 });
 

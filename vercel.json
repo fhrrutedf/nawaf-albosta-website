@@ -86,6 +86,26 @@
       "source": "/en/schools/",
       "destination": "/en/institutes",
       "permanent": true
+    },
+    {
+      "source": "/learn",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/learn/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/en/learn",
+      "destination": "/en/blog",
+      "permanent": true
+    },
+    {
+      "source": "/en/learn/",
+      "destination": "/en/blog",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -134,10 +154,6 @@
       "destination": "/api/content-page?kind=detail&slug=:slug&lang=en"
     },
     {
-      "source": "/en/learn",
-      "destination": "/api/content-page?kind=listing&lang=en"
-    },
-    {
       "source": "/en/learn/:slug([a-z0-9-]+)",
       "destination": "/api/content-page?kind=detail&slug=:slug&lang=en"
     },
@@ -180,14 +196,6 @@
     {
       "source": "/companies/",
       "destination": "/api/content-page?kind=companies"
-    },
-    {
-      "source": "/learn",
-      "destination": "/api/content-page?kind=listing"
-    },
-    {
-      "source": "/learn/",
-      "destination": "/api/content-page?kind=listing"
     },
     {
       "source": "/learn/:slug([a-z0-9-]+)",
@@ -316,6 +324,22 @@
     {
       "source": "/homs/",
       "destination": "/homs.html"
+    },
+    {
+      "source": "/services/ai-automation",
+      "destination": "/services/ai-automation.html"
+    },
+    {
+      "source": "/services/ai-automation/",
+      "destination": "/services/ai-automation.html"
+    },
+    {
+      "source": "/en/services/ai-automation",
+      "destination": "/en/services/ai-automation.html"
+    },
+    {
+      "source": "/en/services/ai-automation/",
+      "destination": "/en/services/ai-automation.html"
     }
   ],
   "headers": [

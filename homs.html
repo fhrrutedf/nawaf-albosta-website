@@ -19,24 +19,92 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://www.manasadigital.com/homs#faq",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "هل توجد دورة ذكاء اصطناعي حضورية في حمص؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "أقدم ورشات حضورية في حمص بالتعاون مع جهات محلية، والمواعيد تُعلن عند توفرها؛ والكورس المسجل متاح أونلاين دائماً."
-      }
+      "@type": "Organization",
+      "@id": "https://www.manasadigital.com/#organization",
+      "name": "Manasa Digital",
+      "alternateName": "منصة مناسة الرقمية",
+      "url": "https://www.manasadigital.com/",
+      "logo": "https://www.manasadigital.com/assets/favicon.svg",
+      "founder": {
+        "@id": "https://www.manasadigital.com/#nawaf"
+      },
+      "sameAs": [
+        "https://www.instagram.com/noaf.ai",
+        "https://www.facebook.com/noafai",
+        "https://www.linkedin.com/in/noaf-albostaa-47691b425/",
+        "https://x.com/noaf_ai"
+      ]
     },
     {
-      "@type": "Question",
-      "name": "كيف أطلب ورشة لجهتي في حمص؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "تواصل واتساب +963 985 323 170."
-      }
+      "@type": "Person",
+      "@id": "https://www.manasadigital.com/#nawaf",
+      "name": "نواف البوسطة",
+      "alternateName": "نواف أحمد الإبراهيم البوسطة",
+      "jobTitle": "مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال",
+      "url": "https://www.manasadigital.com/about",
+      "image": "https://www.manasadigital.com/assets/nawaf-portrait.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "حمص",
+        "addressCountry": "SY"
+      },
+      "worksFor": {
+        "@id": "https://www.manasadigital.com/#organization"
+      },
+      "sameAs": [
+        "https://www.instagram.com/noaf.ai",
+        "https://www.facebook.com/noafai",
+        "https://www.linkedin.com/in/noaf-albostaa-47691b425/",
+        "https://x.com/noaf_ai"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.manasadigital.com/homs#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "هل توجد دورة ذكاء اصطناعي حضورية في حمص؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "أقدم ورشات حضورية في حمص بالتعاون مع جهات محلية، والمواعيد تُعلن عند توفرها؛ والكورس المسجل متاح أونلاين دائماً."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف أطلب ورشة لجهتي في حمص؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تواصل واتساب +963 985 323 170، واذكر اسم الجهة والجمهور المستهدف والموضوع الذي تريد تغطيته، وسنناقش الصيغة المناسبة والموعد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "لمن تناسب ورشات حمص الحضورية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "للمعلمين والطلاب وفرق العمل والمهندسين، بحسب موضوع الورشة؛ ومن أمثلتها ورشة أتمتة المهام الزراعية للمهندسين الزراعيين وورشة إعداد معلم رقمي للمعلمين."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكن تقديم تدريب لمعهد أو مدرسة في حمص؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، برنامج «الذكاء الاصطناعي للمعلمين» يُقدَّم للمعاهد والمدارس بصيغة مباشرة 12 ساعة، والتفاصيل في صفحة المعاهد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل التدريب متاح خارج حمص؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، التدريب عن بُعد متاح بالعربية للشركات والمعاهد والأفراد، إضافة إلى الكورس المسجل للمعلمين أونلاين من أي محافظة."
+          }
+        }
+      ]
     }
   ]
 }
@@ -63,7 +131,7 @@
 <a href="/companies">الشركات</a>
 <div class="has-submenu"><a href="/courses">الكورسات</a><div class="submenu"><a href="/courses">كل الكورسات</a><a href="/courses/ai-for-teachers">الذكاء الاصطناعي للمعلمين</a></div></div>
 <a href="/works">الأعمال</a>
-<div class="has-submenu"><a href="/learn/">المقالات والموارد</a><div class="submenu"><a href="/learn/">المقالات والأدلة</a><a href="/#guide">الدليل المجاني</a><a href="/#resources">مكتبة الموارد</a></div></div>
+<div class="has-submenu"><a href="/blog">المقالات والموارد</a><div class="submenu"><a href="/blog">المقالات والأدلة</a><a href="/#guide">الدليل المجاني</a><a href="/#resources">مكتبة الموارد</a></div></div>
 <div class="has-submenu"><a href="/about">عن نواف</a><div class="submenu"><a href="/about">السيرة والقصة</a><a href="/assets/nawaf-cv.pdf" target="_blank" rel="noopener">السيرة الذاتية (PDF)</a><a href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">ملف الأعمال (PDF)</a></div></div>
 <a href="/contact" class="btn btn-red btn-sm nav-cta">تواصل معنا</a>
 <span class="header-controls" id="headerControls"></span>
@@ -73,35 +141,60 @@
   <div class="page-intro">
     <span class="kicker">حمص — سوريا</span>
     <h1>مدرب ذكاء اصطناعي في حمص — نواف البوسطة</h1>
-    <p>أنا نواف البوسطة، مدرب ومبرمج أنظمة ذكاء اصطناعي وأتمتة أعمال، أدرّب بالعربية منذ 2023 حضورياً في حمص وعن بُعد.</p>
+    <p>أنا نواف البوسطة، مدرب ومبرمج أنظمة ذكاء اصطناعي وأتمتة أعمال، أدرّب بالعربية منذ 2023 حضورياً في حمص وعن بُعد. هذه الصفحة تجمع عملي الموثق في حمص والمسارات المتاحة لجهاتها وأفرادها.</p>
+    <p><b>+800</b> متدرب ومتدربة · <b>~90</b> دورة تدريبية · <b>~130</b> ورشة تدريبية <span style="color:var(--muted);">(أرقام تقديرية بحسب إحصاء المدرب حتى كانون الأول 2026)</span></p>
   </div>
 
   <section class="about-sec" aria-labelledby="homs-works-h">
-    <h2 id="homs-works-h">أعمالي في حمص</h2>
+    <h2 id="homs-works-h">أعمالي الموثقة في حمص</h2>
     <ul class="exp-list">
-      <li>ورشة أتمتة المهام الزراعية — حاضنة تقانة المعلومات والاتصالات، حمص، 6 تموز 2025، للمهندسين الزراعيين.</li>
-      <li>ورشة إعداد معلم رقمي — مركز سواعد، حمص: تطبيقات الذكاء الاصطناعي في التعليم.</li>
-      <li>دورات وورش بجامعة حمص بالتعاون مع الاتحاد الوطني لطلبة سوريا.</li>
-      <li>شريك مؤسس ومدرب في الجمعية الخيرية للمعلوماتية واللغات، حمص.</li>
+      <li><b>ورشة أتمتة المهام الزراعية — حاضنة تقانة المعلومات والاتصالات، حمص، 6 تموز 2025:</b> تعاون تدريبي في الذكاء الاصطناعي موجّه للمهندسين الزراعيين، حول توظيف أدوات الذكاء الاصطناعي في أتمتة المهام الزراعية المتكررة.</li>
+      <li><b>ورشة إعداد معلم رقمي — مركز سواعد، حمص:</b> ورش تدريبية حضورية في تطبيقات الذكاء الاصطناعي في التعليم، منها دورة إعداد المعلم الرقمي للمعلمين.</li>
+      <li><b>جامعة حمص:</b> دورات وورش في تطبيقات الذكاء الاصطناعي بالتعاون مع الاتحاد الوطني لطلبة سوريا، لطلاب الجامعة.</li>
+      <li><b>الجمعية الخيرية للمعلوماتية واللغات، حمص:</b> شريك مؤسس ومدرب، ضمن العمل المجتمعي في نشر مهارات المعلوماتية والذكاء الاصطناعي.</li>
+      <li><b>تدريب مؤسسي في سوريا:</b> تدريب كوادر حكومية سورية على استخدام تطبيقات الذكاء الاصطناعي في مجالات عملها، منها مديرية التنمية الإدارية ومديرية التربية وكوادر إعلامية.</li>
     </ul>
+    <p style="margin-top:14px;">تفاصيل أوسع عن الخبرة والمحطات في <a href="/about">صفحة «عن نواف»</a>، ونماذج من الأعمال والمشاريع في <a href="/works">معرض الأعمال</a>.</p>
   </section>
 
   <section class="about-sec" aria-labelledby="homs-offer-h">
     <h2 id="homs-offer-h">ما أقدمه في حمص وسوريا</h2>
-    <p>ورشات حضورية للمعلمين والطلاب وفرق العمل، برنامج «الذكاء الاصطناعي للمعلمين» للمعاهد والمدارس (12 ساعة مباشرة)، وكورس مسجل للمعلمين أونلاين من أي محافظة.</p>
+    <p>ورشات حضورية في حمص للمعلمين والطلاب وفرق العمل والمهندسين بحسب موضوع الورشة، وتدريب عن بُعد بالعربية لمن هم خارج المدينة. المسارات الأساسية:</p>
+    <ul class="exp-list">
+      <li><b>للمعاهد والمدارس:</b> برنامج «الذكاء الاصطناعي للمعلمين» المباشر (12 ساعة في 6 جلسات) يخرج فيه كل معلم بحقيبة تعليمية من مادته. <a href="/institutes">تفاصيل برنامج المعاهد ←</a></li>
+      <li><b>للشركات وفرق العمل:</b> تدريب فرق العمل على الذكاء الاصطناعي وأتمتة العمليات المتكررة، حضورياً أو عن بُعد. <a href="/companies">حلول الشركات ←</a> · <a href="/services/ai-automation">خدمة أتمتة الأعمال ووكيل واتساب ←</a></li>
+      <li><b>للمعلمين والأفراد:</b> كورس مسجل «الذكاء الاصطناعي للمعلمين» أونلاين من أي محافظة، مع جلسات متابعة مباشرة. <a href="/courses/ai-for-teachers">صفحة الكورس ←</a></li>
+      <li><b>للمتعلم ذاتياً:</b> مقالات وأدلة عملية مجانية بالعربية. <a href="/blog">تصفح المقالات والأدلة ←</a></li>
+    </ul>
+  </section>
+
+  <section class="about-sec" aria-labelledby="homs-steps-h">
+    <h2 id="homs-steps-h">كيف تطلب ورشة لجهتك في حمص؟</h2>
+    <ol class="exp-list">
+      <li>راسل واتساب <a href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D8%AC%D9%87%D8%AA%D9%8A%20%D9%81%D9%8A%20%D8%AD%D9%85%D8%B5." target="_blank" rel="noopener"><span dir="ltr">+963 985 323 170</span></a> واذكر اسم الجهة والجمهور المستهدف والموضوع.</li>
+      <li>نناقش احتياج الجهة ومستوى المتدربين لتحديد محاور الورشة وصيغتها ومدتها.</li>
+      <li>يُتفق على الموعد والمكان وعدد المشاركين قبل التنفيذ، ويُبنى التدريب على تطبيق عملي من شغل المتدربين أنفسهم.</li>
+    </ol>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;">
-      <a class="btn btn-red" href="/courses/ai-for-teachers">كورس الذكاء الاصطناعي للمعلمين</a>
+      <a class="btn btn-red" href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D8%AC%D9%87%D8%AA%D9%8A%20%D9%81%D9%8A%20%D8%AD%D9%85%D8%B5." target="_blank" rel="noopener">اطلب ورشة عبر واتساب</a>
       <a class="btn btn-ghost" href="/institutes">برنامج المعاهد والمدارس</a>
+      <a class="btn btn-ghost" href="/companies">تدريب وأتمتة للشركات</a>
       <a class="btn btn-ghost" href="/about">عن نواف البوسطة</a>
     </div>
   </section>
 
   <section class="about-sec" id="faq" aria-labelledby="homs-faq-h">
-    <h2 id="homs-faq-h">أسئلة شائعة</h2>
+    <h2 id="homs-faq-h">أسئلة شائعة عن التدريب في حمص</h2>
     <h3>هل توجد دورة ذكاء اصطناعي حضورية في حمص؟</h3>
     <p>أقدم ورشات حضورية في حمص بالتعاون مع جهات محلية، والمواعيد تُعلن عند توفرها؛ والكورس المسجل متاح أونلاين دائماً.</p>
     <h3>كيف أطلب ورشة لجهتي في حمص؟</h3>
-    <p>تواصل واتساب <a href="https://wa.me/963985323170" target="_blank" rel="noopener"><span dir="ltr">+963 985 323 170</span></a>.</p>
+    <p>تواصل واتساب <a href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D8%AC%D9%87%D8%AA%D9%8A%20%D9%81%D9%8A%20%D8%AD%D9%85%D8%B5." target="_blank" rel="noopener"><span dir="ltr">+963 985 323 170</span></a>، واذكر اسم الجهة والجمهور المستهدف والموضوع الذي تريد تغطيته، وسنناقش الصيغة المناسبة والموعد.</p>
+    <h3>لمن تناسب ورشات حمص الحضورية؟</h3>
+    <p>للمعلمين والطلاب وفرق العمل والمهندسين، بحسب موضوع الورشة؛ ومن أمثلتها ورشة أتمتة المهام الزراعية للمهندسين الزراعيين وورشة إعداد معلم رقمي للمعلمين.</p>
+    <h3>هل يمكن تقديم تدريب لمعهد أو مدرسة في حمص؟</h3>
+    <p>نعم، برنامج «الذكاء الاصطناعي للمعلمين» يُقدَّم للمعاهد والمدارس بصيغة مباشرة 12 ساعة، والتفاصيل في صفحة المعاهد.</p>
+    <h3>هل التدريب متاح خارج حمص؟</h3>
+    <p>نعم، التدريب عن بُعد متاح بالعربية للشركات والمعاهد والأفراد، إضافة إلى الكورس المسجل للمعلمين أونلاين من أي محافظة.</p>
   </section>
 </main>
 

@@ -25,18 +25,31 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://www.manasadigital.com/#organization",
+      "name": "Manasa Digital",
+      "url": "https://www.manasadigital.com/",
+      "logo": "https://www.manasadigital.com/assets/favicon.svg",
+      "founder": { "@id": "https://www.manasadigital.com/#nawaf" },
+      "sameAs": ["https://www.instagram.com/noaf.ai", "https://www.facebook.com/noafai", "https://www.linkedin.com/in/noaf-albostaa-47691b425/", "https://x.com/noaf_ai"]
+    },
+    {
       "@type": "Person",
-      "name": "Nawaf Ahmed Albostaa",
-      "jobTitle": "AI Systems Trainer & Business Automation Developer",
-      "url": "https://manasadigital.com/en",
-      "image": "https://manasadigital.com/assets/nawaf-portrait.webp",
-      "sameAs": ["https://www.instagram.com/noaf.ai/", "https://www.facebook.com/profile.php?id=217434378131027", "https://manasadigital.com/"]
+      "@id": "https://www.manasadigital.com/#nawaf",
+      "name": "Nawaf Albosta",
+      "alternateName": "Nawaf Ahmed Albostaa",
+      "jobTitle": "AI systems trainer and business automation developer",
+      "url": "https://www.manasadigital.com/en/about",
+      "image": "https://www.manasadigital.com/assets/nawaf-portrait.webp",
+      "worksFor": { "@id": "https://www.manasadigital.com/#organization" },
+      "sameAs": ["https://www.instagram.com/noaf.ai", "https://www.facebook.com/noafai", "https://www.linkedin.com/in/noaf-albostaa-47691b425/", "https://x.com/noaf_ai"]
     },
     {
       "@type": "WebSite",
       "name": "Nawaf Ahmed Albostaa | AI Systems Training & Business Automation",
-      "url": "https://manasadigital.com/en",
-      "inLanguage": "en"
+      "url": "https://www.manasadigital.com/en",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://www.manasadigital.com/#organization" }
     }
   ]
 }

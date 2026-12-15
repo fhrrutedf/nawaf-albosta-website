@@ -37,7 +37,8 @@ const publicFiles = [
   'campaign/article.html', 'campaign/index.html',
   'campaign/lead.js', 'campaign/style.css',
   'courses/ai-for-teachers.html', 'tracks/marketers.html',
-  'en/about.html', 'en/works.html', 'en/index.html'
+  'en/about.html', 'en/works.html', 'en/index.html',
+  'services/ai-automation.html', 'en/services/ai-automation.html'
 ];
 fs.rmSync('dist', { recursive: true, force: true });
 fs.mkdirSync('dist');

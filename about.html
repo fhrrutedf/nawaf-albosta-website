@@ -23,22 +23,32 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://www.manasadigital.com/#organization",
+      "name": "Manasa Digital",
+      "alternateName": "منصة مناسة الرقمية",
+      "url": "https://www.manasadigital.com/",
+      "logo": "https://www.manasadigital.com/assets/favicon.svg",
+      "founder": { "@id": "https://www.manasadigital.com/#nawaf" },
+      "sameAs": ["https://www.instagram.com/noaf.ai", "https://www.facebook.com/noafai", "https://www.linkedin.com/in/noaf-albostaa-47691b425/", "https://x.com/noaf_ai"]
+    },
+    {
       "@type": "Person",
-      "name": "نواف أحمد الإبراهيم البوسطة",
+      "@id": "https://www.manasadigital.com/#nawaf",
+      "name": "نواف البوسطة",
+      "alternateName": "نواف أحمد الإبراهيم البوسطة",
       "jobTitle": "مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال",
-      "url": "https://manasadigital.com/about",
-      "image": "https://manasadigital.com/assets/nawaf-portrait.webp",
-      "sameAs": [
-        "https://www.instagram.com/noaf.ai/",
-        "https://www.facebook.com/profile.php?id=217434378131027",
-        "https://manasadigital.com/"
-      ]
+      "url": "https://www.manasadigital.com/about",
+      "image": "https://www.manasadigital.com/assets/nawaf-portrait.webp",
+      "worksFor": { "@id": "https://www.manasadigital.com/#organization" },
+      "sameAs": ["https://www.instagram.com/noaf.ai", "https://www.facebook.com/noafai", "https://www.linkedin.com/in/noaf-albostaa-47691b425/", "https://x.com/noaf_ai"]
     },
     {
       "@type": "WebSite",
       "name": "نواف البوسطة | الذكاء الاصطناعي في الشغل اليومي",
-      "url": "https://manasadigital.com/",
-      "inLanguage": "ar"
+      "url": "https://www.manasadigital.com/",
+      "inLanguage": "ar",
+      "publisher": { "@id": "https://www.manasadigital.com/#organization" }
     },
     {
       "@type": "FAQPage",
@@ -125,7 +135,7 @@
 <a href="/companies">الشركات</a>
 <div class="has-submenu"><a href="/courses">الكورسات</a><div class="submenu"><a href="/courses">كل الكورسات</a><a href="/courses/ai-for-teachers">الذكاء الاصطناعي للمعلمين</a></div></div>
 <a href="/works">الأعمال</a>
-<div class="has-submenu"><a href="/learn/">المقالات والموارد</a><div class="submenu"><a href="/learn/">المقالات والأدلة</a><a href="/#guide">الدليل المجاني</a><a href="/#resources">مكتبة الموارد</a></div></div>
+<div class="has-submenu"><a href="/blog">المقالات والموارد</a><div class="submenu"><a href="/blog">المقالات والأدلة</a><a href="/#guide">الدليل المجاني</a><a href="/#resources">مكتبة الموارد</a></div></div>
 <div class="has-submenu"><a href="/about" aria-current="page">عن نواف</a><div class="submenu"><a href="/about" aria-current="page">السيرة والقصة</a><a href="/assets/nawaf-cv.pdf" target="_blank" rel="noopener">السيرة الذاتية (PDF)</a><a href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">ملف الأعمال (PDF)</a></div></div>
 <a href="/contact" class="btn btn-red btn-sm nav-cta">تواصل معنا</a>
 <span class="header-controls" id="headerControls"></span>
@@ -215,7 +225,7 @@
       <li><b>منصة الدورات (course.manasadigital.com):</b> منصة الكورسات المسجلة ومكتبة نماذج المواد التعليمية.</li>
       <li><b>كورس الذكاء الاصطناعي للمعلمين:</b> نحو 12 وحدة مسجلة (5.5 ساعات تقريباً) مع 4 جلسات مباشرة للمتابعة والتطبيق، وملفات PDF ومكتبة أوامر ومشروع نهائي. <a href="/courses/ai-for-teachers">تفاصيل الكورس ←</a></li>
       <li><b>سلسلة «تعلّم كلود»:</b> أكثر من 100 فيديو تدريبي قصير حول استخدام الذكاء الاصطناعي.</li>
-      <li><b>مكتبة المقالات والأدلة المجانية:</b> شروحات وأمثلة عملية محدثة عبر منصة Manasa Digital. <a href="/learn/">تصفح المقالات ←</a></li>
+      <li><b>مكتبة المقالات والأدلة المجانية:</b> شروحات وأمثلة عملية محدثة عبر منصة Manasa Digital. <a href="/blog">تصفح المقالات ←</a></li>
     </ul>
     <p style="margin-top:14px;"><a class="btn btn-ghost" href="/works">شاهد معرض الأعمال ←</a></p>
   </section>
@@ -238,7 +248,7 @@
     <h2 id="social-h">روابط التواصل</h2>
     <div class="social-row">
       <a href="https://www.instagram.com/noaf.ai/" target="_blank" rel="noopener">إنستغرام — noaf.ai</a>
-      <a href="https://www.facebook.com/profile.php?id=217434378131027" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="https://www.facebook.com/noafai" target="_blank" rel="noopener">فيسبوك</a>
       <a href="https://wa.me/963985323170" target="_blank" rel="noopener">واتساب</a>
       <a href="https://www.manasadigital.com/">منصة مناسة الرقمية</a>
       <a href="https://course.manasadigital.com/" target="_blank" rel="noopener">منصة الدورات</a>
