@@ -80,7 +80,18 @@ async function syncToGitHub(method, source, slug) {
     } else if (method === 'PUT') {
       const entry = toFallbackEntry(source);
       if (existingIndex === -1) entries.unshift(entry);
-      else entries[existingIndex] = { ...entries[existingIndex], ...entry };
+      else {
+        // Preserve code-shipped enrichment (covers, EN translation, meta)
+        // when the database row does not carry it yet — an admin edit must
+        // not wipe the bundled cover/EN back to empty.
+        const prev = entries[existingIndex];
+        for (const field of ['cover_image', 'cover_alt', 'og_image', 'meta_title', 'meta_description', 'tldr']) {
+          if (!entry[field] && prev[field]) entry[field] = prev[field];
+        }
+        if ((!entry.faqs || !entry.faqs.length) && prev.faqs?.length) entry.faqs = prev.faqs;
+        if (!entry.en_data?.title && prev.en_data?.title) entry.en_data = prev.en_data;
+        entries[existingIndex] = { ...prev, ...entry };
+      }
       commitMessage = `Update content: ${slug}`;
     } else if (method === 'DELETE') {
       if (existingIndex === -1) return { ok: true };

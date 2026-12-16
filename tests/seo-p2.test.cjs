@@ -185,4 +185,6 @@ test('Supabase rows are enriched from bundled covers/EN when fields are empty', 
   const src = read('api/content-page.js');
   assert.ok(src.includes('enrichFromFallback(fromDb)'), 'enrichment applied to DB rows');
   assert.ok(src.includes("'cover_image'"), 'cover filled when empty');
+  const publish = read('api/publish-content.js');
+  assert.ok(publish.includes('Preserve code-shipped enrichment'), 'admin edit cannot wipe bundled cover/EN');
 });
