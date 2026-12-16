@@ -1,5 +1,5 @@
 const fallback = require('../learn/content.json');
-const { detail, listing, withPaths, cards, page, origin, renderLlmsTxt, renderInstitutesPage, renderCompaniesPage } = require('../lib/content-render');
+const { detail, listing, withPaths, cards, page, origin, renderLlmsTxt, renderRssFeed, renderInstitutesPage, renderCompaniesPage } = require('../lib/content-render');
 const { supabaseFetch } = require('../lib/supabase');
 
 async function readB2BConfig() {
@@ -71,9 +71,30 @@ function fallbackEntries() {
   }));
 }
 
+// Supabase is the live source, but editorial enrichment that ships in code
+// (article covers, EN translations, meta fields in learn/content.json) must
+// still reach the page when the database row predates it. Fill only empty
+// fields from the bundled copy, matched by slug — a value set in the admin
+// panel always wins, and nothing here writes back to Supabase.
+function enrichFromFallback(entries) {
+  const bySlug = new Map(fallbackEntries().map(item => [item.slug, item]));
+  return entries.map(entry => {
+    const bundled = bySlug.get(entry.slug);
+    if (!bundled) return entry;
+    const merged = { ...entry };
+    for (const field of ['cover_image', 'cover_alt', 'og_image', 'meta_title', 'meta_description', 'tldr']) {
+      if (!merged[field] && bundled[field]) merged[field] = bundled[field];
+    }
+    if ((!merged.faqs || !merged.faqs.length) && bundled.faqs.length) merged.faqs = bundled.faqs;
+    const en = merged.en_data && typeof merged.en_data === 'object' ? merged.en_data : {};
+    if (!en.title && bundled.en_data && bundled.en_data.title) merged.en_data = bundled.en_data;
+    return merged;
+  });
+}
+
 async function readPublished() {
   const fromDb = await readFromSupabase();
-  if (fromDb) return { entries: fromDb, fresh: true, source: 'supabase' };
+  if (fromDb) return { entries: enrichFromFallback(fromDb), fresh: true, source: 'supabase' };
 
   const bundled = fallbackEntries();
   if (bundled.length) return { entries: bundled, fresh: false, source: 'fallback' };
@@ -121,21 +142,34 @@ module.exports = async function handler(req, res) {
     return res.status(200).send(renderCompaniesPage(b2bConfig, lang));
   }
 
+  if (kind === 'feed') {
+    res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+    return res.status(200).send(renderRssFeed(content.entries));
+  }
+
   if (kind === 'sitemap') {
+    // /blog is the single article index (T-02): /learn and /en/learn 308 to
+    // it and are never listed here. Article URLs are the /blog/:slug form
+    // (and /en/blog/:slug only where a real EN translation exists).
+    // Per-page lastmod = the date that page's content last actually changed;
+    // update the entry when you edit the page. Article lastmod comes from
+    // the article record itself.
+    const staticLastmod = {
+      '/': '2026-12-16', '/institutes': '2026-12-15', '/companies': '2026-12-15',
+      '/about': '2026-12-16', '/homs': '2026-12-15', '/works': '2026-12-16',
+      '/work-with-me': '2026-12-16', '/contact': '2026-12-16', '/programs': '2026-12-16',
+      '/links/': '2026-12-15', '/blog': '2026-12-16', '/services/ai-automation': '2026-12-16',
+      '/courses/': '2026-12-16', '/courses/ai-for-teachers': '2026-12-15',
+      '/tracks/marketers': '2026-12-16', '/campaign/': '2026-12-16',
+      '/campaign/article.html': '2026-12-16', '/privacy.html': '2026-12-16', '/terms.html': '2026-12-16',
+      '/en': '2026-12-16', '/en/institutes': '2026-12-15', '/en/companies': '2026-12-15',
+      '/en/about': '2026-12-16', '/en/works': '2026-12-16', '/en/blog': '2026-12-16',
+      '/en/services/ai-automation': '2026-12-16', '/en/courses': '2026-12-16'
+    };
     const arStatic = ['/', '/institutes', '/companies', '/about', '/homs', '/works', '/work-with-me', '/contact', '/programs', '/links/', '/blog', '/services/ai-automation', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
     const enStatic = ['/en', '/en/institutes', '/en/companies', '/en/about', '/en/works', '/en/blog', '/en/services/ai-automation', '/en/courses'];
-    // Static pages carry no per-page updated date, so they share the newest
-    // content update as the site's last-update signal (approximation: the
-    // static pages themselves change rarely, but the site as a whole was last
-    // updated when its newest content changed). Omitted entirely if the site
-    // has no dated content yet.
-    const siteLastmod = content.entries
-      .map(item => (item.updated_at || item.date || '').slice(0, 10))
-      .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
-      .sort()
-      .pop() || '';
-    const lastmodXml = siteLastmod ? `<lastmod>${siteLastmod}</lastmod>` : '';
-    const staticXml = [...arStatic, ...enStatic].map(path => `<url><loc>${origin}${path}</loc>${lastmodXml}</url>`);
+    const staticXml = [...arStatic, ...enStatic].map(path =>
+      `<url><loc>${origin}${path}</loc>${staticLastmod[path] ? `<lastmod>${staticLastmod[path]}</lastmod>` : ''}</url>`);
     const arEntries = withPaths(content.entries, 'ar');
     const enEntries = withPaths(content.entries, 'en');
     const staticPaths = new Set([...arStatic, ...enStatic]);
@@ -151,7 +185,9 @@ module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   if (kind === 'courses') {
     const title = lang === 'en' ? 'Courses' : 'الكورسات';
-    const desc = lang === 'en' ? 'Practical AI courses by Nawaf Albosta.' : 'كورسات نواف البوسطة في الذكاء الاصطناعي.';
+    const desc = lang === 'en'
+      ? 'Practical recorded AI courses in Arabic by Nawaf Albosta — starting with AI for Teachers: lesson prep, explanation, and assessment, with manual WhatsApp registration.'
+      : 'كورسات عملية مسجلة بالعربية من نواف البوسطة في الذكاء الاصطناعي — أولها كورس الذكاء الاصطناعي للمعلمين: تحضير الدروس والشرح والتقييم، والتسجيل يدوياً عبر واتساب.';
     const path = lang === 'en' ? '/en/courses' : '/courses/';
     return res.status(200).send(page(title, desc, path, cards(entries, 'course', lang), null, false, '', lang));
   }

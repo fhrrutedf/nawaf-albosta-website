@@ -32,3 +32,4 @@
 - `GET /api/health`: يعيد `{ ok, time, supabaseConfigured }` بلا أسرار — للتحقق أن الخادم يعمل وأن Supabase مضبوط.
 - الدفع **متوقف**: لا يوجد أي مسار دفع في الموقع — التسجيل في الكورس يدوياً عبر واتساب، وملف `api/tekram-webhook.js` محذوف.
 - `services/ai-automation.html` و`en/services/ai-automation.html`: صفحة خدمة أتمتة الأعمال بالذكاء الاصطناعي؛ و`/learn` يحوّل دائماً إلى `/blog`.
+- أغلفة المقالات (1200×630) تُولَّد بـ`scripts/generate-article-covers.py` وتُحفظ base64 في `lib/article-covers.js` لأن موصّل النشر نصي فقط؛ `build-content.js` يفكّها إلى `dist/assets/`. RSS على `/feed.xml`، وإشعار IndexNow عند نشر/تحديث مقال (ملف المفتاح بالجذر).

@@ -1,6 +1,7 @@
 const { supabaseFetch, getConfig } = require('../lib/supabase');
 const { dispatchAutomation } = require('../lib/automation');
 const { verifySession, getAdminPassword } = require('../lib/auth');
+const { notifyIndexNow } = require('../lib/indexnow');
 
 function parseBody(body) {
   if (!body) return {};
@@ -266,11 +267,31 @@ module.exports = async (req, res) => {
       console.error('GitHub fallback sync failed', { method: req.method, slug, error: String(error && error.message || error) });
     }
 
-    const publicPath = type === 'article' ? `/blog/${slug}` : type === 'course' ? `/courses/${slug}` : `/learn/${slug}/`;
+    const publicPath = type === 'course' ? `/courses/${slug}` : `/blog/${slug}`;
+
+    // IndexNow: tell participating search engines about the new/updated URL
+    // (plus its EN twin when a translation was submitted). Best-effort only —
+    // a failed notification never fails a publish that already succeeded.
+    let indexNow = 'skipped';
+    if (req.method === 'POST' || req.method === 'PUT') {
+      try {
+        const urls = [`https://www.manasadigital.com${publicPath}`];
+        if (payload.en_title && payload.en_description && payload.en_body && type !== 'course') {
+          urls.push(`https://www.manasadigital.com/en${publicPath}`);
+        }
+        const ping = await notifyIndexNow(urls);
+        indexNow = ping.ok ? 'ok' : (ping.skipped ? 'skipped' : 'failed');
+        if (!ping.ok) console.error('IndexNow notification failed', { method: req.method, slug, status: ping.status || ping.error });
+      } catch (error) {
+        indexNow = 'failed';
+        console.error('IndexNow notification failed', { method: req.method, slug, error: String(error && error.message || error) });
+      }
+    }
     return res.status(req.method === 'POST' ? 201 : 200).json({
       ok: true,
       path: publicPath,
       githubSync,
+      indexNow,
       ...(githubWarning ? { githubWarning } : {}),
       ...(automationResult ? {
         notification: {

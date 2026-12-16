@@ -38,7 +38,9 @@ const publicFiles = [
   'campaign/lead.js', 'campaign/style.css',
   'courses/ai-for-teachers.html', 'tracks/marketers.html',
   'en/about.html', 'en/works.html', 'en/index.html',
-  'services/ai-automation.html', 'en/services/ai-automation.html'
+  'services/ai-automation.html', 'en/services/ai-automation.html',
+  // IndexNow ownership key file (must be served from the site root).
+  '43f9fa1a58f87438cd71586fba599099.txt'
 ];
 fs.rmSync('dist', { recursive: true, force: true });
 fs.mkdirSync('dist');
@@ -49,4 +51,9 @@ for (const file of publicFiles) {
 }
 require('./scripts/sync-site-headers').syncSiteHeaders('dist');
 fs.cpSync('assets', 'dist/assets', { recursive: true });
+// Article covers ship base64-encoded in lib/article-covers.js (the publish
+// connector transports UTF-8 only); materialise the PNGs into dist/assets.
+for (const [name, b64] of Object.entries(require('./lib/article-covers'))) {
+  fs.writeFileSync('dist/assets/' + name, Buffer.from(b64, 'base64'));
+}
 fs.writeFileSync('dist/robots.txt', robots);

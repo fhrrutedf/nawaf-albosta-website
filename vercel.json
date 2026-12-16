@@ -266,6 +266,10 @@
       "destination": "/api/content-page?kind=llms"
     },
     {
+      "source": "/feed.xml",
+      "destination": "/api/content-page?kind=feed"
+    },
+    {
       "source": "/links",
       "destination": "/links.html"
     },
