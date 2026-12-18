@@ -17,14 +17,23 @@ module.exports = async function handler(req, res) {
   if (req.method === 'GET') return serveGuide(req, res);
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
 
-  const { name, email, whatsapp, task, role, consent, website, source, campaign } = parseBody(req.body);
+  const { name, email, whatsapp, task, role, org, job, contactType, consent, website, source, campaign } = parseBody(req.body);
   const roles = ['مسوّق', 'صاحب مشروع', 'صانع محتوى', 'معلّم', 'أخرى', 'شركة', 'معهد', 'فرد'];
   const phone = typeof whatsapp === 'string' ? whatsapp.replace(/[^\d+]/g, '') : '';
   const hasEmail = typeof email === 'string' && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const hasPhone = /^\+?\d{8,15}$/.test(phone);
+  // Flexible contact: the visitor picks WhatsApp or email; whichever
+  // they chose must be present and valid (a company owner may not
+  // share a personal WhatsApp number). Older forms send no contactType
+  // and keep the either/or rule.
+  const contactOk = contactType === 'email' ? hasEmail
+    : contactType === 'whatsapp' ? hasPhone
+    : (hasEmail || hasPhone);
   if (website || typeof name !== 'string' || name.trim().length < 2 || name.length > 100 ||
-      (!hasEmail && !hasPhone) || (email && !hasEmail) ||
+      !contactOk || (email && !hasEmail) ||
       !roles.includes(role) || consent !== true ||
+      (org !== undefined && (typeof org !== 'string' || org.length > 100)) ||
+      (job !== undefined && (typeof job !== 'string' || job.length > 50)) ||
       (task !== undefined && (typeof task !== 'string' || task.length > 500))) {
     return res.status(400).json({ ok: false, error: 'تحقق من الحقول المطلوبة.' });
   }
@@ -32,7 +41,12 @@ module.exports = async function handler(req, res) {
   if (!(await allowRequest(req, res, 'campaign-lead', 8, 600))) return;
 
   const cleanTask = typeof task === 'string' ? task.trim() : '';
+  const cleanOrg = typeof org === 'string' ? org.trim() : '';
+  const cleanJob = typeof job === 'string' ? job.trim() : '';
   const notes = [
+    cleanOrg ? (role === 'معهد' ? 'اسم المعهد: ' : 'اسم الشركة: ') + cleanOrg : '',
+    cleanJob ? 'الشغل: ' + cleanJob : '',
+    contactType === 'email' && hasEmail ? 'وسيلة التواصل: إيميل ' + email.trim().toLowerCase() : '',
     hasPhone ? 'واتساب: ' + phone : '',
     cleanTask ? 'أكتر مهمة متكررة: ' + cleanTask : ''
   ].filter(Boolean).join(' | ');

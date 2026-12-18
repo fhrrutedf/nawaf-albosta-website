@@ -57,10 +57,26 @@
 <p style="margin-top:14px;">الوكيل بينفّذ، والإنسان بيقرّر. عبّي النموذج وحمّل الدليل فوراً.</p>
 </div>
 <form id="lead" data-guide="10-agents">
+<label for="role">أنت شركة ولا معهد ولا فرد؟</label><select id="role" name="role" required><option value="">اختر</option><option>شركة</option><option>معهد</option><option>فرد</option></select>
 <label for="name">الاسم</label><input id="name" name="name" autocomplete="name" minlength="2" maxlength="100" required>
-<label for="whatsapp">رقم الواتساب</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" dir="ltr" style="text-align:right" placeholder="+963 ..." required>
-<label for="role">أنت</label><select id="role" name="role" required><option value="">اختر</option><option>شركة</option><option>معهد</option><option>فرد</option></select>
-<label for="task">أكتر مهمة متكررة بتاكل وقتك</label><textarea id="task" name="task" rows="2" maxlength="500" placeholder="مثال: فرز رسائل العملاء والرد عليها"></textarea>
+<div data-role-section="شركة" hidden>
+<label for="companyName">اسم الشركة</label><input id="companyName" name="org" autocomplete="organization" maxlength="100" disabled>
+<label for="companyTask">أكتر مهمة متكررة عند الفريق</label><input id="companyTask" name="task" maxlength="200" placeholder="مثال: فرز رسائل العملاء" disabled>
+</div>
+<div data-role-section="معهد" hidden>
+<label for="instituteName">اسم المعهد</label><input id="instituteName" name="org" autocomplete="organization" maxlength="100" disabled>
+<label for="instituteTask">أكتر شي بياكل وقت الفريق</label><select id="instituteTask" name="task" disabled><option value="">اختر</option><option>التسجيل</option><option>المتابعة</option><option>التحضير</option><option>أخرى</option></select>
+</div>
+<div data-role-section="فرد" hidden>
+<label for="job">شغلك</label><select id="job" name="job" disabled><option value="">اختر</option><option>صانع محتوى</option><option>رائد أعمال</option><option>معلم</option></select>
+<label for="individualTask">أكتر مهمة بتاكل وقتك</label><input id="individualTask" name="task" maxlength="200" placeholder="مثال: الرد على الرسائل" disabled>
+</div>
+<fieldset style="border:0;padding:0;margin:0;">
+<legend style="font-weight:700;margin-bottom:6px;">كيف نتواصل معك؟ اختر اللي بيريحك</legend>
+<label style="display:inline-flex;align-items:center;gap:6px;font-weight:400;margin-inline-end:16px;"><input type="radio" name="contactType" value="whatsapp" checked> واتساب</label>
+<label style="display:inline-flex;align-items:center;gap:6px;font-weight:400;"><input type="radio" name="contactType" value="email"> إيميل</label>
+</fieldset>
+<label for="contact" id="contactLabel">رقم الواتساب</label><input id="contact" name="contact" type="tel" autocomplete="tel" dir="ltr" style="text-align:right" placeholder="+963 ..." required>
 <div hidden><label>الموقع<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <label style="display:flex;align-items:flex-start;gap:8px;font-weight:400;"><input type="checkbox" name="consent" required style="margin-top:6px;"> <span>أوافق على تسجيل بياناتي والتواصل معي بخصوص الدليل وخدمات التدريب والأتمتة المرتبطة به.</span></label>
 <button type="submit">سجّل وحمّل الدليل</button>
