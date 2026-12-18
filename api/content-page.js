@@ -154,19 +154,20 @@ module.exports = async function handler(req, res) {
     // Per-page lastmod = the date that page's content last actually changed;
     // update the entry when you edit the page. Article lastmod comes from
     // the article record itself.
+    // 2026-12-18: /programs and /work-with-me 301 to /institutes and
+    // /companies; campaign pages stay live but are excluded from sitemap.
     const staticLastmod = {
       '/': '2026-12-16', '/institutes': '2026-12-15', '/companies': '2026-12-15',
       '/about': '2026-12-16', '/homs': '2026-12-15', '/works': '2026-12-16',
-      '/work-with-me': '2026-12-16', '/contact': '2026-12-16', '/programs': '2026-12-16',
+      '/contact': '2026-12-16',
       '/links/': '2026-12-15', '/blog': '2026-12-16', '/services/ai-automation': '2026-12-16',
       '/courses/': '2026-12-16', '/courses/ai-for-teachers': '2026-12-15',
-      '/tracks/marketers': '2026-12-16', '/campaign/': '2026-12-16',
-      '/campaign/article.html': '2026-12-16', '/privacy.html': '2026-12-16', '/terms.html': '2026-12-16',
+      '/tracks/marketers': '2026-12-16', '/privacy.html': '2026-12-16', '/terms.html': '2026-12-16',
       '/en': '2026-12-16', '/en/institutes': '2026-12-15', '/en/companies': '2026-12-15',
       '/en/about': '2026-12-16', '/en/works': '2026-12-16', '/en/blog': '2026-12-16',
       '/en/services/ai-automation': '2026-12-16', '/en/courses': '2026-12-16'
     };
-    const arStatic = ['/', '/institutes', '/companies', '/about', '/homs', '/works', '/work-with-me', '/contact', '/programs', '/links/', '/blog', '/services/ai-automation', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/campaign/', '/campaign/article.html', '/privacy.html', '/terms.html'];
+    const arStatic = ['/', '/institutes', '/companies', '/about', '/homs', '/works', '/contact', '/links/', '/blog', '/services/ai-automation', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/privacy.html', '/terms.html'];
     const enStatic = ['/en', '/en/institutes', '/en/companies', '/en/about', '/en/works', '/en/blog', '/en/services/ai-automation', '/en/courses'];
     const staticXml = [...arStatic, ...enStatic].map(path =>
       `<url><loc>${origin}${path}</loc>${staticLastmod[path] ? `<lastmod>${staticLastmod[path]}</lastmod>` : ''}</url>`);

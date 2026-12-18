@@ -106,6 +106,56 @@
       "source": "/en/learn/",
       "destination": "/en/blog",
       "permanent": true
+    },
+    {
+      "source": "/programs",
+      "destination": "/institutes",
+      "permanent": true
+    },
+    {
+      "source": "/programs/",
+      "destination": "/institutes",
+      "permanent": true
+    },
+    {
+      "source": "/programs.html",
+      "destination": "/institutes",
+      "permanent": true
+    },
+    {
+      "source": "/work-with-me",
+      "destination": "/companies",
+      "permanent": true
+    },
+    {
+      "source": "/work-with-me/",
+      "destination": "/companies",
+      "permanent": true
+    },
+    {
+      "source": "/work-with-me.html",
+      "destination": "/companies",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms.html",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -246,14 +296,6 @@
       "destination": "/tracks/marketers.html"
     },
     {
-      "source": "/programs",
-      "destination": "/programs.html"
-    },
-    {
-      "source": "/programs/",
-      "destination": "/programs.html"
-    },
-    {
       "source": "/courses/:slug([a-z0-9-]+)",
       "destination": "/api/content-page?kind=detail&slug=:slug"
     },
@@ -300,14 +342,6 @@
     {
       "source": "/en/works/",
       "destination": "/en/works.html"
-    },
-    {
-      "source": "/work-with-me",
-      "destination": "/work-with-me.html"
-    },
-    {
-      "source": "/work-with-me/",
-      "destination": "/work-with-me.html"
     },
     {
       "source": "/contact",
