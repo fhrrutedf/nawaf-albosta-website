@@ -36,6 +36,16 @@ test('all 7 articles have a cover wired to cover_image + og_image', () => {
   const html = detail(item, 'ar', withPaths(entries, 'ar'));
   assert.ok(html.includes(`property="og:image" content="${item.cover_image}"`), 'og:image is the cover');
   assert.ok(html.includes('property="og:image:width" content="1200"'), 'og dims');
+  // vibe-coding og:image is served from a fresh JPEG filename because
+  // WhatsApp/Facebook cached a broken preview for the original PNG URL
+  const vibe = { ...item, slug: 'vibe-coding-honestly', path: '/blog/vibe-coding-honestly', cover_image: 'https://www.manasadigital.com/assets/article-cover-vibe-coding-honestly.png', og_image: 'https://www.manasadigital.com/assets/article-cover-vibe-coding-honestly.png' };
+  const vibeHtml = detail(vibe, 'ar', withPaths(entries, 'ar'));
+  assert.ok(vibeHtml.includes('property="og:image" content="https://www.manasadigital.com/assets/article-cover-vibe-coding-honestly-v2.jpg?v=2"'), 'vibe og:image fresh jpg');
+  assert.ok(vibeHtml.includes('property="og:image:type" content="image/jpeg"'), 'vibe og type jpeg');
+  assert.ok(vibeHtml.includes('property="og:image:width" content="1200"'), 'vibe og dims');
+  const vibeJpg = Buffer.from(covers['article-cover-vibe-coding-honestly-v2.jpg'], 'base64');
+  assert.deepEqual([...vibeJpg.subarray(0, 3)], [0xff, 0xd8, 0xff], 'vibe og file is JPEG');
+  assert.ok(vibeJpg.length < 200 * 1024, 'vibe og size cap for WhatsApp');
   assert.ok(html.includes(`<img src="${item.cover_image}"`), 'cover img in article');
   assert.ok(html.includes('width="1200" height="630"'), 'cover intrinsic size');
 });
