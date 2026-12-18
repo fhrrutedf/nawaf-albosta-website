@@ -10,10 +10,10 @@ const redirect = source => vercel.redirects.find(r => r.source === source);
 
 test('legacy pages permanently redirect to their consolidated pages', () => {
   for (const source of ['/programs', '/programs/', '/programs.html']) {
-    assert.deepEqual(redirect(source), { source, destination: '/institutes', permanent: true });
+    assert.deepEqual(redirect(source), { source, destination: '/institutes', statusCode: 301 });
   }
   for (const source of ['/work-with-me', '/work-with-me/', '/work-with-me.html']) {
-    assert.deepEqual(redirect(source), { source, destination: '/companies', permanent: true });
+    assert.deepEqual(redirect(source), { source, destination: '/companies', statusCode: 301 });
   }
   for (const source of ['/programs', '/programs/', '/work-with-me', '/work-with-me/']) {
     assert.ok(!vercel.rewrites.some(r => r.source === source), `${source} rewrite removed`);
@@ -22,10 +22,10 @@ test('legacy pages permanently redirect to their consolidated pages', () => {
 
 test('clean privacy and terms URLs permanently redirect to live pages', () => {
   for (const source of ['/privacy', '/privacy/']) {
-    assert.deepEqual(redirect(source), { source, destination: '/privacy.html', permanent: true });
+    assert.deepEqual(redirect(source), { source, destination: '/privacy.html', statusCode: 301 });
   }
   for (const source of ['/terms', '/terms/']) {
-    assert.deepEqual(redirect(source), { source, destination: '/terms.html', permanent: true });
+    assert.deepEqual(redirect(source), { source, destination: '/terms.html', statusCode: 301 });
   }
 });
 

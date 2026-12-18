@@ -110,52 +110,52 @@
     {
       "source": "/programs",
       "destination": "/institutes",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/programs/",
       "destination": "/institutes",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/programs.html",
       "destination": "/institutes",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/work-with-me",
       "destination": "/companies",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/work-with-me/",
       "destination": "/companies",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/work-with-me.html",
       "destination": "/companies",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/privacy",
       "destination": "/privacy.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/privacy/",
       "destination": "/privacy.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/terms",
       "destination": "/terms.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/terms/",
       "destination": "/terms.html",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "rewrites": [
