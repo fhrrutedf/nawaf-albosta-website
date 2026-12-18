@@ -631,7 +631,7 @@ function renderCrm(data) {
   data.leads.forEach(item => {
     const card = document.createElement('div');
     card.className = 'content-item';
-    card.innerHTML = `<span class="badge">${esc(item.role)} · ${esc(item.source)}</span><h3>${esc(item.name)}</h3><p dir="ltr" style="text-align:right">${esc(item.email)}</p>`;
+    card.innerHTML = `<span class="badge">${esc(item.role)} · ${esc(item.source)}${item.campaign ? ' · ' + esc(item.campaign) : ''}</span><h3>${esc(item.name)}</h3><p dir="ltr" style="text-align:right">${esc(item.phone || item.email)}</p>${item.task ? `<p>أكتر مهمة متكررة: ${esc(item.task)}</p>` : ''}${item.notes ? `<p>${esc(item.notes)}</p>` : ''}`;
     const actions = document.createElement('div');
     actions.className = 'item-actions';
     actions.append(

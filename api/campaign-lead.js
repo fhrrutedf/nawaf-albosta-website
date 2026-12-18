@@ -1,4 +1,5 @@
 const { guideUrl, serveGuide } = require('../lib/guide-download');
+const guides = require('../lib/guides');
 const { allowRequest } = require('../lib/request-limit');
 const { supabaseFetch } = require('../lib/supabase');
 const { dispatchAutomation } = require('../lib/automation');
@@ -16,30 +17,45 @@ module.exports = async function handler(req, res) {
   if (req.method === 'GET') return serveGuide(req, res);
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
 
-  const { name, email, role, consent, website, source, campaign } = parseBody(req.body);
-  const roles = ['مسوّق', 'صاحب مشروع', 'صانع محتوى', 'معلّم', 'أخرى'];
+  const { name, email, whatsapp, task, role, consent, website, source, campaign } = parseBody(req.body);
+  const roles = ['مسوّق', 'صاحب مشروع', 'صانع محتوى', 'معلّم', 'أخرى', 'شركة', 'معهد', 'فرد'];
+  const phone = typeof whatsapp === 'string' ? whatsapp.replace(/[^\d+]/g, '') : '';
+  const hasEmail = typeof email === 'string' && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const hasPhone = /^\+?\d{8,15}$/.test(phone);
   if (website || typeof name !== 'string' || name.trim().length < 2 || name.length > 100 ||
-      typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      !roles.includes(role) || consent !== true) {
+      (!hasEmail && !hasPhone) || (email && !hasEmail) ||
+      !roles.includes(role) || consent !== true ||
+      (task !== undefined && (typeof task !== 'string' || task.length > 500))) {
     return res.status(400).json({ ok: false, error: 'تحقق من الحقول المطلوبة.' });
   }
 
   if (!(await allowRequest(req, res, 'campaign-lead', 8, 600))) return;
 
+  const cleanTask = typeof task === 'string' ? task.trim() : '';
+  const notes = [
+    hasPhone ? 'واتساب: ' + phone : '',
+    cleanTask ? 'أكتر مهمة متكررة: ' + cleanTask : ''
+  ].filter(Boolean).join(' | ');
   const cleanPayload = {
     name: name.trim(),
-    email: email.trim().toLowerCase(),
+    // leads.email is NOT NULL in the live schema; WhatsApp-only guide
+    // leads carry a clearly-marked placeholder until the migration lands.
+    email: hasEmail ? email.trim().toLowerCase() : 'whatsapp-' + phone.replace(/\D/g, '') + '@lead.manasadigital.com',
     role,
-    source: ['facebook', 'instagram', 'article', 'website'].includes(source) ? source : 'direct',
+    source: ['facebook', 'instagram', 'article', 'website', 'linkedin'].includes(source) ? source : 'direct',
     campaign: typeof campaign === 'string' && campaign.trim() ? campaign.trim().slice(0, 60) : 'campaign-guide',
-    consent: true
+    consent: true,
+    notes
   };
 
   try {
     let download = guideUrl(cleanPayload.campaign === 'campaign-guide' ? 'worksheet' : 'prompts');
     let guideDownload = '';
     let guideTitle = '';
-    if (!['campaign-guide', 'home-newsletter'].includes(cleanPayload.campaign)) {
+    if (guides[cleanPayload.campaign]) {
+      download = guideUrl(cleanPayload.campaign);
+      guideTitle = guides[cleanPayload.campaign].title;
+    } else if (!['campaign-guide', 'home-newsletter'].includes(cleanPayload.campaign)) {
       const guide = await supabaseFetch('contents?select=title,link&type=eq.guide&is_published=eq.true&slug=eq.' + encodeURIComponent(cleanPayload.campaign));
       if (!guide.ok) return res.status(503).json({ ok: false });
       const link = guide.data?.[0]?.link;
@@ -52,12 +68,22 @@ module.exports = async function handler(req, res) {
         return res.status(404).json({ ok: false, error: 'الدليل المطلوب غير متاح حالياً.' });
       }
     }
-    const dbRes = await supabaseFetch('leads', {
+    // Rich insert first (phone/task columns, migration 20261219000000);
+    // until it is applied the legacy insert keeps every value in notes.
+    let dbRes = await supabaseFetch('leads', {
       method: 'POST',
       useSecret: true,
       headers: { Prefer: 'return=representation' },
-      body: cleanPayload
+      body: { ...cleanPayload, phone: hasPhone ? phone : '', task: cleanTask }
     });
+    if (!dbRes.ok) {
+      dbRes = await supabaseFetch('leads', {
+        method: 'POST',
+        useSecret: true,
+        headers: { Prefer: 'return=representation' },
+        body: cleanPayload
+      });
+    }
     if (!dbRes.ok) {
       return res.status(502).json({ ok: false, error: 'تعذّر حفظ البيانات حالياً.' });
     }

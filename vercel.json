@@ -160,6 +160,14 @@
   ],
   "rewrites": [
     {
+      "source": "/guides/10-agents/",
+      "destination": "/guides/10-agents.html"
+    },
+    {
+      "source": "/guides/10-agents",
+      "destination": "/guides/10-agents.html"
+    },
+    {
       "source": "/en",
       "destination": "/en/index.html"
     },
