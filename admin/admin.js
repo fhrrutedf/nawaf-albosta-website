@@ -747,7 +747,7 @@ async function loadCrm() {
 loadCrmBtn.addEventListener('click', loadCrm);
 
 /* Article preview + SEO gate — mirrors lib/content-render.js renderArticleBody
-   (## H2, ### H3, - / 1. lists, **bold**, [text](/internal or https://)) so
+   (## H2, ### H3, - / 1. lists, **bold**, links, ![alt](img), | tables |) so
    what the editor previews is what crawlers and readers get. */
 const coverField = () => {
   const el = form.elements.cover_image;
@@ -762,12 +762,25 @@ const coverField = () => {
 };
 const validImageRef = value => !value || /^https:\/\/[^\s]+$/.test(value) || /^\/assets\/[^\s]+$/.test(value);
 
+/* Mirrors lib/content-render.js (2026-12-20 fix): images need alt + safe
+   src, pipe tables, H3 — preview must equal what readers/crawlers get. */
+const safeHrefPreview = h => /^(?:https:\/\/[^\s"'<>]+|\/(?![\/\s"'<>])[^\s"'<>]*)$/.test(h) && !/&(?:quot|#39|lt|gt);/.test(h);
+const safeImgPreview = h => /^(?:https:\/\/[^\s"'<>]+|\/assets\/[^\s"'<>]+)$/.test(h) && !/&(?:quot|#39|lt|gt);/.test(h);
 function renderInlinePreview(text) {
-  return esc(text)
+  const stash = [];
+  const keep = html => `\u0001${stash.push(html) - 1}\u0002`;
+  const out = esc(text)
+    .replace(/!\[([^\]]*)\]\(([^\s)]+)(?:\s+&quot;([^&]*?)&quot;)?\)/g, (m, alt, src, cap) => {
+      if (!alt.trim() || !safeImgPreview(src)) return m;
+      return keep(`<figure class="article-figure"><img src="${src}" alt="${alt.trim()}" loading="lazy">${cap && cap.trim() ? `<figcaption>${cap.trim()}</figcaption>` : ''}</figure>`);
+    })
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|\/(?![\/\s])[^\s)]*)\)/g, (m, label, href) =>
-      `<a href="${href}"${href.startsWith('https://') ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`);
+    .replace(/\[([^\]]+)\]\(([^\s)]+)\)/g, (m, label, href) =>
+      safeHrefPreview(href) ? `<a href="${href}"${href.startsWith('https://') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>` : m);
+  return out.replace(/\u0001(\d+)\u0002/g, (_, i) => stash[Number(i)]);
 }
+const splitRowPreview = line => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+const isRowPreview = line => /^\s*\|.*\|\s*$/.test(line || '');
 
 function renderBodyPreview(rawBody) {
   const blocks = [];
@@ -775,7 +788,17 @@ function renderBodyPreview(rawBody) {
   let list = null;
   const flushPara = () => { if (para.length) { blocks.push(`<p>${para.map(renderInlinePreview).join('<br>')}</p>`); para = []; } };
   const flushList = () => { if (list) { blocks.push(`<${list.tag}>${list.items.map(i => `<li>${renderInlinePreview(i)}</li>`).join('')}</${list.tag}>`); list = null; } };
-  String(rawBody || '').split(/\r?\n/).forEach(line => {
+  const lines = String(rawBody || '').split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (isRowPreview(line) && isRowPreview(lines[i + 1]) && splitRowPreview(lines[i + 1]).every(c => /^:?-{3,}:?$/.test(c)) && isRowPreview(lines[i + 2])) {
+      flushPara(); flushList();
+      const header = splitRowPreview(line); const rows = []; i += 2;
+      while (i < lines.length && isRowPreview(lines[i])) { rows.push(splitRowPreview(lines[i])); i++; }
+      i--;
+      blocks.push(`<div class="article-table-wrap" tabindex="0" role="region" aria-label="جدول بيانات"><table class="article-table"><thead><tr>${header.map(h => `<th scope="col">${renderInlinePreview(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${header.map((_, j) => `<td>${renderInlinePreview(r[j] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
     const h3 = line.match(/^###\s+(.+)$/);
     const h2 = !h3 && line.match(/^##\s+(.+)$/);
     const ul = line.match(/^\s*[-*]\s+(.+)$/);
@@ -789,7 +812,7 @@ function renderBodyPreview(rawBody) {
       list.items.push((ul || ol)[1].trim());
     } else if (!line.trim()) { flushPara(); flushList(); }
     else { flushList(); para.push(line); }
-  });
+  }
   flushPara(); flushList();
   return blocks.join('\n');
 }
@@ -810,6 +833,17 @@ function seoGateWarnings(content) {
     if (!content.faqs || content.faqs.length < 2) warnings.push('الأسئلة الشائعة أقل من سؤالين — لن تُبنى FAQ Schema غنية.');
     if (!/^##\s/m.test(content.body || '')) warnings.push('النص بلا عناوين فرعية ## — لا جدول محتويات وبنية أضعف.');
     if (!/\[[^\]]+\]\(\//.test(content.body || '')) warnings.push('لا روابط داخلية داخل النص — أضف [نص](/blog/...) أو [نص](/companies).');
+    const bodyImgs = [...String(content.body || '').matchAll(/!\[([^\]]*)\]\(([^\s)]+)[^)]*\)/g)];
+    bodyImgs.forEach((m, i) => {
+      if (!m[1].trim()) warnings.push(`صورة المتن ${i + 1} بلا نص بديل (alt) — لن تُعرض حتى يُكتب وصف حقيقي.`);
+      else if (!safeImgPreview(m[2])) warnings.push(`صورة المتن ${i + 1} برابط غير آمن/غير مدعوم (${m[2]}) — استخدم HTTPS أو /assets/.`);
+    });
+    if (/^##\s+(?:الأسئلة الشائعة|أسئلة شائعة)\s*$/m.test(content.body || '') && content.faqs && content.faqs.length)
+      warnings.push('الأسئلة الشائعة مكررة داخل الجسم وفي حقل FAQ — سيُعرض الحقل فقط؛ احذف قسم الجسم.');
+    if (/^##\s+(?:الإجابة المباشرة|الخلاصة)\s*$/m.test(content.body || '') && content.tldr)
+      warnings.push('قسم «الإجابة المباشرة» داخل الجسم يكرر حقل الخلاصة — ستُعرض نسخة واحدة (الأغنى)؛ راجع التداخل.');
+    if (/^\s*بقلم\s+/m.test(content.body || ''))
+      warnings.push('سطر «بقلم» داخل الجسم — القالب يعرضه مع بطاقة الكاتب تلقائياً؛ احذفه من الجسم.');
   }
   return warnings;
 }
