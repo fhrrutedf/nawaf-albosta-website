@@ -83,7 +83,7 @@
         var groupMatch = active === 'الكل' || group.getAttribute('data-group') === active;
         var groupVisible = 0;
         group.querySelectorAll('.svc-card').forEach(function (card) {
-          var hay = norm(card.getAttribute('data-search') || card.textContent);
+          var hay = norm((card.getAttribute('data-search') || '') + ' ' + card.textContent);
           var show = groupMatch && (!q || hay.indexOf(q) !== -1);
           card.hidden = !show;
           if (show) groupVisible++;
@@ -95,7 +95,7 @@
       if (clearBtn) clearBtn.hidden = !(search && search.value);
       if (countEl) {
         countEl.textContent = visible === total
-          ? 'كل الخدمات: ' + total + ' خدمة في خمس مجموعات'
+          ? total + ' خدمة في أربعة محاور'
           : 'عرض ' + visible + ' من ' + total + ' خدمة';
       }
     }

@@ -31,7 +31,7 @@ html body .md-desc{font-size:1.14rem;margin:18px 0;color:var(--md-muted);max-wid
 .md-actions,.md-topics{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:22px 0}
 .md-actions a,.md-topics a{padding:10px 19px;border:1px solid var(--md-line);border-radius:9px;font-weight:750;color:var(--md-ink);text-decoration:none}
 .md-actions a.md-primary,.md-topics a:hover{background:#cc151b;color:white;border-color:transparent}
-html body #page-home .md-hero h1{font-size:1.14rem;line-height:1.65;font-weight:800;margin:0;border-top:1px solid var(--md-line);padding-top:16px;color:var(--md-ink)}
+html body #page-home .md-hero .md-author{font-size:1.14rem;line-height:1.65;font-weight:800;margin:0;border-top:1px solid var(--md-line);padding-top:16px;color:var(--md-ink)}
 html body .md-caption{font-size:.95rem;color:var(--md-muted);margin:2px 0}
 .md-screen{background:#141414;border:1px solid #343434;box-shadow:0 20px 44px #0002;border-radius:22px;padding:clamp(16px,2.2vw,32px);margin:0;color:white}
 .md-screen figcaption,.md-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:white}
