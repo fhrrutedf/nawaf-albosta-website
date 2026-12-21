@@ -144,8 +144,10 @@ test('isolated workshop route, Postgres migrations and provider fixtures', async
     return { status:r.status, body:await r.json() };
   }
   const fixture = { organization_name:'معهد وهمي', contact_name:'موظف اختبار', service_type:'الذكاء الاصطناعي للمعلمين', email:'lead@example.test', consent:true };
+  // The API appends the optional marketing preference to the original notes.
+  const storedNotes = text => text + '\n— تفاصيل إضافية —\nموافقة تسويقية اختيارية: لا';
   async function rows(filter) {
-    return (await db.query('select * from public.workshop_requests where notes=$1',[filter])).rows;
+    return (await db.query('select * from public.workshop_requests where notes=$1',[storedNotes(filter)])).rows;
   }
   await t.test('phone OR email; no default batch/city/country; validation, honeypot, rate-limit', async () => {
     assert.equal((await send({...fixture,contact_name:''})).status,400);
@@ -215,7 +217,8 @@ test('isolated workshop route, Postgres migrations and provider fixtures', async
   });
   await t.test('all provider failures retain request and are logged, no automatic re-send', async () => {
     const before=calls.length; const key=randomUUID();
-    const data={...fixture,service_type:'جلسة استشارية مجانية للشركات',batch_type:'',consent:false,notes:'outage'};
+    const data={...fixture,service_type:'جلسة استشارية مجانية للشركات',batch_type:'',country:'سوريا',consent:true,notes:'outage'};
+    assert.equal((await send({...data,consent:false})).status,400);
     failProvider=true;
     const good=await send(data,key);
     failProvider=false;
@@ -252,7 +255,7 @@ test('isolated workshop route, Postgres migrations and provider fixtures', async
     assert.equal(response.status,200);
     const { rows: [row] }=await db.query('select * from public.workshop_requests where id=$1',[response.body.request_id]);
     assert.equal(row.city,''); assert.equal(row.subject,'استفسار عام'); assert.equal(row.service_type,'تواصل عام');
-    assert.equal(row.notes,'الدولة: مجرد نص من المستخدم');
+    assert.equal(row.notes,storedNotes('الدولة: مجرد نص من المستخدم'));
     const src = await fs.readFile(new URL('../admin/admin.js','file://'+__filename),'utf8');
     const helpers = src.split('— BEGIN */')[1].split('/* CRM field helpers — END */')[0];
     const vm = require('node:vm');

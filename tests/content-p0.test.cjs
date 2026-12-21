@@ -27,12 +27,12 @@ const fallback = require(path.join(root, 'learn/content.json'));
   const { html, toc } = renderArticleBody(body);
   assert.match(html, /<strong>عريض<\/strong>/);
   assert.match(html, /<a href="\/blog\/ai-lesson-plan">داخلي<\/a>/);
-  assert.match(html, /<a href="https:\/\/example\.com\/x" target="_blank" rel="noopener">خارجي<\/a>/);
+  assert.match(html, /<a href="https:\/\/example\.com\/x" target="_blank" rel="noopener noreferrer">خارجي<\/a>/);
   assert.match(html, /<h2 id="sec-1">عنوان فرعي<\/h2>/);
-  assert.match(html, /<h3>عنوان أصغر<\/h3>/);
+  assert.match(html, /<h3 id="sec-1-1">عنوان أصغر<\/h3>/);
   assert.match(html, /<ul><li>بند أول<\/li><li>بند ثانٍ مع <a href="\/companies">رابط<\/a><\/li><\/ul>/);
   assert.match(html, /<ol><li>خطوة أولى<\/li><li>خطوة ثانية<\/li><\/ol>/);
-  assert.deepStrictEqual(toc, [{ id: 'sec-1', heading: 'عنوان فرعي' }]);
+  assert.deepStrictEqual(toc, [{ id: 'sec-1', heading: 'عنوان فرعي', level: 2 }, { id: 'sec-1-1', heading: 'عنوان أصغر', level: 3 }]);
 }
 
 // --- renderArticleBody: safety + backward compatibility ---

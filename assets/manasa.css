@@ -126,3 +126,10 @@ html body main :is(.md-lesson,.md-voices) blockquote{margin:20px 0;padding:18px 
 .md-lesson details{padding:12px 0;border-bottom:1px solid var(--md-line)}
 .md-lesson summary{cursor:pointer;font-weight:750}
 html body main :is(.md-lesson,.md-voices) a{color:var(--md-link);text-decoration:underline;text-underline-offset:4px}
+html[data-theme=dark] body main :is(.dp-byline b,.dp-note,.dp-en>.dp-lead){color:var(--md-muted)!important}
+html[data-theme=dark] body main :is(a[rel=author],.tldr-box>b,.co-card>a,.consent a){color:var(--md-link)!important}
+html:not([data-theme=dark]) body main .academy-intro .kicker{background:var(--md-soft)!important;color:var(--md-link)!important}
+html body main .not-sell.ind-sec{background:#202020!important}
+html body main .not-sell.ind-sec :is(h2,p,b,li){color:#fff!important}
+#saleStage{display:block;width:100%;min-height:48px;border:1px solid var(--md-line);border-radius:8px;padding-inline:12px}
+html body main .consent a{text-decoration:underline!important;text-underline-offset:3px}
