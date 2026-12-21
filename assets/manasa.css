@@ -180,3 +180,16 @@ html body main .dc-topic[aria-pressed=true] {
 html[data-theme=dark] body main .dc-compare :is(th,td) {
   color:var(--md-ink)!important;background:var(--md-tone)!important;
 }
+
+/* CMS article body: images, tables, H3, lists, links */
+.article-figure{margin:24px 0;text-align:center}
+.article-figure img{max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line,#e5e5e5)}
+.article-figure figcaption{margin-top:8px;font-size:13px;color:var(--muted,#666)}
+.article-table-wrap{overflow-x:auto;margin:24px 0;border:1px solid var(--line,#e5e5e5);border-radius:14px}
+.article-table{width:100%;border-collapse:collapse;font-size:15px}
+.article-table th,.article-table td{padding:10px 14px;border-bottom:1px solid var(--line,#e5e5e5);text-align:start}
+.article-table thead th{background:var(--surface,#fafafa);font-weight:800}
+main article h3{margin:28px 0 10px;font-size:1.25rem}
+main article ul,main article ol{margin:12px 0;padding-inline-start:24px}
+main article li{margin:6px 0}
+main article a{color:var(--red,#E31E24);text-decoration:underline;text-underline-offset:3px}
