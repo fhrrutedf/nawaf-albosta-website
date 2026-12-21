@@ -13,8 +13,8 @@ const { INDEXNOW_KEY, notifyIndexNow } = require('../lib/indexnow');
 const entries = JSON.parse(read('learn/content.json'));
 const articles = entries.filter(e => e.type === 'article');
 
-test('all 7 articles have a cover wired to cover_image + og_image', () => {
-  assert.equal(articles.length, 7);
+test('all 8 articles have a cover wired to cover_image + og_image', () => {
+  assert.equal(articles.length, 8);
   const covers = require('../lib/article-covers');
   for (const a of articles) {
     assert.match(a.cover_image, /^https:\/\/www\.manasadigital\.com\/assets\/article-cover-[a-z0-9-]+\.png$/, a.slug);
@@ -50,7 +50,7 @@ test('all 7 articles have a cover wired to cover_image + og_image', () => {
   assert.ok(html.includes('width="1200" height="630"'), 'cover intrinsic size');
 });
 
-test('EN fields for all 7 articles; EN page renders with hreflang both ways', () => {
+test('EN fields for all 8 articles; EN page renders with hreflang both ways', () => {
   for (const a of articles) {
     const en = a.en_data;
     for (const k of ['title', 'description', 'body', 'meta_title', 'meta_description'])
@@ -59,7 +59,7 @@ test('EN fields for all 7 articles; EN page renders with hreflang both ways', ()
     assert.ok(!/[؀-ۿ]/.test(en.title), a.slug + ' en title is English');
   }
   const enItems = withPaths(entries, 'en');
-  assert.equal(enItems.length, 7, 'all 7 translated entries listed in EN');
+  assert.equal(enItems.length, 8, 'all 8 translated entries listed in EN');
   const enItem = enItems.find(e => e.slug === 'ai-automation-where-to-start');
   const enHtml = detail(enItem, 'en', enItems);
   assert.ok(enHtml.includes('<html lang="en"'), 'en html lang');
@@ -105,7 +105,7 @@ test('IndexNow key file at root + best-effort notify on publish', async () => {
 test('RSS feed: dynamic items, discovery link, route', () => {
   const feed = renderRssFeed(entries);
   assert.ok(feed.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
-  assert.equal((feed.match(/<item>/g) || []).length, 7);
+  assert.equal((feed.match(/<item>/g) || []).length, 8);
   for (const a of articles) {
     assert.ok(feed.includes(`<link>https://www.manasadigital.com/blog/${a.slug}</link>`), a.slug);
     assert.ok(feed.includes('<pubDate>'), 'pubDate present');

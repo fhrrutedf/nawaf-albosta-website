@@ -1,6 +1,5 @@
 /* Manasa redo 2026-12-21 — طبقة تحسين فوق الأساس، هوية ثابتة */
 :root{--redo-red:#E31E24;--redo-ink:#141414;--redo-pink:#FFF0F2}
-html,body{overflow-x:clip}
 img{max-width:100%}
 /* CTA رئيسي واحد ممتلئ بالأحمر في الهيرو (+ زر إرسال النموذج)؛ الباقي إطار فقط */
 section .btn-red,footer .btn-red{background:#fff!important;color:var(--redo-ink)!important;border:2px solid var(--redo-ink)!important;box-shadow:none!important}

@@ -9,7 +9,6 @@
   --dp-btn-radius:12px;--dp-card-radius:16px;--dp-touch:48px;
 }
 html{scroll-padding-top:84px}
-body{overflow-x:clip}
 img{max-width:100%;height:auto}
 .stat b,.hero-proof b{font-variant-numeric:tabular-nums}
 /* تخطي للمحتوى (accessibility) */

@@ -47,9 +47,9 @@ const fallback = require(path.join(root, 'learn/content.json'));
   assert.strictEqual(legacy.html, '<p>فقرة أولى<br>سطر ثانٍ</p>\n<h2 id="sec-1">قسم</h2>\n<p>نص القسم</p>');
 }
 
-// --- Fallback bundle: synced with the 7 live articles ---
+// --- Fallback bundle: synced with the 8 live articles ---
 {
-  assert.strictEqual(fallback.length, 7, 'fallback must hold the 7 live entries');
+  assert.strictEqual(fallback.length, 8, 'fallback must hold the 8 live entries');
   const slugs = fallback.map(e => e.slug);
   for (const slug of ['ai-automation-where-to-start', 'ai-team-training-program', 'ai-lesson-plan',
     'ai-lesson-prep-workflow', 'ai-printable-exams', 'ai-teacher-common-mistakes', 'ai-lesson-slides']) {
@@ -102,7 +102,7 @@ async function outageTest() {
   const sitemap = await call({ kind: 'sitemap' });
   assert.strictEqual(sitemap.statusCode, 200, 'sitemap must not 503 on Supabase outage');
   for (const e of fallback) assert.ok(sitemap.body.includes(`/blog/${e.slug}`), `sitemap missing ${e.slug}`);
-  assert.strictEqual((sitemap.body.match(/<url>/g) || []).length, 25 + 7 + 1, 'sitemap = 25 static + 7 AR + 1 EN');
+  assert.strictEqual((sitemap.body.match(/<url>/g) || []).length, 30 + 8 + 8, 'sitemap = 30 static + 8 AR + 8 EN');
 
   const llms = await call({ kind: 'llms' });
   assert.strictEqual(llms.statusCode, 200, 'llms.txt must not 503 on Supabase outage');
@@ -111,7 +111,7 @@ async function outageTest() {
   const json = await call({ kind: 'json' });
   assert.strictEqual(json.statusCode, 200);
   assert.strictEqual(json.body.source, 'fallback');
-  assert.strictEqual(json.body.entries.length, 7);
+  assert.strictEqual(json.body.entries.length, 8);
 
   const missing = await call({ kind: 'detail', slug: 'no-such-article' });
   assert.strictEqual(missing.statusCode, 404, 'unknown slug stays 404, not masked by fallback');

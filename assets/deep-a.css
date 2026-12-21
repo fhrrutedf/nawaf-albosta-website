@@ -2,7 +2,7 @@
    Scope: index.html, industries/real-estate.html, industries/ecommerce.html
    Brand: #E31E24 / #141414 / #FFF0F2 · RTL-first · no fixed widths */
 .da{--da-red:#E31E24;--da-ink:#141414;--da-soft:#FFF0F2;--da-line:#EFD9DD;--da-muted:#5C5053;
-  direction:rtl;overflow-x:clip;box-sizing:border-box}
+  direction:rtl;box-sizing:border-box}
 .da *, .da *::before, .da *::after{box-sizing:border-box}
 .da img,.da svg{max-width:100%}
 .da-sec{padding:64px 0}

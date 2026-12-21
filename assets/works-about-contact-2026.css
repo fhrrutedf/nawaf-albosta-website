@@ -9,7 +9,6 @@
   --color-focus:#B51823; --radius:12px; --touch:44px;
 }
 html{scroll-behavior:smooth}
-body{overflow-x:hidden}
 img{max-width:100%;height:auto}
 /* لمس 44px لكل تفاعلي */
 a.btn,button,.tabs button,.dc-dist-row,nav a,.dc-card-foot a{min-height:var(--touch)}

@@ -5,7 +5,6 @@
    (white on #E31E24 = 4.69:1). Text on #FFF0F2 is always --ink. */
 :root{--ss-red:#E31E24;--ss-ink:#141414;--ss-soft:#FFF0F2}
 html{scroll-behavior:smooth}
-body{overflow-x:hidden}
 ::selection{background:var(--ss-red);color:#fff}
 
 /* ---- accessibility baseline ---- */
