@@ -26,6 +26,8 @@
 .consent input{width:auto;margin-top:5px}
 </style>
 <script src="/assets/site-prefs.js" defer></script>
+<link rel="stylesheet" href="/assets/redesign-2026.css">
+<link rel="stylesheet" href="/assets/deep-b.css"><script src="/assets/deep-b.js" defer></script>
 </head><body>
 <header class="site-header unified-header"><div class="wrap site-header-inner">
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ن</span><span class="brand-text"><b>نواف البوسطة</b><span>Manasa Digital — حلول ذكاء اصطناعي وأتمتة وتدريب فرق</span></span></a>
@@ -49,7 +51,46 @@
 <section class="ind-sec" id="demo"><h2>نموذج توضيحي (بيانات وهمية)</h2>
 <p>اختر مثالاً لترى التصنيف والإسناد. أمثلة توضيحية، وليست نتائج عملاء.</p>
 <button type="button" class="btn btn-ghost demo-btn" data-out="استفسار عام ← رد معتمد + أسئلة قصيرة قبل الإسناد">استفسار سعر دون تفاصيل</button><button type="button" class="btn btn-ghost demo-btn" data-out="طلب جملة ← إسناد لمسؤول الجملة مع ملخص الكميات">طلب جملة لمقهى</button><button type="button" class="btn btn-ghost demo-btn" data-out="شكوى ← إحالة بشرية فورية برقم مرجعي">شكوى استبدال منتج</button><p id="demo-out" role="status" aria-live="polite"></p></section>
-<section class="ind-sec"><h2>الأسئلة الشائعة</h2><p><strong>1. هل يرد الذكاء الاصطناعي بدل فريقنا بالكامل؟</strong></p><p>لا. النظام يفرز ويلخّص ويُسند، والردود المعتمدة محدودة بالأسئلة المتكررة، والمحادثات الحساسة بيد فريقك.</p><p><strong>2. عندنا واتساب أعمال/تطبيق جاهز، ما الفرق؟</strong></p><p>الردود الترحيبية والسلة المتروكة وإشعارات الشحن موجودة في المنصات والتطبيقات الجاهزة ولا نبيعها. قيمتنا فرز طلبات نشاطك الخاصة وإسنادها وتدريب فريقك وقياس الأثر.</p><p><strong>3. هل نحتاج تغيير رقمنا أو أنظمتنا؟</strong></p><p>لا بالضرورة؛ نبدأ من قنواتك وأنظمتك الحالية ونحدد ما يمكن ربطه قبل اقتراح أي تغيير.</p><p><strong>4. كيف نقيس النجاح؟</strong></p><p>مؤشرات متفق عليها قبل التنفيذ: زمن أول رد، دقة التصنيف والإسناد، اكتمال البيانات، والطلبات المتأخرة.</p><p><strong>5. هل يشمل العمل تدريب الفريق؟</strong></p><p>نعم، التدريب جزء أساسي حتى يشغّل فريقك النظام ويراجع مخرجاته ويحدّث قوالبه.</p></section>
+<section class="ind-sec db-reveal"><div class="db-sec-head"><h2>لوحة الفرز والإسناد — كما سيراها فريقك</h2>
+<p>تصور لشكل اللوحة اليومية: أنواع الطلبات، أولوياتها، ومسؤول كل محادثة.</p></div>
+<span class="db-disclaimer">لوحة توضيحية — كل الأرقام والأسماء وهمية للعرض فقط، وليست نتائج عملاء</span>
+<div class="db-panel" data-db-tabs>
+<div class="db-panel-bar"><span class="db-dots" aria-hidden="true"><i></i><i></i><i></i></span>لوحة محادثات واتساب<small>بيانات وهمية</small></div>
+<div class="db-tabs" role="tablist" aria-label="أقسام اللوحة التوضيحية">
+<button type="button" class="db-tab" role="tab" aria-selected="true" aria-controls="db-wa-tab1" id="db-wa-t1">نظرة اليوم</button>
+<button type="button" class="db-tab" role="tab" aria-selected="false" aria-controls="db-wa-tab2" id="db-wa-t2">السجل الموحد</button>
+<button type="button" class="db-tab" role="tab" aria-selected="false" aria-controls="db-wa-tab3" id="db-wa-t3">المؤشرات</button>
+</div>
+<div class="db-tabpanel" role="tabpanel" id="db-wa-tab1" aria-labelledby="db-wa-t1">
+<div class="db-kpis">
+<div class="db-kpi"><b data-db-count-to="124">0</b><span>محادثة واردة اليوم</span></div>
+<div class="db-kpi"><b data-db-count-to="3" data-db-suffix=" د">0</b><span>متوسط زمن أول رد</span></div>
+<div class="db-kpi"><b data-db-count-to="86" data-db-suffix="٪">0</b><span>صُنفت وأُسندت تلقائياً</span></div>
+<div class="db-kpi"><b data-db-count-to="5">0</b><span>طلبات متأخرة عن متابعتها</span><span class="db-delta">تحتاج تدخلاً اليوم</span></div>
+</div>
+<div class="db-bars" aria-label="توزيع أنواع الطلبات (توضيحي)">
+<div class="db-bar"><span>استفسارات عامة</span><span class="db-track"><i data-w="38"></i></span><output>38٪</output></div>
+<div class="db-bar"><span>طلبات شراء وجملة</span><span class="db-track"><i data-w="27"></i></span><output>27٪</output></div>
+<div class="db-bar"><span>صيانة وحجوزات</span><span class="db-track"><i data-w="19"></i></span><output>19٪</output></div>
+<div class="db-bar"><span>استبدال وشكاوى</span><span class="db-track"><i data-w="16"></i></span><output>16٪</output></div>
+</div></div>
+<div class="db-tabpanel" role="tabpanel" id="db-wa-tab2" aria-labelledby="db-wa-t2" hidden>
+<div class="db-rows">
+<div class="db-row"><b>طلب جملة — مقهى</b><span class="db-row-sub">ملخص: كميات شهرية، يحتاج عرض سعر</span><span class="db-row-end"><span class="db-pill">مسؤول الجملة</span><span class="db-pill db-warn">بانتظار الرد</span></span></div>
+<div class="db-row"><b>شكوى استبدال منتج</b><span class="db-row-sub">رقم مرجعي، إحالة بشرية فورية</span><span class="db-row-end"><span class="db-pill db-ink">أولوية عالية</span><span class="db-pill">خدمة العملاء</span></span></div>
+<div class="db-row"><b>طلب صيانة — مستأجر</b><span class="db-row-sub">مصنف حسب الاستعجال، حالة ظاهرة للعميل</span><span class="db-row-end"><span class="db-pill db-ok">تم الإسناد</span></span></div>
+<div class="db-row"><b>استفسار سعر دون تفاصيل</b><span class="db-row-sub">رد معتمد + أسئلة قصيرة قبل الإسناد</span><span class="db-row-end"><span class="db-pill db-ok">رد معتمد</span></span></div>
+</div></div>
+<div class="db-tabpanel" role="tabpanel" id="db-wa-tab3" aria-labelledby="db-wa-t3" hidden>
+<div class="db-bars" aria-label="مؤشرات قياس توضيحية">
+<div class="db-bar"><span>دقة التصنيف والإسناد</span><span class="db-track"><i data-w="92"></i></span><output>92٪</output></div>
+<div class="db-bar"><span>اكتمال البيانات قبل الإسناد</span><span class="db-track"><i data-w="84"></i></span><output>84٪</output></div>
+<div class="db-bar"><span>الرد ضمن الوقت المستهدف</span><span class="db-track"><i data-w="88"></i></span><output>88٪</output></div>
+</div>
+<p class="db-note">المؤشرات الحقيقية تُتفق عليها قبل التنفيذ وتُقارن قبل التطبيق وبعده من بيانات شركتك.</p>
+</div>
+</div></section>
+<section class="ind-sec db-reveal"><div class="db-sec-head"><h2>خطوات التنفيذ بصرياً</h2><p>المسار نفسه الموصوف أعلاه، مرتباً كخطوات متتابعة من التشخيص إلى القياس.</p></div><ol class="db-steps"><li class="db-step"><span class="db-step-num">1</span><div><h3>تشخيص المحادثات</h3><p>مراجعة عينة من محادثاتك الحالية وتصنيف أنواع الطلبات وتكرارها.</p></div></li><li class="db-step"><span class="db-step-num">2</span><div><h3>تصميم الفرز والقوالب</h3><p>قواعد التصنيف والإسناد وقوالب الرد المعتمدة وحدود الإحالة البشرية.</p></div></li><li class="db-step"><span class="db-step-num">3</span><div><h3>البناء والربط</h3><p>تنفيذ النظام وربطه بقنواتك وأنظمتك الحالية بحسب المتاح تقنياً.</p></div></li><li class="db-step"><span class="db-step-num">4</span><div><h3>تدريب الفريق</h3><p>تدريب عملي على التشغيل والمراجعة وتحديث القوالب.</p></div></li><li class="db-step"><span class="db-step-num">5</span><div><h3>القياس والتحسين</h3><p>متابعة المؤشرات المتفق عليها ومراجعة التصنيفات الخاطئة وتحسينها.</p></div></li></ol></section><section class="ind-sec db-reveal"><div class="db-sec-head"><h2>مخرجات تستلمها</h2><p>ما يبقى بيد شركتك بعد التسليم، لا وعوداً عامة.</p></div><div class="db-outs"><div class="db-out"><span class="db-out-ic" aria-hidden="true">✓</span><b>نظام فرز وإسناد</b><span>يعمل على قنواتك الحالية دون تغيير رقمك بالضرورة.</span></div><div class="db-out"><span class="db-out-ic" aria-hidden="true">✓</span><b>قوالب رد معتمدة</b><span>بحدود إحالة بشرية موثقة للحالات الحساسة.</span></div><div class="db-out"><span class="db-out-ic" aria-hidden="true">✓</span><b>سجل طلبات موحد</b><span>حالة كل طلب ومسؤوله وخطوته التالية في مكان واحد.</span></div><div class="db-out"><span class="db-out-ic" aria-hidden="true">✓</span><b>فريق مدرّب</b><span>يشغّل النظام ويراجع مخرجاته ويحدّث قوالبه.</span></div><div class="db-out"><span class="db-out-ic" aria-hidden="true">✓</span><b>تقرير مؤشرات</b><span>قبل/بعد بالمقاييس المتفق عليها قبل التنفيذ.</span></div></div></section><section class="ind-sec"><h2>الأسئلة الشائعة</h2><p><strong>1. هل يرد الذكاء الاصطناعي بدل فريقنا بالكامل؟</strong></p><p>لا. النظام يفرز ويلخّص ويُسند، والردود المعتمدة محدودة بالأسئلة المتكررة، والمحادثات الحساسة بيد فريقك.</p><p><strong>2. عندنا واتساب أعمال/تطبيق جاهز، ما الفرق؟</strong></p><p>الردود الترحيبية والسلة المتروكة وإشعارات الشحن موجودة في المنصات والتطبيقات الجاهزة ولا نبيعها. قيمتنا فرز طلبات نشاطك الخاصة وإسنادها وتدريب فريقك وقياس الأثر.</p><p><strong>3. هل نحتاج تغيير رقمنا أو أنظمتنا؟</strong></p><p>لا بالضرورة؛ نبدأ من قنواتك وأنظمتك الحالية ونحدد ما يمكن ربطه قبل اقتراح أي تغيير.</p><p><strong>4. كيف نقيس النجاح؟</strong></p><p>مؤشرات متفق عليها قبل التنفيذ: زمن أول رد، دقة التصنيف والإسناد، اكتمال البيانات، والطلبات المتأخرة.</p><p><strong>5. هل يشمل العمل تدريب الفريق؟</strong></p><p>نعم، التدريب جزء أساسي حتى يشغّل فريقك النظام ويراجع مخرجاته ويحدّث قوالبه.</p></section>
 <section class="ind-sec"><h2>حلول قطاعية مرتبطة</h2><ul><li><a href="/industries/real-estate">حلول القطاع العقاري</a></li><li><a href="/industries/ecommerce">حلول التجارة الإلكترونية</a></li><li><a href="/services/lead-qualification-sales">تأهيل العملاء والمبيعات</a></li><li><a href="/companies">بوابة حلول الشركات</a></li><li><a href="/about">عن نواف البوسطة</a></li></ul></section>
 <section class="ind-sec" id="request"><h2>طلب حل مخصص</h2>
 <form class="req-form" id="industry-form" novalidate>

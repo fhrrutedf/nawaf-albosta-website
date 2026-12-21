@@ -412,6 +412,14 @@
       "destination": "/industries/ecommerce.html"
     },
     {
+      "source": "/services",
+      "destination": "/services/index.html"
+    },
+    {
+      "source": "/services/",
+      "destination": "/services/index.html"
+    },
+    {
       "source": "/services/whatsapp-customer-service",
       "destination": "/services/whatsapp-customer-service.html"
     },

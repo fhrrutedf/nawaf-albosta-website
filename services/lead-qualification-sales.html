@@ -26,6 +26,8 @@
 .consent input{width:auto;margin-top:5px}
 </style>
 <script src="/assets/site-prefs.js" defer></script>
+<link rel="stylesheet" href="/assets/redesign-2026.css">
+<link rel="stylesheet" href="/assets/deep-b.css"><script src="/assets/deep-b.js" defer></script>
 </head><body>
 <header class="site-header unified-header"><div class="wrap site-header-inner">
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ن</span><span class="brand-text"><b>نواف البوسطة</b><span>Manasa Digital — حلول ذكاء اصطناعي وأتمتة وتدريب فرق</span></span></a>
@@ -49,7 +51,46 @@
 <section class="ind-sec" id="demo"><h2>نموذج توضيحي (بيانات وهمية)</h2>
 <p>اختر مثالاً لترى التصنيف والإسناد. أمثلة توضيحية، وليست نتائج عملاء.</p>
 <button type="button" class="btn btn-ghost demo-btn" data-out="أولوية عالية ← ملخص مكتمل للمستشار وحجز معاينة">طلب شراء شقة — ميزانية وتمويل جاهزان</button><button type="button" class="btn btn-ghost demo-btn" data-out="يحتاج تأهيلاً ← أسئلة قصيرة قبل الإسناد">استفسار عام عن الأسعار</button><button type="button" class="btn btn-ghost demo-btn" data-out="جملة متكررة ← مسؤول الجملة ومتابعة دورية">طلب توريد شهري لمطعم</button><p id="demo-out" role="status" aria-live="polite"></p></section>
-<section class="ind-sec"><h2>الأسئلة الشائعة</h2><p><strong>1. هل يزعج التأهيل العميل بأسئلة كثيرة؟</strong></p><p>الأسئلة قصيرة ومرتبة وتتوقف عند اكتمال البيانات اللازمة للمختص؛ الهدف تقليل ذهاب وإياب لاحق لا زيادته.</p><p><strong>2. هل يبيع النظام بدل فريقنا؟</strong></p><p>لا. النظام يؤهّل ويرتّب ويتابع، والإقناع والتفاوض والإغلاق بيد فريق المبيعات.</p><p><strong>3. ما الأنظمة المطلوبة؟</strong></p><p>نبدأ من قنواتك الحالية: نماذج موقع، واتساب، CRM إن وجد أو جدول متابعة منظم، وتنبيهات للفريق.</p><p><strong>4. كيف نقيس النجاح؟</strong></p><p>اكتمال البيانات، نسبة التأهيل، التحويل للحجز أو الطلب، والمتابعة في موعدها — قبل التنفيذ وبعده.</p><p><strong>5. هل يشمل العمل تدريب الفريق؟</strong></p><p>نعم، تدريب عملي على أسئلة التأهيل والملخصات والأولويات والمتابعة.</p></section>
+<section class="ind-sec db-reveal"><div class="db-sec-head"><h2>لوحة الفرص المؤهلة — كما سيراها فريق المبيعات</h2>
+<p>تصور لشكل المتابعة اليومية: أين تقف كل فرصة، وما أولويتها، وما خطوتها التالية.</p></div>
+<span class="db-disclaimer">لوحة توضيحية — كل الأرقام والأسماء وهمية للعرض فقط، وليست نتائج عملاء</span>
+<div class="db-panel" data-db-tabs>
+<div class="db-panel-bar"><span class="db-dots" aria-hidden="true"><i></i><i></i><i></i></span>لوحة تأهيل العملاء والفرص<small>بيانات وهمية</small></div>
+<div class="db-tabs" role="tablist" aria-label="أقسام اللوحة التوضيحية">
+<button type="button" class="db-tab" role="tab" aria-selected="true" aria-controls="db-lead-tab1" id="db-lead-t1">قمع التأهيل</button>
+<button type="button" class="db-tab" role="tab" aria-selected="false" aria-controls="db-lead-tab2" id="db-lead-t2">قائمة الفرص</button>
+<button type="button" class="db-tab" role="tab" aria-selected="false" aria-controls="db-lead-tab3" id="db-lead-t3">المؤشرات</button>
+</div>
+<div class="db-tabpanel" role="tabpanel" id="db-lead-tab1" aria-labelledby="db-lead-t1">
+<div class="db-kpis">
+<div class="db-kpi"><b data-db-count-to="210">0</b><span>استفساراً هذا الأسبوع</span></div>
+<div class="db-kpi"><b data-db-count-to="64" data-db-suffix="٪">0</b><span>اكتملت بياناتها</span></div>
+<div class="db-kpi"><b data-db-count-to="41">0</b><span>فرصة مؤهلة للمختص</span></div>
+<div class="db-kpi"><b data-db-count-to="7">0</b><span>متابعات متأخرة</span><span class="db-delta">تنبيه للمسؤول</span></div>
+</div>
+<div class="db-funnel" aria-label="قمع تأهيل توضيحي">
+<div class="db-funnel-step"><div class="db-funnel-box"><span>استفسارات واردة</span><span>210</span></div></div>
+<div class="db-funnel-step"><div class="db-funnel-box"><span>بيانات مكتملة</span><span>134</span></div></div>
+<div class="db-funnel-step"><div class="db-funnel-box"><span>مؤهلة وأُسندت للمختص</span><span>86</span></div></div>
+<div class="db-funnel-step"><div class="db-funnel-box"><span>حجز / طلب / اجتماع</span><span>41</span></div></div>
+</div></div>
+<div class="db-tabpanel" role="tabpanel" id="db-lead-tab2" aria-labelledby="db-lead-t2" hidden>
+<div class="db-rows">
+<div class="db-row"><b>طلب شراء شقة</b><span class="db-row-sub">ميزانية وتمويل جاهزان — ملخص مكتمل للمستشار</span><span class="db-row-end"><span class="db-pill db-ink">أولوية عالية</span><span class="db-pill db-ok">حجز معاينة</span></span></div>
+<div class="db-row"><b>طلب توريد شهري — مطعم</b><span class="db-row-sub">جملة متكررة، متابعة دورية</span><span class="db-row-end"><span class="db-pill">مسؤول الجملة</span><span class="db-pill db-ok">قيد المتابعة</span></span></div>
+<div class="db-row"><b>استفسار عام عن الأسعار</b><span class="db-row-sub">بيانات ناقصة — أسئلة قصيرة قبل الإسناد</span><span class="db-row-end"><span class="db-pill db-warn">يحتاج تأهيلاً</span></span></div>
+<div class="db-row"><b>فرصة بلا رد منذ يومين</b><span class="db-row-sub">تنبيه للمسؤول وتذكير بالخطوة التالية</span><span class="db-row-end"><span class="db-pill db-warn">متابعة متأخرة</span></span></div>
+</div></div>
+<div class="db-tabpanel" role="tabpanel" id="db-lead-tab3" aria-labelledby="db-lead-t3" hidden>
+<div class="db-bars" aria-label="مؤشرات قياس توضيحية">
+<div class="db-bar"><span>اكتمال بيانات الطلب</span><span class="db-track"><i data-w="84"></i></span><output>84٪</output></div>
+<div class="db-bar"><span>المتابعة في موعدها</span><span class="db-track"><i data-w="90"></i></span><output>90٪</output></div>
+<div class="db-bar"><span>تحويل الاستفسار لحجز/طلب</span><span class="db-track"><i data-w="46"></i></span><output>46٪</output></div>
+</div>
+<p class="db-note">المؤشرات الحقيقية تُتفق عليها قبل التنفيذ وتُقارن قبل التطبيق وبعده من بيانات شركتك.</p>
+</div>
+</div></section>
+<section class="ind-sec db-reveal"><div class="db-sec-head"><h2>خطوات التنفيذ بصرياً</h2><p>المسار نفسه الموصوف أعلاه، مرتباً كخطوات متتابعة من التشخيص إلى القياس.</p></div><ol class="db-steps"><li class="db-step"><span class="db-step-num">1</span><div><h3>تشخيص مسار البيع</h3><p>فهم قنوات الاستقبال ومراحل الفرصة من أول تواصل حتى الإغلاق.</p></div></li><li class="db-step"><span class="db-step-num">2</span><div><h3>تصميم التأهيل</h3><p>أسئلة قصيرة مرتبة ومعايير أولوية بحسب الجاهزية، دون إزعاج العميل.</p></div></li><li class="db-step"><span class="db-step-num">3</span><div><h3>البناء والربط</h3><p>تنفيذ النظام وربطه بنماذج موقعك وواتساب وCRM أو جدول متابعة منظم.</p></div></li><li class="db-step"><span class="db-step-num">4</span><div><h3>تدريب الفريق</h3><p>تدريب عملي على استخدام الملخصات والأولويات ومتابعة الفرص.</p></div></li><li class="db-step"><span class="db-step-num">5</span><div><h3>القياس والتحسين</h3><p>متابعة التحويل بين المراحل ومراجعة معايير التأهيل بحسب الحالات الفعلية.</p></div></li></ol></section><section class="ind-sec db-reveal"><div class="db-sec-head"><h2>مخرجات تستلمها</h2><p>ما يبقى بيد شركتك بعد التسليم، لا وعوداً عامة.</p></div><div class="db-outs"><div class="db-out"><span class="db-out-ic" aria-hidden="true">✓</span><b>نظام تأهيل مصمم لنشاطك</b><span>أسئلة ومعايير أولوية بحسب منتجك وعميلك.</span></div><div class="db-out"><span class="db-out-ic" aria-hidden="true">✓</span><b>ملخص طلب مكتمل</b><span>وتصنيف أولوية لكل عميل قبل وصوله للمختص.</span></div><div class="db-out"><span class="db-out-ic" aria-hidden="true">✓</span><b>قائمة فرص محدثة</b><span>بمراحلها وبياناتها الناقصة وخطواتها التالية.</span></div><div class="db-out"><span class="db-out-ic" aria-hidden="true">✓</span><b>قوالب موحدة للفريق</b><span>أسئلة ومتابعات بصياغة واحدة معتمدة.</span></div><div class="db-out"><span class="db-out-ic" aria-hidden="true">✓</span><b>تقرير مؤشرات</b><span>قبل/بعد بالمقاييس المتفق عليها قبل التنفيذ.</span></div></div></section><section class="ind-sec"><h2>الأسئلة الشائعة</h2><p><strong>1. هل يزعج التأهيل العميل بأسئلة كثيرة؟</strong></p><p>الأسئلة قصيرة ومرتبة وتتوقف عند اكتمال البيانات اللازمة للمختص؛ الهدف تقليل ذهاب وإياب لاحق لا زيادته.</p><p><strong>2. هل يبيع النظام بدل فريقنا؟</strong></p><p>لا. النظام يؤهّل ويرتّب ويتابع، والإقناع والتفاوض والإغلاق بيد فريق المبيعات.</p><p><strong>3. ما الأنظمة المطلوبة؟</strong></p><p>نبدأ من قنواتك الحالية: نماذج موقع، واتساب، CRM إن وجد أو جدول متابعة منظم، وتنبيهات للفريق.</p><p><strong>4. كيف نقيس النجاح؟</strong></p><p>اكتمال البيانات، نسبة التأهيل، التحويل للحجز أو الطلب، والمتابعة في موعدها — قبل التنفيذ وبعده.</p><p><strong>5. هل يشمل العمل تدريب الفريق؟</strong></p><p>نعم، تدريب عملي على أسئلة التأهيل والملخصات والأولويات والمتابعة.</p></section>
 <section class="ind-sec"><h2>حلول قطاعية مرتبطة</h2><ul><li><a href="/industries/real-estate">حلول القطاع العقاري</a></li><li><a href="/industries/ecommerce">حلول التجارة الإلكترونية</a></li><li><a href="/services/whatsapp-customer-service">أتمتة واتساب وخدمة العملاء</a></li><li><a href="/companies">بوابة حلول الشركات</a></li><li><a href="/about">عن نواف البوسطة</a></li></ul></section>
 <section class="ind-sec" id="request"><h2>طلب حل مخصص</h2>
 <form class="req-form" id="industry-form" novalidate>

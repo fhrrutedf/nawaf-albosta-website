@@ -26,6 +26,8 @@
 .consent input{width:auto;margin-top:5px}
 </style>
 <script src="/assets/site-prefs.js" defer></script>
+<link rel="stylesheet" href="/assets/redesign-2026.css">
+<link rel="stylesheet" href="/assets/deep-a.css">
 </head><body>
 <header class="site-header unified-header"><div class="wrap site-header-inner">
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ن</span><span class="brand-text"><b>نواف البوسطة</b><span>Manasa Digital — حلول ذكاء اصطناعي وأتمتة وتدريب فرق</span></span></a>
@@ -165,6 +167,94 @@
 <section class="ind-sec" id="demo"><h2>نموذج توضيحي: فرز محادثات المتجر (بيانات وهمية)</h2>
 <p>اختر مثالاً لترى كيف يُصنَّف الطلب ويُسند. الأمثلة توضيحية ببيانات وهمية، وليست نتائج عملاء.</p>
 <button type="button" class="btn btn-ghost demo-btn" data-out="طلب جملة وتوريد متكرر ← فريق مبيعات الجملة">مقهى يطلب 20 كيلو بن أسبوعياً</button><button type="button" class="btn btn-ghost demo-btn" data-out="طلب عاجل ← تنسيق تسليم مع المستلم بأولوية">هدية ورد تصل اليوم قبل الساعة 6</button><button type="button" class="btn btn-ghost demo-btn" data-out="استبدال ← خدمة العملاء مع التحقق من سياسة المتجر">عميل يريد استبدال مقاس</button><p id="demo-out" role="status" aria-live="polite"></p></section>
+<section class="ind-sec da" aria-labelledby="da-ec-heading">
+<h2 id="da-ec-heading">كيف يبدو العمل يومياً؟ لوحة فرز ومخطط ونموذج تفاعلي</h2>
+<p>تصور بصري لفرز محادثات المتجر حسب نوع الطلب وإسنادها للمسؤول المناسب. <span class="da-note">كل البيانات التالية وهمية معلنة للتوضيح، وليست نتائج عملاء</span></p>
+
+<div class="da-panel" role="img" aria-label="لوحة فرز محادثات متجر توضيحية ببيانات وهمية">
+  <div class="da-panel-bar"><span class="da-dot"></span><span class="da-dot"></span><span class="da-dot"></span>
+    لوحة فرز محادثات المتجر — تصور توضيحي<span class="da-tag">بيانات وهمية</span></div>
+  <div class="da-panel-body">
+    <div class="da-kpis">
+      <div class="da-kpi"><b>57</b><span>محادثة واردة اليوم (وهمي)</span></div>
+      <div class="da-kpi"><b>44</b><span>فُرزت وأُسندت تلقائياً</span></div>
+      <div class="da-kpi"><b>8</b><span>بانتظار رد العميل</span></div>
+      <div class="da-kpi"><b>5</b><span class="da-up">حالات حساسة بيد الفريق</span></div>
+    </div>
+    <div class="da-board">
+      <div class="da-col da-col-hot"><h4>عاجل / هدايا <span class="da-count">2</span></h4>
+        <div class="da-ticket"><b>هدية تصل اليوم قبل الساعة 6</b><p>تنسيق تسليم مع المستلم بأولوية، دون كشف المفاجأة.</p><span class="da-chip da-chip-red">أولوية قصوى</span></div>
+        <div class="da-ticket"><b>تعديل عنوان طلب قيد التجهيز</b><p>أُسند لفريق العمليات مع رقم الطلب وملخص التعديل.</p><span class="da-chip da-chip-line">عمليات</span></div>
+      </div>
+      <div class="da-col"><h4>جملة وتوريد متكرر <span class="da-count">2</span></h4>
+        <div class="da-ticket"><b>مقهى يطلب كمية أسبوعية ثابتة</b><p>سجل توريد متكرر وتذكير قبل موعد الطلب المعتاد.</p><span class="da-chip da-chip-ink">مبيعات الجملة</span><div class="da-bar"><i style="width:82%"></i></div></div>
+        <div class="da-ticket"><b>استفسار أسعار جملة جديد</b><p>أُهلت الكمية والمدينة قبل الإسناد لمسؤول الجملة.</p><span class="da-chip da-chip-line">مؤهل</span></div>
+      </div>
+      <div class="da-col"><h4>خدمة عملاء <span class="da-count">2</span></h4>
+        <div class="da-ticket"><b>استبدال مقاس</b><p>تحقق من سياسة المتجر ثم إسناد مع ملخص الحالة.</p><span class="da-chip da-chip-line">استبدال</span></div>
+        <div class="da-ticket"><b>شكوى تأخر شحنة</b><p>حالة حساسة — أُحيلت لمسؤول بشري مع سجل المحادثة.</p><span class="da-chip da-chip-red">إحالة بشرية</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3 class="da-mt">مخطط سير العمل: من المحادثة إلى الإغلاق</h3>
+<div class="da-flow" aria-label="مخطط سير عمل فرز محادثات المتجر">
+  <div class="da-node"><div class="da-ico">1</div><b>محادثة واردة</b><p>واتساب أو قنوات المتجر — كل طلب في سجل واحد.</p></div>
+  <span class="da-arrow" aria-hidden="true">←</span>
+  <div class="da-node"><div class="da-ico">2</div><b>فرز وتأهيل</b><p>نوع الطلب: بيع، جملة، عاجل، استبدال، أو شكوى.</p></div>
+  <span class="da-arrow" aria-hidden="true">←</span>
+  <div class="da-node"><div class="da-ico">3</div><b>إسناد وملخص</b><p>يصل المسؤول المناسب ملخص جاهز بدل إعادة القراءة.</p></div>
+  <span class="da-arrow" aria-hidden="true">←</span>
+  <div class="da-node"><div class="da-ico">4</div><b>متابعة</b><p>تنبيه عند تأخر الرد أو اقتراب موعد تسليم عاجل.</p></div>
+  <span class="da-arrow" aria-hidden="true">←</span>
+  <div class="da-node da-node-end"><div class="da-ico">5</div><b>قياس وتحسين</b><p>زمن أول رد والإسناد يُراجعان مع إدارة المتجر.</p></div>
+</div>
+
+<div class="da-widget da-mt" data-da-sim>
+  <h3 style="margin-top:0">نموذج تفاعلي: جرّب فرز محادثة (بيانات وهمية)</h3>
+  <p style="color:var(--da-muted);line-height:1.85">اختر رسالة واردة وشاهد كيف تُفرز وتُسند. نموذج تعليمي — لا يُرسل أي شيء.</p>
+  <div class="da-choices">
+    <button type="button" class="da-choice" aria-pressed="false"
+      data-route="المسار: مبيعات الجملة" data-title="طلب جملة وتوريد متكرر"
+      data-body="يُؤهَّل الطلب بالكمية والمدينة ووتيرة التوريد، ثم يُسند لمسؤول الجملة مع سجل العميل وتذكير بموعد الطلب القادم.">
+      <b>«عندنا مقهى ونحتاج كمية ثابتة كل أسبوع»</b><span>رسالة وهمية — طلب توريد متكرر</span></button>
+    <button type="button" class="da-choice" aria-pressed="false"
+      data-route="المسار: تنسيق عاجل" data-title="هدية بموعد تسليم اليوم"
+      data-body="تُرفع الأولوية فوراً، ويُنسَّق التسليم مع المستلم دون كشف المفاجأة، مع تنبيه للمسؤول حتى تأكيد الاستلام.">
+      <b>«أريد هدية تصل اليوم قبل الساعة 6»</b><span>رسالة وهمية — طلب عاجل حساس للوقت</span></button>
+    <button type="button" class="da-choice" aria-pressed="false"
+      data-route="المسار: خدمة العملاء" data-title="طلب استبدال مقاس"
+      data-body="يُتحقق من رقم الطلب وسياسة الاستبدال، ثم يُسند لخدمة العملاء مع ملخص الحالة والخطوة التالية للعميل.">
+      <b>«المقاس غير مناسب، أريد الاستبدال»</b><span>رسالة وهمية — ما بعد البيع</span></button>
+    <button type="button" class="da-choice" aria-pressed="false"
+      data-route="المسار: إحالة بشرية" data-title="شكوى حساسة"
+      data-body="الحالات الحساسة لا تُترك للأتمتة: تُحال لمسؤول بشري مع سجل المحادثة كاملاً وملخص للمشكلة.">
+      <b>«الشحنة تأخرت ثلاث مرات، هذا غير مقبول»</b><span>رسالة وهمية — حالة حساسة</span></button>
+  </div>
+  <div class="da-out" hidden>
+    <span class="da-route" data-da-out-route></span>
+    <h3 data-da-out-title></h3>
+    <p data-da-out-body role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<h3 class="da-mt">قرار البدء في صفحة واحدة</h3>
+<div class="da-tablewrap"><table>
+  <thead><tr><th>العنصر</th><th>ما يعنيه لمتجرك الإلكتروني</th></tr></thead>
+  <tbody>
+    <tr><td>المشكلة</td><td>محادثات مختلطة بين بيع وجملة وعاجل واستبدال، وردود تتأخر أو تصل للشخص الخطأ.</td></tr>
+    <tr><td>الحل</td><td>عملية واحدة أولاً: فرز المحادثات وتأهيلها، أو متابعة الجملة، أو تنسيق العاجل — على منصتك الحالية مع تدريب الفريق.</td></tr>
+    <tr><td>المخرجات</td><td>محادثات مصنفة ومسندة بملخص جاهز، سجل موحد لكل طلب، وتنبيهات بالحالات المتأخرة.</td></tr>
+    <tr><td>القياس</td><td>زمن أول رد، زمن الإسناد، ونسبة الطلبات المكتملة البيانات — مقارنة قبل التطبيق وبعده.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="da-cta da-mt">
+  <div><h3>اطلب تصوراً مخصصاً لمتجرك</h3><p>يوضح العملية الأولى المقترحة لنشاطك، وآلية فرزها وإسنادها، ومؤشرات قياسها — قبل أي التزام.</p></div>
+  <a class="btn" href="#request">ابدأ من نموذج الطلب</a>
+</div>
+</section>
 <section class="ind-sec"><h2>اقرأ أيضاً</h2><ul>
 <li><a href="/blog/ai-team-training-program">برنامج تدريب فرق العمل على الذكاء الاصطناعي</a></li>
 <li><a href="/blog/ai-automation-where-to-start">أتمتة الأعمال بالذكاء الاصطناعي: من أين تبدأ؟</a></li>
@@ -213,4 +303,5 @@ form.addEventListener('submit',async e=>{e.preventDefault();
  }catch(err){st.textContent='تعذر الاتصال، حاول مجدداً أو تواصل واتساب.';}
 });
 </script>
+<script src="/assets/deep-a.js" defer></script>
 </body></html>

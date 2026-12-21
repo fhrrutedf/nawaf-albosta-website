@@ -22,6 +22,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <script src="/assets/site-prefs.js" defer></script>
 <link rel="stylesheet" href="/assets/site-header.css">
+<link rel="stylesheet" href="/assets/redesign-2026.css">
+<link rel="stylesheet" href="/assets/deep-c.css">
 <link rel="alternate" type="application/rss+xml" title="نواف البوسطة — المقالات" href="https://www.manasadigital.com/feed.xml">
 </head>
 <body>
@@ -51,6 +53,26 @@
     </div>
   </div>
 
+  <section class="dc-panel dc-reveal" aria-labelledby="dc-steps-h">
+    <span class="dc-kicker">خطوات واضحة</span>
+    <h2 id="dc-steps-h">كيف تتواصل في أربع خطوات؟</h2>
+    <p class="dc-lead">اختر موضوعك أولاً — سيُعبَّأ في النموذج تلقائياً — ثم أكمل بياناتك وأرسل.</p>
+    <ol class="dc-steps">
+      <li class="dc-step"><h3>اختر الموضوع</h3><p>استشارة، ورشة تدريبية، تعاون تجاري، مقابلة، أو استفسار عام.</p></li>
+      <li class="dc-step"><h3>اكتب اسمك ورقمك</h3><p>الاسم أو اسم الجهة، ورقم واتساب أو هاتف يمكن الرد عليه.</p></li>
+      <li class="dc-step"><h3>اشرح طلبك</h3><p>تفاصيل الرسالة والموعد المقترح إن وجد، باختصار ووضوح.</p></li>
+      <li class="dc-step"><h3>أرسل وتابع الرد</h3><p>تصل رسالتك مباشرة، ويأتيك الرد بناءً على بيانات التواصل التي كتبتها.</p></li>
+    </ol>
+    <div class="dc-topics" role="group" aria-label="اختيار موضوع الرسالة" style="margin-top:22px;">
+      <button type="button" class="dc-topic" data-dc-topic="استشارة فردية أو للشركات" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>حجز استشارة</button>
+      <button type="button" class="dc-topic" data-dc-topic="طلب ورشة تدريبية" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3z"/><path d="M12 16v3M8 21h8"/></svg>طلب ورشة تدريبية</button>
+      <button type="button" class="dc-topic" data-dc-topic="تعاون إعلاني أو رعاية" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg>تعاون تجاري أو رعاية</button>
+      <button type="button" class="dc-topic" data-dc-topic="مقابلة أو بودكاست" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>دعوة لمقابلة أو بودكاست</button>
+      <button type="button" class="dc-topic" data-dc-topic="استفسار عام" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 1 1-3.2-6.4L21 5l-.8 3.2c.5 1.2.8 2.5.8 3.8z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>استفسار عام</button>
+    </div>
+  </section>
+
+
   <form id="contactForm">
     <h2 style="margin-top:0;">نموذج التواصل والحجز</h2>
     <label for="cName">الاسم أو اسم الجهة</label>
@@ -72,10 +94,33 @@
 
     <label for="cNotes">تفاصيل الرسالة والموعد المقترح</label>
     <textarea id="cNotes" name="notes" rows="5" required maxlength="1000" placeholder="اكتب رسالتك هنا..."></textarea>
+    <p class="dc-charcount" id="dcCharCount" aria-live="polite"></p>
+    <div class="dc-preview" aria-label="معاينة رسالتك قبل الإرسال">
+      <h3>معاينة رسالتك قبل الإرسال</h3>
+      <dl>
+        <div><dt>الموضوع</dt><dd id="dcPvTopic">—</dd></div>
+        <div><dt>الاسم / الجهة</dt><dd id="dcPvName">—</dd></div>
+        <div><dt>بداية الرسالة</dt><dd id="dcPvNotes">—</dd></div>
+      </dl>
+      <div class="dc-progress" aria-hidden="true"><span class="dc-progress-fill" id="dcFormBar"></span></div>
+      <p class="dc-progress-label" id="dcFormBarLabel" aria-live="polite"></p>
+    </div>
+
 
     <button type="submit" id="cBtn">إرسال الرسالة</button>
     <p id="cStatus" role="status" style="margin-top:12px;font-weight:700;"></p>
   </form>
+
+  <section class="dc-panel dc-reveal" aria-labelledby="dc-chan-h" style="margin-top:34px;">
+    <span class="dc-kicker">قنوات التواصل</span>
+    <h2 id="dc-chan-h">اختر القناة الأنسب لك</h2>
+    <p class="dc-lead">ثلاث قنوات قائمة كما هي في أعلى الصفحة، موضّحة بحسب نوع طلبك.</p>
+    <div class="dc-grid dc-channel">
+      <article class="dc-card"><span class="dc-tag">الأسرع للمحادثة</span><h3>واتساب مباشرة</h3><p>لطلب سريع أو متابعة فورية برسالة قصيرة.</p><div class="dc-card-foot"><a href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5..." target="_blank" rel="noopener">محادثة واتساب مباشرة ←</a></div></article>
+      <article class="dc-card"><span class="dc-tag">الأوضح للحجز</span><h3>نموذج هذه الصفحة</h3><p>للحجز المنظم: الموضوع والموعد المقترح والتفاصيل في رسالة واحدة محفوظة.</p><div class="dc-card-foot"><a href="#contactForm">الانتقال إلى النموذج ↑</a></div></article>
+      <article class="dc-card"><span class="dc-tag">للمراسلات الرسمية</span><h3>البريد الإلكتروني</h3><p>للاستفسارات التجارية والجهات التي تفضّل المراسلة بالبريد.</p><div class="dc-card-foot"><a href="mailto:info@manasadigital.com">info@manasadigital.com</a></div></article>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer"><div class="wrap">
@@ -118,5 +163,6 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
   }
 });
 </script>
+<script src="/assets/deep-c.js" defer></script>
 </body>
 </html>

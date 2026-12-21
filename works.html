@@ -70,6 +70,8 @@
 <script src="/assets/site-prefs.js" defer></script>
 <link rel="stylesheet" href="/assets/site-header.css">
 <link rel="stylesheet" href="/assets/works-layout.css">
+<link rel="stylesheet" href="/assets/redesign-2026.css">
+<link rel="stylesheet" href="/assets/deep-c.css">
 <link rel="alternate" type="application/rss+xml" title="نواف البوسطة — المقالات" href="https://www.manasadigital.com/feed.xml">
 </head>
 <body>
@@ -96,6 +98,23 @@
     <p style="margin:12px 0 0;color:var(--muted);font-size:15px;">النماذج التعليمية من السياق السوري، قابلة للتكييف مع احتياجات المؤسسات الخليجية، وليست قياساً رقمياً لأثر التدريب، ولا تدل على تنفيذ سابق للبرنامج في المناهج الخليجية. لا يُنسب أي نموذج لمؤلف معين دون إثبات.</p>
   </div>
 
+  <section class="dc-panel dc-reveal" aria-labelledby="dc-dist-h">
+    <span class="dc-kicker">خريطة المعرض</span>
+    <h2 id="dc-dist-h">كيف تتوزّع الأعمال المعروضة؟</h2>
+    <p class="dc-lead">21 عملاً موثّقاً في ستة تصنيفات. اضغط أي تصنيف لتصفية المعرض فوراً، أو ابحث بالاسم والكلمة المفتاحية من شريط الفلترة أسفله.</p>
+    <div class="dc-dist">
+      <button type="button" class="dc-dist-row" data-dc-filter="teaching" aria-pressed="false"><span class="dc-dist-label">نماذج تعليمية</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="100"></span></span><span class="dc-dist-num"><b>5</b> أعمال</span></button>
+      <button type="button" class="dc-dist-row" data-dc-filter="automation" aria-pressed="false"><span class="dc-dist-label">الأتمتة والأنظمة الذكية</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="80"></span></span><span class="dc-dist-num"><b>4</b> أعمال</span></button>
+      <button type="button" class="dc-dist-row" data-dc-filter="training" aria-pressed="false"><span class="dc-dist-label">التدريب والفعاليات</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="80"></span></span><span class="dc-dist-num"><b>4</b> أعمال</span></button>
+      <button type="button" class="dc-dist-row" data-dc-filter="content" aria-pressed="false"><span class="dc-dist-label">صناعة المحتوى</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="60"></span></span><span class="dc-dist-num"><b>3</b> أعمال</span></button>
+      <button type="button" class="dc-dist-row" data-dc-filter="digital" aria-pressed="false"><span class="dc-dist-label">البرمجة والمنتجات الرقمية</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="60"></span></span><span class="dc-dist-num"><b>3</b> أعمال</span></button>
+      <button type="button" class="dc-dist-row" data-dc-filter="innovation" aria-pressed="false"><span class="dc-dist-label">المشاريع الابتكارية</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="40"></span></span><span class="dc-dist-num"><b>2</b> عملان</span></button>
+    </div>
+    <p class="dc-note">طول الشريط تمثيل بصري نسبي لعدد الأعمال في كل تصنيف. قسم «نماذج تطبيقية» في أسفل الصفحة مستقل، ولا يدخل في الفلترة أو البحث.</p>
+  </section>
+
+  <div class="dc-filterbar">
+
   <div class="tabs work-tabs" role="group" aria-label="تصفية الأعمال حسب التصنيف">
     <button type="button" aria-pressed="true" data-filter="all">الكل (21)</button>
     <button type="button" aria-pressed="false" data-filter="teaching">نماذج تعليمية (5)</button>
@@ -104,6 +123,14 @@
     <button type="button" aria-pressed="false" data-filter="digital">البرمجة والمنتجات الرقمية (3)</button>
     <button type="button" aria-pressed="false" data-filter="innovation">المشاريع الابتكارية (2)</button>
     <button type="button" aria-pressed="false" data-filter="training">التدريب والفعاليات (4)</button>
+  </div>
+    <div class="dc-searchrow">
+      <div class="dc-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="dcWorkSearch" placeholder="ابحث في الأعمال… مثال: معلم، أتمتة، Pulse" aria-label="بحث في الأعمال المعروضة">
+      </div>
+      <span class="dc-count" id="dcWorkCount" aria-live="polite"></span>
+    </div>
   </div>
 
   <div class="works-grid" id="worksGrid">
@@ -124,6 +151,11 @@
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1rrAzoYm7co-u4rFnqWaBjlTE-CjpPUrZ/view" target="_blank" rel="noopener">استعراض النموذج الأصلي ↗</a></div>
       </div>
     </article>
+  </div>
+
+  <div class="dc-empty" id="dcWorkEmpty" hidden>
+    <p>لا توجد أعمال مطابقة لبحثك في هذا التصنيف.</p>
+    <button type="button" class="dc-reset" id="dcWorkReset">إعادة تعيين الفلترة والبحث</button>
 
     <article class="card work-card" data-cat="teaching" data-title="المصنع الجائع">
       <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-hungry-factory.webp" data-caption="المصنع الجائع — قصة مصورة في التاريخ" aria-label="تكبير صورة: المصنع الجائع"><img src="/assets/gallery-hungry-factory.webp" alt="المصنع الجائع — قصة مصورة تربط الثورة الصناعية والتوسع الاستعماري" width="637" height="900" loading="lazy"></button></div>
@@ -611,5 +643,6 @@
   });
 })();
 </script>
+<script src="/assets/deep-c.js" defer></script>
 </body>
 </html>
