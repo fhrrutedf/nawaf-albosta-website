@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/assets/deep-c.css">
 <link rel="alternate" type="application/rss+xml" title="نواف البوسطة — المقالات" href="https://www.manasadigital.com/feed.xml">
 <script type="application/ld+json" data-hybrid-brand>{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.manasadigital.com/#organization", "name": "Manasa Digital", "url": "https://www.manasadigital.com/", "founder": {"@id": "https://www.manasadigital.com/#nawaf"}}, {"@type": "Person", "@id": "https://www.manasadigital.com/#nawaf", "name": "نواف البوسطة", "url": "https://www.manasadigital.com/about", "jobTitle": "مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال", "worksFor": {"@id": "https://www.manasadigital.com/#organization"}}]}</script>
+<link rel="stylesheet" href="/assets/works-about-contact-2026.css">
 </head>
 <body><div data-hybrid-brand style="background:#FFF0F2;border-bottom:3px solid #E31E24;color:#141414;padding:10px 16px;text-align:center;font-weight:700">Manasa Digital — تواصل معنا لدراسة عمليات مؤسستك والخطوة التالية.</div>
 <header class="site-header unified-header" data-alt-language-url="/en" data-has-language-equivalent="false"><div class="wrap site-header-inner">
@@ -45,9 +46,9 @@
 
 <main>
   <div class="page-intro">
-    <span class="kicker">التواصل والحجز</span>
+    <span class="kicker">تواصل Manasa Digital والحجز</span>
     <h1>تواصل معي مباشرة</h1>
-    <p>للاستفسارات التجارية، حجز استشارة، تنسيق مقابلة، أو طلب تدريب خاص — أرسل رسالتك هنا أو تواصل عبر واتساب.</p>
+    <p>تواصل مع <b>Manasa Digital</b> — يرد عليك مؤسسها نواف البوسطة أو فريقه. للاستفسارات التجارية، حجز استشارة، تنسيق مقابلة، أو طلب تدريب خاص — أرسل رسالتك هنا أو تواصل عبر واتساب.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
       <a class="button" href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5..." target="_blank" rel="noopener">محادثة واتساب مباشرة</a>
       <a class="button secondary" href="mailto:info@manasadigital.com">info@manasadigital.com</a>
@@ -74,27 +75,43 @@
   </section>
 
 
-  <form id="contactForm">
+  <form id="contactForm" novalidate>
     <h2 style="margin-top:0;">نموذج التواصل والحجز</h2>
-    <label for="cName">الاسم أو اسم الجهة</label>
-    <input id="cName" name="organization_name" required minlength="2" maxlength="150" placeholder="اسمك الكامل أو اسم شركتك">
+    <p class="hint">الحقول المعلّمة بـ * مطلوبة. بياناتك تُستخدم للرد على طلبك فقط، ولا تُشارك مع طرف ثالث.</p>
+    <div class="field" id="fName">
+    <label for="cName">الاسم أو اسم الجهة *</label>
+    <input id="cName" name="organization_name" required minlength="2" maxlength="150" autocomplete="name" aria-describedby="cNameHint cNameErr" placeholder="اسمك الكامل أو اسم شركتك">
+    <p class="hint" id="cNameHint">مثال: شركة الأفق، أو اسمك الكامل.</p>
+    <p class="error" id="cNameErr" role="alert"></p>
+    </div>
 
-    <label for="cPhone">رقم واتساب / الهاتف</label>
-    <input id="cPhone" name="phone" required maxlength="40" placeholder="00963...">
+    <div class="field" id="fPhone">
+    <label for="cPhone">رقم واتساب / الهاتف *</label>
+    <input id="cPhone" name="phone" type="tel" required maxlength="40" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" aria-describedby="cPhoneHint cPhoneErr" placeholder="00963...">
+    <p class="hint" id="cPhoneHint">رقم يمكننا الرد عليه عبر واتساب، مع رمز الدولة.</p>
+    <p class="error" id="cPhoneErr" role="alert"></p>
+    </div>
 
-    <label for="cTopic">موضوع الرسالة</label>
+    <div class="field" id="fTopic">
+    <label for="cTopic">موضوع الرسالة *</label>
     <!-- name="subject": كان name="city" خطأً — الموضوع ليس مدينة. يُحفَظ الموضوع في عمود subject مستقل
          ويُستخدم لتحديد نوع الخدمة المناسب (انظر api/workshop-request.js). -->
-    <select id="cTopic" name="subject" required>
+    <select id="cTopic" name="subject" required aria-describedby="cTopicErr">
       <option value="استشارة فردية أو للشركات">حجز استشارة</option>
       <option value="طلب ورشة تدريبية">طلب ورشة تدريبية</option>
       <option value="تعاون إعلاني أو رعاية">تعاون تجاري أو رعاية</option>
       <option value="مقابلة أو بودكاست">دعوة لمقابلة أو بودكاست</option>
       <option value="استفسار عام">استفسار عام</option>
     </select>
+    <p class="error" id="cTopicErr" role="alert"></p>
+    </div>
 
-    <label for="cNotes">تفاصيل الرسالة والموعد المقترح</label>
-    <textarea id="cNotes" name="notes" rows="5" required maxlength="1000" placeholder="اكتب رسالتك هنا..."></textarea>
+    <div class="field" id="fNotes">
+    <label for="cNotes">تفاصيل الرسالة والموعد المقترح *</label>
+    <textarea id="cNotes" name="notes" rows="5" required maxlength="1000" aria-describedby="cNotesHint cNotesErr" placeholder="اكتب رسالتك هنا..."></textarea>
+    <p class="hint" id="cNotesHint">اشرح احتياجك باختصار، واذكر الموعد المقترح إن وجد.</p>
+    <p class="error" id="cNotesErr" role="alert"></p>
+    </div>
     <p class="dc-charcount" id="dcCharCount" aria-live="polite"></p>
     <div class="dc-preview" aria-label="معاينة رسالتك قبل الإرسال">
       <h3>معاينة رسالتك قبل الإرسال</h3>
@@ -108,8 +125,20 @@
     </div>
 
 
+    <div class="consent" id="fConsent">
+      <input type="checkbox" id="cConsent" name="consent" required aria-describedby="cConsentErr">
+      <div>
+        <label for="cConsent">أوافق على استخدام بيانات التواصل التي كتبتها للرد على طلبي هذا فقط. *</label>
+        <p class="error" id="cConsentErr" role="alert"></p>
+      </div>
+    </div>
+    <div class="consent" id="fMarketing">
+      <input type="checkbox" id="cMarketing" name="marketing_consent">
+      <label for="cMarketing">اختياري: أرغب باستلام أخبار الدورات والأدلة المجانية من Manasa Digital. يمكنني إلغاء الاشتراك في أي وقت، ورفضي لا يؤثر على الرد على طلبي.</label>
+    </div>
+
     <button type="submit" id="cBtn">إرسال الرسالة</button>
-    <p id="cStatus" role="status" style="margin-top:12px;font-weight:700;"></p>
+    <p id="cStatus" role="status" aria-live="polite" style="margin-top:12px;font-weight:700;"></p>
   </form>
 
   <section class="dc-panel dc-reveal" aria-labelledby="dc-chan-h" style="margin-top:34px;">
@@ -134,6 +163,29 @@ window.ManasaRequestIntent.enhance(document.getElementById('contactForm'));
 document.getElementById('contactForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.target;
+  // تحقق عربي مرتبط بالحقول: خطأ نصي + aria-invalid + تركيز على أول خطأ، دون فقدان المدخلات.
+  const checks = [
+    ['fName','cName','cNameErr', v => v.trim().length >= 2, 'اكتب الاسم أو اسم الجهة (حرفان على الأقل).'],
+    ['fPhone','cPhone','cPhoneErr', v => { const d = v.replace(/[^0-9]/g,''); return d.length >= 7 && d.length <= 16; }, 'اكتب رقم واتساب صحيحاً مع رمز الدولة، مثال: 00963...'],
+    ['fTopic','cTopic','cTopicErr', v => !!v, 'اختر موضوع الرسالة.'],
+    ['fNotes','cNotes','cNotesErr', v => v.trim().length >= 3, 'اشرح طلبك باختصار حتى نرد عليك بدقة.'],
+  ];
+  let firstBad = null;
+  for (const [wrapId, id, errId, ok, msg] of checks) {
+    const input = document.getElementById(id), wrap = document.getElementById(wrapId), err = document.getElementById(errId);
+    const valid = ok(input.value || '');
+    wrap.classList.toggle('has-error', !valid);
+    input.setAttribute('aria-invalid', valid ? 'false' : 'true');
+    err.textContent = valid ? '' : msg;
+    if (!valid && !firstBad) firstBad = input;
+  }
+  const consentBox = document.getElementById('cConsent'), consentWrap = document.getElementById('fConsent');
+  const consentOk = consentBox.checked;
+  consentWrap.classList.toggle('has-error', !consentOk);
+  consentBox.setAttribute('aria-invalid', consentOk ? 'false' : 'true');
+  document.getElementById('cConsentErr').textContent = consentOk ? '' : 'الموافقة على الرد مطلوبة حتى نتمكن من التواصل معك بشأن طلبك.';
+  if (!consentOk && !firstBad) firstBad = consentBox;
+  if (firstBad) { firstBad.focus(); document.getElementById('cStatus').textContent = 'راجع الحقول المعلّمة بالأحمر ثم أعد الإرسال — بياناتك محفوظة كما كتبتها.'; return; }
   const btn = document.getElementById('cBtn');
   const st = document.getElementById('cStatus');
   if (btn.disabled) return;
@@ -149,7 +201,10 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
         notes: f.notes.value.trim(),
         // نموذج ويب: القناة 'web' (القيمة القديمة 'email' كانت خاطئة).
         // service_type لا يُرسل هنا — الـ API يشتقه من الموضوع.
-        channel: 'web'
+        channel: 'web',
+        // موافقتان منفصلتان: الرد على الطلب (إلزامية) والتسويقية (اختيارية) — يدعمهما api/workshop-request.js.
+        consent: f.consent.checked,
+        marketing_consent: f.marketing_consent.checked
       });
     // الطلب محفوظ؛ إن فشل الإشعار كلياً يُقال ذلك صراحة بدل نجاح صامت.
     st.textContent = data.notification && data.notification.status === 'failed'
