@@ -1,0 +1,70 @@
+/* Manasa deepen-home — طبقة تعميق الرئيسية والشركات للنشر (أصلها deepen-2026 في المعاينة، أُعيدت تسميتها لتفادي التعارض). هوية ثابتة، توكنز 3 طبقات (design-system) */
+:root{
+  /* Primitive */
+  --dp-red:#E31E24;--dp-ink:#141414;--dp-white:#fff;--dp-pink:#FFF0F2;
+  /* Semantic */
+  --dp-primary:var(--dp-red);--dp-text:var(--dp-ink);--dp-surface:var(--dp-white);
+  --dp-surface-soft:var(--dp-pink);--dp-border:#ead9dc;--dp-focus:var(--dp-ink);
+  /* Component */
+  --dp-btn-radius:12px;--dp-card-radius:16px;--dp-touch:48px;
+}
+html{scroll-padding-top:84px}
+body{overflow-x:clip}
+img{max-width:100%;height:auto}
+.stat b,.hero-proof b{font-variant-numeric:tabular-nums}
+/* تخطي للمحتوى (accessibility) */
+.dp-skip{position:absolute;inset-inline-start:12px;top:-64px;z-index:200;background:var(--dp-ink);color:#fff;
+  padding:12px 20px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none;transition:top .18s}
+.dp-skip:focus-visible{top:0;outline:3px solid var(--dp-red);outline-offset:2px}
+/* قسم جديد: خطوات + اعتراضات */
+.dp-sec{background:var(--dp-surface-soft);padding:56px 0}
+.dp-sec .wrap{max-width:1120px;margin-inline:auto;padding-inline:20px}
+.dp-kicker{display:inline-block;background:var(--dp-white);color:var(--dp-text);border:1px solid var(--dp-border);
+  border-radius:999px;padding:5px 16px;font-size:14px;font-weight:800;letter-spacing:0}
+.dp-sec h2{font-family:Cairo,Almarai,sans-serif;font-size:clamp(26px,4vw,38px);line-height:1.35;margin:14px 0 10px;color:var(--dp-text)}
+.dp-lead{font-size:17px;line-height:1.9;color:#333338;max-width:68ch;margin:0 0 26px}
+.dp-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 34px;padding:0;list-style:none}
+.dp-steps li{background:var(--dp-white);border:1px solid var(--dp-border);border-radius:var(--dp-card-radius);padding:20px}
+.dp-steps .n{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+  background:var(--dp-ink);color:#fff;font-family:Cairo,sans-serif;font-weight:900;font-size:17px;margin-bottom:12px}
+.dp-steps h3{font-family:Cairo,Almarai,sans-serif;font-size:18px;margin:0 0 8px;color:var(--dp-text)}
+.dp-steps p{margin:0;font-size:15.5px;line-height:1.85;color:#3d3d42}
+.dp-faq{display:grid;gap:12px;max-width:820px}
+.dp-faq details{background:var(--dp-white);border:1px solid var(--dp-border);border-radius:var(--dp-card-radius)}
+.dp-faq summary{cursor:pointer;min-height:var(--dp-touch);display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 20px;font-family:Cairo,Almarai,sans-serif;font-weight:800;font-size:16.5px;color:var(--dp-text);list-style:none}
+.dp-faq summary::-webkit-details-marker{display:none}
+.dp-faq summary::after{content:"+";font-size:22px;font-weight:900;color:var(--dp-ink);flex:none}
+.dp-faq details[open ] summary::after{content:"−"}
+.dp-faq .a{padding:0 20px 18px;font-size:15.5px;line-height:1.9;color:#3d3d42}
+.dp-faq summary:focus-visible,.dp-lang button:focus-visible,.dp-sticky a:focus-visible{outline:3px solid var(--dp-focus);outline-offset:2px}
+/* مبدّل لغة للجديد فقط */
+.dp-lang{display:flex;gap:8px;margin-bottom:18px}
+.dp-lang button{min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid var(--dp-ink);
+  background:transparent;color:var(--dp-text);font-family:Cairo,Almarai,sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.dp-lang button[aria-pressed="true"]{background:var(--dp-ink);color:#fff}
+.dp-en{font-family:Almarai,Cairo,sans-serif}
+[hidden]{display:none!important}
+/* CTA لاصق جوال: إجراء رئيسي واحد (page-cro) */
+.dp-sticky{display:none}
+@media(max-width:768px){
+  .dp-steps{grid-template-columns:1fr 1fr}
+  .dp-sec{padding:42px 0}
+  body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .dp-sticky{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:150;gap:10px;align-items:center;
+    background:rgba(255,255,255,.97);border-top:1px solid var(--dp-border);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .dp-sticky a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:var(--dp-btn-radius);
+    background:var(--dp-primary);color:#fff;font-family:Cairo,Almarai,sans-serif;font-weight:900;font-size:16.5px;text-decoration:none}
+  .dp-sticky .proof{font-size:13px;line-height:1.5;color:#3d3d42;text-align:center;flex:none;max-width:104px}
+  .dp-sticky .proof b{display:block;font-family:Cairo,sans-serif;font-size:16px;color:var(--dp-text)}
+  .dp-sticky.dp-hide{transform:translateY(110%)}
+  .dp-sticky{transition:transform .25s}
+}
+@media(max-width:480px){.dp-steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.dp-sticky,.dp-skip{transition:none!important}html{scroll-behavior:auto!important}}
+@media print{.dp-sticky,.dp-lang,.dp-skip{display:none!important}body{padding-bottom:0}.dp-sec{background:#fff}}
+
+/* قالب الشركات الديناميكي: استعادة حشوة القسم كما في المعاينة داخل .co2026 */
+.co2026 .dp-sec{padding:56px 0}
+@media(max-width:768px){.co2026 .dp-sec{padding:42px 0}}
