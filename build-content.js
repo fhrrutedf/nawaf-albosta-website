@@ -39,6 +39,7 @@ const publicFiles = [
   'guides/10-agents.html', 'guides/10-employees.html', 'guides/lead.js',
   'courses/ai-for-teachers.html', 'tracks/marketers.html',
   'en/about.html', 'en/works.html', 'en/index.html',
+  'industries/real-estate.html', 'industries/ecommerce.html',
   'services/ai-automation.html', 'en/services/ai-automation.html',
   // IndexNow ownership key file (must be served from the site root).
   '43f9fa1a58f87438cd71586fba599099.txt'

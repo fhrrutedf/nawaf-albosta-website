@@ -394,6 +394,22 @@
     {
       "source": "/en/services/ai-automation/",
       "destination": "/en/services/ai-automation.html"
+    },
+    {
+      "source": "/industries/real-estate",
+      "destination": "/industries/real-estate.html"
+    },
+    {
+      "source": "/industries/real-estate/",
+      "destination": "/industries/real-estate.html"
+    },
+    {
+      "source": "/industries/ecommerce",
+      "destination": "/industries/ecommerce.html"
+    },
+    {
+      "source": "/industries/ecommerce/",
+      "destination": "/industries/ecommerce.html"
     }
   ],
   "headers": [

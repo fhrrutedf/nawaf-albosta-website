@@ -113,10 +113,13 @@ function normalize(body) {
     department: str('department', 80),
     sector: str('sector', 80),
     preferred_time: str('preferred_time', 80),
-    systems: str('systems', 500)
+    systems: str('systems', 500),
+    solution: str('solution', 120),
+    source_page: str('source_page', 200),
+    marketing_consent: (body.marketing_consent === true || body.marketing_consent === 'true') ? 'نعم' : 'لا'
   };
   const extraLabels = { preferred_contact: 'وسيلة التواصل المفضلة', employees: 'عدد الموظفين تقريباً',
-    department: 'القسم المعني', sector: 'قطاع الشركة', preferred_time: 'الموعد المفضل للتواصل', systems: 'الأنظمة الحالية' };
+    department: 'القسم المعني', sector: 'قطاع الشركة', preferred_time: 'الموعد المفضل للتواصل', systems: 'الأنظمة الحالية', solution: 'الحل المطلوب', source_page: 'صفحة المصدر', marketing_consent: 'موافقة تسويقية اختيارية' };
   const extraLines = Object.entries(extra).filter(([, v]) => v)
     .map(([k, v]) => `${extraLabels[k]}: ${k === 'preferred_contact' ? (v === 'whatsapp' ? 'واتساب' : 'البريد الإلكتروني') : v}`);
   const rawCount = body.teachers_count;

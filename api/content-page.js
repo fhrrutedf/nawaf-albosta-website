@@ -167,7 +167,7 @@ module.exports = async function handler(req, res) {
       '/en/about': '2026-12-16', '/en/works': '2026-12-16', '/en/blog': '2026-12-16',
       '/en/services/ai-automation': '2026-12-16', '/en/courses': '2026-12-16'
     };
-    const arStatic = ['/', '/institutes', '/companies', '/about', '/homs', '/works', '/contact', '/links/', '/blog', '/services/ai-automation', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/privacy.html', '/terms.html'];
+    const arStatic = ['/', '/institutes', '/companies', '/industries/real-estate', '/industries/ecommerce', '/about', '/homs', '/works', '/contact', '/links/', '/blog', '/services/ai-automation', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/privacy.html', '/terms.html'];
     const enStatic = ['/en', '/en/institutes', '/en/companies', '/en/about', '/en/works', '/en/blog', '/en/services/ai-automation', '/en/courses'];
     const staticXml = [...arStatic, ...enStatic].map(path =>
       `<url><loc>${origin}${path}</loc>${staticLastmod[path] ? `<lastmod>${staticLastmod[path]}</lastmod>` : ''}</url>`);
