@@ -9,20 +9,17 @@ const robots = [
   'Disallow: /admin',
   'Disallow: /dashboard',
   '',
-  'User-agent: GPTBot',
-  'Allow: /',
-  '',
-  'User-agent: OAI-SearchBot',
-  'Allow: /',
-  '',
-  'User-agent: PerplexityBot',
-  'Allow: /',
-  '',
-  'User-agent: Google-Extended',
-  'Allow: /',
-  '',
-  'User-agent: ClaudeBot',
-  'Allow: /',
+  // A named group replaces the * group for that bot, so the disallows
+  // must be repeated here or AI crawlers could crawl /api/ and /admin.
+  ...['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'Google-Extended', 'ClaudeBot', 'CCBot', 'Meta-ExternalAgent'].flatMap(bot => [
+    `User-agent: ${bot}`,
+    'Allow: /',
+    'Disallow: /api/',
+    'Disallow: /learn/editor.html',
+    'Disallow: /admin',
+    'Disallow: /dashboard',
+    ''
+  ]),
   '',
   'Sitemap: https://www.manasadigital.com/sitemap.xml',
   ''

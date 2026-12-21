@@ -160,14 +160,14 @@ module.exports = async function handler(req, res) {
       '/': '2026-12-16', '/institutes': '2026-12-15', '/companies': '2026-12-15',
       '/about': '2026-12-16', '/homs': '2026-12-15', '/works': '2026-12-16',
       '/contact': '2026-12-16',
-      '/links/': '2026-12-15', '/blog': '2026-12-16', '/services/ai-automation': '2026-12-16',
-      '/courses/': '2026-12-16', '/courses/ai-for-teachers': '2026-12-15',
+      '/links': '2026-12-15', '/blog': '2026-12-16', '/services/ai-automation': '2026-12-16',
+      '/courses': '2026-12-16', '/industries/real-estate': '2026-12-21', '/industries/ecommerce': '2026-12-21', '/services/whatsapp-customer-service': '2026-12-21', '/services/lead-qualification-sales': '2026-12-21', '/guides/10-agents': '2026-12-19', '/guides/10-employees': '2026-12-20', '/courses/ai-for-teachers': '2026-12-15',
       '/tracks/marketers': '2026-12-16', '/privacy.html': '2026-12-16', '/terms.html': '2026-12-16',
       '/en': '2026-12-16', '/en/institutes': '2026-12-15', '/en/companies': '2026-12-15',
       '/en/about': '2026-12-16', '/en/works': '2026-12-16', '/en/blog': '2026-12-16',
       '/en/services/ai-automation': '2026-12-16', '/en/courses': '2026-12-16'
     };
-    const arStatic = ['/', '/institutes', '/companies', '/industries/real-estate', '/industries/ecommerce', '/services/whatsapp-customer-service', '/services/lead-qualification-sales', '/about', '/homs', '/works', '/contact', '/links/', '/blog', '/services/ai-automation', '/courses/', '/courses/ai-for-teachers', '/tracks/marketers', '/privacy.html', '/terms.html'];
+    const arStatic = ['/', '/institutes', '/companies', '/industries/real-estate', '/industries/ecommerce', '/services/whatsapp-customer-service', '/services/lead-qualification-sales', '/about', '/homs', '/works', '/contact', '/links', '/blog', '/services/ai-automation', '/guides/10-agents', '/guides/10-employees', '/courses', '/courses/ai-for-teachers', '/tracks/marketers', '/privacy.html', '/terms.html'];
     const enStatic = ['/en', '/en/institutes', '/en/companies', '/en/about', '/en/works', '/en/blog', '/en/services/ai-automation', '/en/courses'];
     const staticXml = [...arStatic, ...enStatic].map(path =>
       `<url><loc>${origin}${path}</loc>${staticLastmod[path] ? `<lastmod>${staticLastmod[path]}</lastmod>` : ''}</url>`);
@@ -189,7 +189,7 @@ module.exports = async function handler(req, res) {
     const desc = lang === 'en'
       ? 'Practical recorded AI courses in Arabic by Nawaf Albosta — starting with AI for Teachers: lesson prep, explanation, and assessment, with manual WhatsApp registration.'
       : 'كورسات عملية مسجلة بالعربية من نواف البوسطة في الذكاء الاصطناعي — أولها كورس الذكاء الاصطناعي للمعلمين: تحضير الدروس والشرح والتقييم، والتسجيل يدوياً عبر واتساب.';
-    const path = lang === 'en' ? '/en/courses' : '/courses/';
+    const path = lang === 'en' ? '/en/courses' : '/courses';
     return res.status(200).send(page(title, desc, path, cards(entries, 'course', lang), null, false, '', lang));
   }
   if (kind === 'listing') return res.status(200).send(listing(entries, lang));

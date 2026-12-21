@@ -18,7 +18,7 @@
           "value": "nawaf-albosta-website.vercel.app"
         }
       ],
-      "destination": "https://manasadigital.com/",
+      "destination": "https://www.manasadigital.com/",
       "permanent": true
     },
     {
@@ -29,7 +29,7 @@
           "value": "nawaf-albosta-website.vercel.app"
         }
       ],
-      "destination": "https://manasadigital.com/:path*",
+      "destination": "https://www.manasadigital.com/:path*",
       "permanent": true
     },
     {
