@@ -133,3 +133,50 @@ html body main .not-sell.ind-sec{background:#202020!important}
 html body main .not-sell.ind-sec :is(h2,p,b,li){color:#fff!important}
 #saleStage{display:block;width:100%;min-height:48px;border:1px solid var(--md-line);border-radius:8px;padding-inline:12px}
 html body main .consent a{text-decoration:underline!important;text-underline-offset:3px}
+
+/* Keep inverse panels independent of the active text colour. */
+:root { --md-inverse:#141414; --md-on-inverse:#fff; }
+html body main .co2026 :is(.dark > h2,.card.featured > h3),
+html body main .final-cta p {color:var(--md-on-inverse)!important}
+html body main .co2026 .flow em {color:#ff8589}
+html body main .da-choice b {color:var(--md-ink)!important}
+html body main .da-choice {background:var(--md-bg);color:var(--md-ink)}
+html body main .da-choice[aria-pressed=true] {background:var(--md-soft);border-color:var(--md-link)}
+html body main .da-choice span {color:var(--md-muted)}
+html[data-theme=dark] body {
+  --md-inverse:#191919;
+}
+html[data-theme=dark] body .site-header :is(.site-nav a:not(.nav-cta),.pref-btn,.nav-toggle,.brand-text) {
+  color:var(--md-ink)!important;
+}
+html[data-theme=dark] body .site-header .site-nav a:not(.nav-cta):is(:hover,:focus-visible,[aria-current=page]) {
+  background:var(--md-soft)!important;color:var(--md-link)!important;
+}
+html[data-theme=dark] body main :is(.status-legend,.dc-compare,.dp-minilist a,.dc-compare caption) {
+  background:var(--md-tone)!important;color:var(--md-ink)!important;
+}
+html[data-theme=dark] body main :is(.dp-faq .a,.dp-lead,.da-head p,.co2026 .req li,.status-legend p) {
+  color:var(--md-muted)!important;
+}
+html[data-theme=dark] body main :is(.co2026 .num,.dc-card a:not(.button),.dp-minilist li a) {
+  color:var(--md-link)!important;
+}
+html[data-theme=dark] body main .dp-step b.dp-num {
+  background:#b51823!important;color:white!important;
+}
+html body main .co2026 .card.featured .num,
+html body .dp-sticky a {
+  color:white!important;background:#b51823!important;
+}
+html body #page-home .da-sec {background:var(--md-inverse)}
+html body #page-home .da-sec>.wrap>.da-head :is(h2,p) {color:#fff!important}
+html body #page-home .da-widget .da-kicker {color:var(--md-link)!important}
+html body main :is(.dc-topic,.dc-chip):not([aria-pressed=true]) {
+  color:var(--md-ink)!important;background:var(--md-tone)!important;
+}
+html body main .dc-topic[aria-pressed=true] {
+  color:var(--md-link)!important;background:var(--md-soft)!important;
+}
+html[data-theme=dark] body main .dc-compare :is(th,td) {
+  color:var(--md-ink)!important;background:var(--md-tone)!important;
+}
