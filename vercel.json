@@ -410,6 +410,22 @@
     {
       "source": "/industries/ecommerce/",
       "destination": "/industries/ecommerce.html"
+    },
+    {
+      "source": "/services/whatsapp-customer-service",
+      "destination": "/services/whatsapp-customer-service.html"
+    },
+    {
+      "source": "/services/whatsapp-customer-service/",
+      "destination": "/services/whatsapp-customer-service.html"
+    },
+    {
+      "source": "/services/lead-qualification-sales",
+      "destination": "/services/lead-qualification-sales.html"
+    },
+    {
+      "source": "/services/lead-qualification-sales/",
+      "destination": "/services/lead-qualification-sales.html"
     }
   ],
   "headers": [
