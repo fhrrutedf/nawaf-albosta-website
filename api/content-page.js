@@ -161,7 +161,7 @@ module.exports = async function handler(req, res) {
       '/about': '2026-12-16', '/homs': '2026-12-15', '/works': '2026-12-16',
       '/contact': '2026-12-16',
       '/links': '2026-12-15', '/blog': '2026-12-16', '/services/ai-automation': '2026-12-16',
-      '/courses': '2026-12-16', '/industries/real-estate': '2026-12-21', '/industries/ecommerce': '2026-12-21', '/services/whatsapp-customer-service': '2026-12-21', '/services/lead-qualification-sales': '2026-12-21', '/guides/10-agents': '2026-12-19', '/guides/10-employees': '2026-12-20', '/courses/ai-for-teachers': '2026-12-15',
+      '/courses': '2026-12-21', '/industries/real-estate': '2026-12-21', '/industries/ecommerce': '2026-12-21', '/services/whatsapp-customer-service': '2026-12-21', '/services/lead-qualification-sales': '2026-12-21', '/guides/10-agents': '2026-12-19', '/guides/10-employees': '2026-12-20', '/courses/ai-for-teachers': '2026-12-21',
       '/tracks/marketers': '2026-12-16', '/privacy.html': '2026-12-16', '/terms.html': '2026-12-16',
       '/en': '2026-12-16', '/en/institutes': '2026-12-15', '/en/companies': '2026-12-15',
       '/en/about': '2026-12-16', '/en/works': '2026-12-16', '/en/blog': '2026-12-16',

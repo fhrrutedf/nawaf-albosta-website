@@ -1,0 +1,20 @@
+/* Courses academy redesign layer 2026-12-21 — scoped, preserves SEO/content */
+.academy-intro{background:linear-gradient(135deg,#141414,#2a0a0c);color:#fff;border-radius:24px;padding:36px 32px;margin:8px 0 28px}
+.academy-intro .kicker{color:#ffb3b8;font-weight:800}
+.academy-intro h2{margin:6px 0 10px;font-size:clamp(26px,4vw,40px);line-height:1.25}
+.academy-intro p{color:#f3d9db;max-width:680px;margin:0}
+.academy-grid{display:grid;gap:20px}
+.academy-card{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid #f0d7da;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(20,20,20,.07)}
+.academy-card .card-media img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
+.academy-card>div{padding:28px}
+.academy-card h3{font-size:28px;margin:10px 0}
+.future-tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:28px 0 8px}
+.future-track{border:1.5px dashed #e5b6bb;border-radius:18px;padding:24px;background:#FFF0F2}
+.future-track h3{margin:8px 0}
+.future-track a{color:#E31E24;font-weight:800}
+body.courses-academy .product-hero{align-items:center}
+body.courses-academy .stats .stat b{color:#E31E24}
+body.courses-academy .sticky-cta{box-shadow:0 -8px 28px rgba(20,20,20,.14)}
+.final-cta{background:#141414;color:#fff;border-radius:22px;padding:34px 28px;text-align:center;margin:28px 0}
+.final-cta h2{color:#fff;margin-top:0}
+@media(max-width:768px){.academy-card{grid-template-columns:1fr}.academy-card .card-media img{min-height:200px}.academy-intro{padding:28px 22px}body.courses-academy{padding-bottom:84px}}
