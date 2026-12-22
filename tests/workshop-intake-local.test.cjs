@@ -23,9 +23,9 @@ async function openFixture() {
       exec: sql => pool.query(sql),
       close: () => pool.end(),
       queryAs: async (role, sql, params) => {
-        if (role !== 'service_role') throw new Error('Unexpected fixture role');
+        if (!['anon','authenticated','service_role'].includes(role)) throw new Error('Unexpected fixture role');
         const client = await pool.connect();
-        try { await client.query('set role service_role'); return await client.query(sql, params); }
+        try { await client.query('set role ' + role); return await client.query(sql, params); }
         finally { await client.query('reset role'); client.release(); }
       }
     };
@@ -34,8 +34,8 @@ async function openFixture() {
   const db = new PGlite();
   db.engine = 'PostgreSQL WASM (single database connection)';
   db.queryAs = async (role, sql, params) => {
-    if (role !== 'service_role') throw new Error('Unexpected fixture role');
-    await db.exec('set role service_role');
+    if (!['anon','authenticated','service_role'].includes(role)) throw new Error('Unexpected fixture role');
+    await db.exec('set role ' + role);
     try { return await db.query(sql, params); } finally { await db.exec('reset role'); }
   };
   return db;
@@ -149,6 +149,27 @@ test('isolated workshop route, Postgres migrations and provider fixtures', async
   async function rows(filter) {
     return (await db.query('select * from public.workshop_requests where notes=$1',[storedNotes(filter)])).rows;
   }
+  await t.test('companies request: service, consent, preferred channel, storage and RLS', async () => {
+    const request = {...fixture, organization_name:'Synthetic B2B', source_page:'/companies',
+      service_type:'الحل المتكامل: بناء النظام وتدريب الفريق', country:'سوريا', preferred_contact:'email'};
+    for (const changes of [{contact_name:''},{country:''},{consent:false},{service_type:''},
+      {service_type:'تدريب معلمين'},{preferred_contact:''},{preferred_contact:'whatsapp'},
+      {email:'invalid'},{website:'bot'}]) {
+      assert.equal((await send({...request,...changes})).status,400, JSON.stringify(changes));
+    }
+    const sql = "select service_type from public.workshop_requests where organization_name='Synthetic B2B'";
+    assert.equal((await db.query(sql)).rows.length,0);
+    assert.equal((await send(request)).status,200);
+    assert.deepEqual((await db.query(sql)).rows,[{service_type:request.service_type}]);
+    const policies = await db.query("select relrowsecurity from pg_class where oid='public.workshop_requests'::regclass");
+    assert.equal(policies.rows[0].relrowsecurity,true);
+    for (const role of ['anon','authenticated']) {
+      assert.equal((await db.queryAs(role,sql)).rows.length,0);
+      await assert.rejects(db.queryAs(role,"insert into public.workshop_requests(organization_name) values ('Denied')"),{code:'42501'});
+      await assert.rejects(db.queryAs(role,'select * from private.workshop_intake_receipts'),{code:'42501'});
+      await assert.rejects(db.queryAs(role,'select public.claim_workshop_notification($1::uuid)',[randomUUID()]),{code:'42501'});
+    }
+  });
   await t.test('phone OR email; no default batch/city/country; validation, honeypot, rate-limit', async () => {
     assert.equal((await send({...fixture,contact_name:''})).status,400);
     assert.equal((await send({...fixture,email:'wrong'})).status,400);

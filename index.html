@@ -12,16 +12,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#FFFFFF" />
-<meta name="description" content="نواف البوسطة، مدرب ومبرمج أنظمة ذكاء اصطناعي وأتمتة أعمال في سوريا: تدريب فرق الشركات، برامج المعاهد والمدارس، وتدريب الأفراد من صنّاع محتوى وروّاد أعمال ومعلمين بالعربية." />
+<meta name="description" content="نواف البوسطة، مدرب ذكاء اصطناعي في سوريا ومؤسس Manasa Digital. تدريب الأفراد وفرق الشركات والمعاهد، وأتمتة الأعمال وتطوير الأنظمة الذكية بالعربية." />
 <!-- معاينة الرابط عند المشاركة (واتساب وغيره) -->
 <meta property="og:type" content="website" />
 <meta property="og:title" content="مدرب ذكاء اصطناعي في سوريا | نواف البوسطة" />
-<meta property="og:description" content="نواف البوسطة، مدرب ومبرمج أنظمة ذكاء اصطناعي وأتمتة أعمال في سوريا: تدريب فرق الشركات، برامج المعاهد والمدارس، وتدريب الأفراد من صنّاع محتوى وروّاد أعمال ومعلمين بالعربية." />
+<meta property="og:description" content="نواف البوسطة، مدرب ذكاء اصطناعي في سوريا ومؤسس Manasa Digital. تدريب الأفراد وفرق الشركات والمعاهد، وأتمتة الأعمال وتطوير الأنظمة الذكية بالعربية." />
 <meta property="og:image" content="https://www.manasadigital.com/assets/nawaf-portrait.webp" />
 <meta name="twitter:image" content="https://www.manasadigital.com/assets/nawaf-portrait.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="مدرب ذكاء اصطناعي في سوريا | نواف البوسطة" />
-<meta name="twitter:description" content="نواف البوسطة، مدرب ومبرمج أنظمة ذكاء اصطناعي وأتمتة أعمال في سوريا: تدريب فرق الشركات، برامج المعاهد والمدارس، وتدريب الأفراد من صنّاع محتوى وروّاد أعمال ومعلمين بالعربية." />
+<meta name="twitter:description" content="نواف البوسطة، مدرب ذكاء اصطناعي في سوريا ومؤسس Manasa Digital. تدريب الأفراد وفرق الشركات والمعاهد، وأتمتة الأعمال وتطوير الأنظمة الذكية بالعربية." />
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <title>مدرب ذكاء اصطناعي في سوريا | نواف البوسطة</title>
 <link rel="canonical" href="https://www.manasadigital.com/">
@@ -746,6 +746,14 @@ window.SITE_CONFIG = {
     }
     return -1;
   }
+  // Stable CMS slugs for published entries without an editorial category.
+  var knownTopics = new Map([
+    ['teacher-ai-question-bank-review', 0], ['ai-lesson-plan', 0],
+    ['ai-lesson-prep-workflow', 0], ['ai-printable-exams', 0],
+    ['ai-teacher-common-mistakes', 0], ['ai-lesson-slides', 0],
+    ['ai-team-training-program', 1], ['one-person-company-ai-system', 2],
+    ['ai-automation-where-to-start', 2], ['vibe-coding-honestly', 3]
+  ]);
   function selectArticles(doc) {
     var seen = new Set();
     var entries = [];
@@ -758,9 +766,12 @@ window.SITE_CONFIG = {
       var description = item.querySelector('p');
       var date = item.querySelector('.dp-date, time, small');
       var labels = Array.from(item.querySelectorAll('.dp-cat'), function (el) { return el.textContent; });
-      var topic = [labels.join(' '), source.textContent, description && description.textContent, href.replace(/-/g, ' ')]
+      var slug = item.dataset.slug || href.split('/').filter(Boolean).pop();
+      var category = topicFor(labels.join(' '));
+      var topic = category >= 0 ? category : knownTopics.get(slug);
+      if (topic == null) topic = [slug.replace(/-/g, ' '), source.textContent, description && description.textContent]
         .map(function (value) { return topicFor(value || ''); }).find(function (index) { return index >= 0; });
-      entries.push({ item, source, href, description, topic, published: date && Date.parse(date.getAttribute('datetime') || date.textContent) || 0 });
+      entries.push({ item, source, href, description, topic, published: Date.parse(item.dataset.published || (date && (date.getAttribute('datetime') || date.textContent)) || '') || 0 });
     });
     // Stable ties follow the CMS listing. Reserve all exact matches before filling gaps.
     entries.sort(function (a, b) { return b.published - a.published; });

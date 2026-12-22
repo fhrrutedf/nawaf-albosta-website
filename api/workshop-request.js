@@ -76,6 +76,10 @@ function normalize(body) {
   const explicit = str('service_type', 120);
   if (explicit && !allowedServices.includes(explicit)) validation('service_type', 'نوع الخدمة غير صالح.');
   if (subject && !contactTopicServices.has(subject)) validation('subject', 'موضوع الطلب غير صالح.');
+  const sourcePage = str('source_page', 200);
+  const companyForm = /^\/(?:en\/)?companies\/?(?:[?#]|$)/.test(sourcePage);
+  // Missing services must not route a company request through the legacy teacher default.
+  if (companyForm && !companyServices.has(explicit)) validation('service_type', 'اختر خدمة للشركات.');
   const service = explicit || contactTopicServices.get(subject) || 'تدريب معلمين';
   const coop = str('cooperation_type', 120);
   const batch = str('batch_type', 80);
@@ -102,6 +106,7 @@ function normalize(body) {
   if (company && contact.length < 2) validation('contact_name', 'الاسم مطلوب لطلبات الشركات.');
   if (company && !consent) validation('consent', 'الموافقة على استخدام بيانات التواصل مطلوبة.');
   const preferred = str('preferred_contact', 20);
+  if (companyForm && !preferred) validation('preferred_contact', 'اختر وسيلة التواصل.');
   if (preferred && !['whatsapp', 'email'].includes(preferred)) validation('preferred_contact', 'وسيلة التواصل المفضلة غير صالحة.');
   if (company && preferred === 'whatsapp' && !phone) validation('phone', 'أدخل رقم واتساب أو غيّر وسيلة التواصل المفضلة.');
   if (company && preferred === 'email' && !email) validation('email', 'أدخل البريد الإلكتروني أو غيّر وسيلة التواصل المفضلة.');
@@ -115,7 +120,7 @@ function normalize(body) {
     preferred_time: str('preferred_time', 80),
     systems: str('systems', 500),
     solution: str('solution', 120),
-    source_page: str('source_page', 200),
+    source_page: sourcePage,
     marketing_consent: (body.marketing_consent === true || body.marketing_consent === 'true') ? 'نعم' : 'لا'
   };
   const extraLabels = { preferred_contact: 'وسيلة التواصل المفضلة', employees: 'عدد الموظفين تقريباً',
