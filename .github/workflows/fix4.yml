@@ -1,0 +1,43 @@
+name: fix4
+on:
+  push:
+    paths: ['.github/workflows/fix4.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: apply
+        run: |
+          node <<'NODE'
+          const fs=require('fs');
+          function edit(f,fn){let s=fs.readFileSync(f,'utf8');const o=s;s=fn(s);if(s!==o){fs.writeFileSync(f,s);console.log('edited',f);}else console.log('nochange',f);}
+          edit('guides/first-campaign.html',s=>s.replace('href="style.css"','href="/campaign/style.css"'));
+          edit('api/content-page.js',s=>{
+            if(!s.includes("'/guides/faceless-series'")) s=s.replace("'/guides/10-employees'", "'/guides/10-employees', '/guides/', '/guides/faceless-series', '/guides/first-campaign'");
+            return s;});
+          edit('lib/content-render.js',s=>{
+            s=s.replace("item.type === 'guide' ? `${prefix}/blog/${item.slug}`", "item.slug === 'faceless-series' ? '/guides/faceless-series' : item.type === 'guide' ? `${prefix}/blog/${item.slug}`");
+            s=s.replace('حمّل دليل البرومبتات المجاني','تصفّح الأدلة المجانية');
+            s=s.replace('Download the free prompt guide','Browse the free guides');
+            s=s.replace('<button class="dp-clear" id="dpClear" type="button" hidden>', '<button class="dp-clear" id="dpClear" type="button" hidden style="color:#8f1d1d !important;background:#fff !important;border:1px solid #c98a8a !important;">');
+            s=s.replace('.dp-clear{background:#fff;border:1px solid #c98a8a;color:#8f1d1d;', '.dp-clear{background:#fff !important;border:1px solid #c98a8a !important;color:#8f1d1d !important;');
+            return s;});
+          edit('vercel.json',s=>{const j=JSON.parse(s);j.redirects=j.redirects||[];
+            for(const src of ['/blog/faceless-series','/blog/faceless-series/']) if(!j.redirects.some(r=>r.source===src)) j.redirects.push({source:src,destination:'/guides/faceless-series',permanent:false});
+            return JSON.stringify(j,null,2)+'\n';});
+          console.log('sender check', fs.readFileSync('lib/automation.js','utf8').includes('noaf@manasadigital.com'));
+          NODE
+          node build-content.js || true
+          git config user.name "manasa-fix"
+          git config user.email "noaf@manasadigital.com"
+          rm -f .github/workflows/fix4.yml
+          git add -A
+          git commit -m "fix guides final: campaign css, clear button, faceless card, sitemap" || echo nothing
+          git push
