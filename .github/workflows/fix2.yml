@@ -1,0 +1,51 @@
+name: fix2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Repair build
+        run: |
+          set -e
+          git checkout HEAD~1 -- campaign/article.html campaign/lead.js campaign/style.css || git checkout HEAD~2 -- campaign/article.html campaign/lead.js campaign/style.css
+          cat > /tmp/fix2.js <<'EOF'
+          const fs=require('fs'),path=require('path');const root=process.cwd();
+          function walk(d,a=[]){for(const e of fs.readdirSync(d,{withFileTypes:true})){if(['.git','node_modules','dist'].includes(e.name))continue;const p=path.join(d,e.name);if(e.isDirectory())walk(p,a);else a.push(p);}return a;}
+          const rel=p=>path.relative(root,p);
+          // build-content: publish guides index + 404, sitemap entries
+          let bc=path.join(root,'build-content.js');let s=fs.readFileSync(bc,'utf8');
+          console.log('BUILD LINES');s.split('\n').forEach((l,i)=>{if(/publicFiles|sitemap|guides\/|campaign|404/.test(l))console.log(i+1,l.trim().slice(0,220));});
+          if(!s.includes("'guides/index.html'"))s=s.replace("'guides/first-campaign.html'","'guides/first-campaign.html', 'guides/index.html', '404.html'");
+          if(!s.includes("'/guides/'")&&!s.includes('"/guides/"')){s=s.replace("'/guides/first-campaign'","'/guides/', '/guides/first-campaign'");s=s.replace('"/guides/first-campaign"','"/guides/", "/guides/first-campaign"');}
+          fs.writeFileSync(bc,s);
+          // remove prompts resource everywhere in lib
+          for(const f of ['lib/guide-download.js','lib/guide-files.js','lib/guides.js']){let p=path.join(root,f);if(!fs.existsSync(p))continue;let t=fs.readFileSync(p,'utf8'),o=t;t=t.replace(/prompts:\s*\{[\s\S]*?\n\s*\},?/,'');t=t.replace(/'ai-prompts':\s*\{[\s\S]*?\n\s*\},?/,'');t=t.replace(/\{[^}]*ai-prompts-guide\.pdf[^}]*\},?/g,'');if(t!==o){fs.writeFileSync(p,t);console.log('cleaned',f);}}
+          // delete prompts pdf files
+          for(const p of walk(root)){if(/ai-prompts|prompts-guide/i.test(path.basename(p))){fs.rmSync(p);console.log('deleted',rel(p));}}
+          // guard guideForm handler
+          let idx=path.join(root,'index.html');let h=fs.readFileSync(idx,'utf8');h=h.replace(/getElementById\(['"]guideForm['"]\)\./g,"getElementById('guideForm')?.");fs.writeFileSync(idx,h);
+          // diagnostics
+          for(const pat of ['ai-prompts','guideForm','/#guide','5 برومبتات','٥ برومبتات']){let hits=[];for(const p of walk(root).filter(p=>/\.(html|js|json|xml|md)$/.test(p)&&!rel(p).startsWith('.github'))){let t=fs.readFileSync(p,'utf8');if(t.includes(pat))hits.push(rel(p));}console.log('REMAIN',pat,hits.join(','));}
+          for(const g of ['10-agents','10-employees','faceless-series','first-campaign','index']){let p=path.join(root,'guides',g+'.html');console.log('GUIDE',g,fs.existsSync(p)?(fs.readFileSync(p,'utf8').match(/<form/g)||[]).length+' forms':'MISSING');}
+          console.log('campaign dir',fs.existsSync(path.join(root,'campaign'))?fs.readdirSync(path.join(root,'campaign')).join(','):'none');
+          EOF
+          node /tmp/fix2.js
+          node build-content.js
+          ls dist/guides dist/404.html dist/campaign
+          grep -o "guides/[^<]*" dist/sitemap.xml | head -20 || true
+          rm -f .github/workflows/fix-guides.yml .github/workflows/fix2.yml
+          git config user.name "Manasa Digital"
+          git config user.email "noaf@manasadigital.com"
+          git add -A
+          git status --short
+          git commit -m "Repair guides build and publish index" || echo NOTHING
+          git push
