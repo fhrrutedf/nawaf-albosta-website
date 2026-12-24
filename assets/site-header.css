@@ -37,3 +37,12 @@
   .unified-header .has-submenu.submenu-dismissed .submenu { display:none; }
   .unified-header .has-submenu.submenu-dismissed:focus-visible { outline:3px solid var(--focus,#B51823); }
 }
+
+/* Mobile menu: dark panel + clear contrast (2026-12-24) */
+@media (max-width:1200px){
+ .site-header.unified-header .site-nav.open{background:#0b0b0b;color:#fff;gap:6px;justify-content:flex-start;padding:12px 10px 16px}
+ .site-header.unified-header .site-nav.open a{color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;min-height:50px;padding:11px 14px;font-size:16px;font-weight:800;flex:none;width:100%;box-sizing:border-box}
+ .site-header.unified-header .site-nav.open a[aria-current="page"]{background:rgba(227,30,36,.22);color:#ffb3b8}
+ .site-header.unified-header .site-nav.open a.nav-cta{background:#c9141b;color:#fff!important;justify-content:center}
+ .site-header.unified-header .site-nav.open .submenu a{min-height:44px;font-size:15px}
+}
