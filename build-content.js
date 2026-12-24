@@ -34,7 +34,7 @@ const publicFiles = [
   'admin/pricing.js', 'admin/pricing.css', 'admin/pricing-engine.js',
   'campaign/article.html', 'guides/first-campaign.html', 'guides/index.html', '404.html',
   'campaign/lead.js', 'campaign/style.css',
-  'guides/10-agents.html', 'guides/10-employees.html', 'guides/faceless-series.html', 'guides/lead.js',
+  'guides/10-agents.html', 'guides/10-employees.html', 'guides/faceless-series.html', 'guides/lead.js', 'guides/whatsapp-claude-code-chatgpt.html',
   'courses/ai-for-teachers.html', 'courses/ai-founder.html', 'courses/idea-to-dollar.html', 'tracks/marketers.html',
   'en/about.html', 'en/works.html', 'en/index.html',
   'industries/real-estate.html', 'industries/ecommerce.html',
