@@ -59,7 +59,40 @@
 <script src="/assets/deepen-courses.js" defer></script><script src="/assets/deep-b.js" defer></script>
 <link rel="alternate" type="application/rss+xml" title="نواف البوسطة — المقالات" href="https://www.manasadigital.com/feed.xml">
 <script type="application/ld+json" data-hybrid-brand>{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.manasadigital.com/#organization", "name": "Manasa Digital", "url": "https://www.manasadigital.com/", "founder": {"@id": "https://www.manasadigital.com/#nawaf"}}, {"@type": "Person", "@id": "https://www.manasadigital.com/#nawaf", "name": "نواف البوسطة", "url": "https://www.manasadigital.com/about", "jobTitle": "مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال", "worksFor": {"@id": "https://www.manasadigital.com/#organization"}}]}</script>
-<link rel="stylesheet" href="/assets/manasa.css"></head>
+<link rel="stylesheet" href="/assets/manasa.css"><style>
+body.dc-page{background:#0d0d0d}
+body.dc-page main{padding-top:14px}
+body.dc-page .breadcrumb{color:#bdbdbd;margin:6px 0 14px}
+body.dc-page .breadcrumb a{color:#ff8a91}
+body.dc-page .product-hero{background:linear-gradient(135deg,#1a0505,#141414 55%);color:#fff;border:1px solid #3a1114;border-radius:22px;padding:26px;margin:0 0 16px}
+body.dc-page .product-hero h1,body.dc-page .product-hero p{color:#fff}
+body.dc-page .product-hero .price-box{background:#1d1d1d;border:1px solid #333}
+body.dc-page .stats{margin:0 0 8px}
+body.dc-page .stats-note{color:#cfcfcf;margin:6px 0 12px}
+body.dc-page .dc-toc{margin:10px 0 14px}
+body.dc-page .dc-toc a{background:#171717;color:#fff;border-color:#3a1114}
+body.dc-page .course-section,body.dc-page .faq-box{background:#171717;color:#f2f2f2;border:1px solid #2c2c2c;border-inline-start:4px solid #e31e24;border-radius:18px;padding:22px;margin:14px 0}
+body.dc-page .course-section h2,body.dc-page .faq-box h2,body.dc-page .course-section h3{color:#fff;margin-top:0}
+body.dc-page .course-section p,body.dc-page .faq-box p,body.dc-page .course-section li{color:#e6e6e6}
+body.dc-page .course-section a,body.dc-page .faq-box a{color:#ff8a91}
+body.dc-page .cards-grid article,body.dc-page .dc-card{background:#101010;border:1px solid #2c2c2c;border-radius:16px;color:#f2f2f2}
+body.dc-page blockquote{background:#101010;border-inline-start:4px solid #e31e24;border-radius:12px;padding:14px 16px;color:#f2f2f2;margin:12px 0}
+body.dc-page details{background:#101010;border:1px solid #2c2c2c;border-radius:12px;padding:12px 16px;margin:10px 0;color:#f2f2f2}
+body.dc-page summary{color:#fff;font-weight:700;cursor:pointer}
+body.dc-page .dc-compare{width:100%;border-collapse:collapse;color:#f2f2f2}
+body.dc-page .dc-compare th,body.dc-page .dc-compare td{border:1px solid #333;padding:10px;text-align:start}
+body.dc-page .dc-compare thead th{background:#2a0a0c;color:#fff}
+body.dc-page .check-list{list-style:none;padding:0;display:grid;gap:10px}
+body.dc-page .check-list li{padding-inline-start:30px;position:relative}
+body.dc-page .check-list li::before{content:"✓";position:absolute;inset-inline-start:0;color:#ff4d55;font-weight:800}
+body.dc-page .reg-steps{list-style:none;counter-reset:step;padding:0;display:grid;gap:12px;margin:14px 0 0}
+body.dc-page .reg-steps li{counter-increment:step;padding-inline-start:46px;position:relative;font-weight:600;color:#f2f2f2}
+body.dc-page .reg-steps li::before{content:counter(step);position:absolute;inset-inline-start:0;top:-2px;width:32px;height:32px;border-radius:50%;background:#e31e24;color:#fff;display:grid;place-items:center;font-weight:800}
+body.dc-page .final-cta{background:linear-gradient(135deg,#2a0a0c,#141414);color:#fff;border:1px solid #3a1114;border-radius:20px;padding:26px;margin:14px 0 22px;text-align:center}
+body.dc-page .final-cta h2,body.dc-page .final-cta p{color:#fff}
+@media(max-width:640px){body.dc-page .product-hero,body.dc-page .course-section,body.dc-page .faq-box{padding:18px}}
+</style>
+</head>
 <body class="has-sticky-cta courses-academy dc-page">
 <header class="site-header unified-header" data-alt-language-url="/en/courses/ai-for-teachers" data-has-language-equivalent="true"><div class="wrap site-header-inner">
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-text"><b>Manasa Digital</b><span>تدريب وأتمتة الذكاء الاصطناعي</span></span></a>
@@ -113,15 +146,15 @@
     <div class="stat"><b>40</b><span>أمراً تعليمياً</span></div>
   </div>
   <p class="stats-note">وصول دائم عبر Telegram · ضمان استرجاع كامل لمدة 7 أيام · لا يُشترط لابتوب</p>
-  <nav class="dc-toc" aria-label="أقسام الصفحة"><a href="#free-lesson">درس مجاني</a><a href="#curriculum">محاور الكورس</a><a href="#samples">نماذج المخرجات</a><a href="#compare">أين يذهب وقتك؟</a><a href="#offer">ماذا يشمل التسجيل؟</a><a href="#faq">الأسئلة الشائعة</a></nav>
+  <nav class="dc-toc" aria-label="أقسام الصفحة"><a href="#who">لمن هذه الدورة؟</a><a href="#samples">نماذج المخرجات</a><a href="#free-lesson">درس مجاني</a><a href="#curriculum">محاور الكورس</a><a href="#compare">أين يذهب وقتك؟</a><a href="#trainer">المدرب</a><a href="#offer">ماذا يشمل التسجيل؟</a><a href="#faq">الأسئلة الشائعة</a></nav>
 
 
-  <article class="course-section">
+  <article class="course-section" id="who">
     <h2>لمن هذه الدورة؟</h2>
     <p>للمعلمين من مختلف التخصصات والمراحل. ابدأ من هاتفك دون خبرة تقنية، وطبّق الشرح على درس من كتابك.</p>
     <p>ستبني مساعداً يعتمد على كتبك، وتُعدّ خطة درس ومذكرة PDF وشرائح وخرائط ذهنية وفيديو تعليمياً. وستنشئ بنك أسئلة واختباراً للطباعة وبطاقات مراجعة وخطة أسبوعية ونظاماً لمتابعة طلابك.</p>
   </article>
-  <section class="course-section" id="samples" aria-label="نماذج من مخرجات الكورس">
+  <span id="outputs"></span><section class="course-section" id="samples" aria-label="نماذج من مخرجات الكورس">
     <h2>نماذج من مخرجات الكورس</h2>
     <p style="color:var(--muted);">نماذج تعليمية من السياق السوري، توضح شكل المخرجات التي ينتجها المتدرب — عروض وقصص، ووسائل بصرية، وتحضير وتقويم.</p>
     <div class="cards-grid">
@@ -181,7 +214,7 @@
 
 
 
-  <article class="course-section" id="compare">
+  <span id="time"></span><article class="course-section" id="compare">
     <h2>أين يذهب وقتك؟</h2>
     <table class="dc-compare">
     <caption>مقارنة توضيحية لطريقة العمل — لا وعد بنتيجة رقمية</caption>
@@ -200,27 +233,29 @@
 <blockquote><strong>العروض التقديمية</strong><p>«هلق صار عندي عرض بقدر راجعه وعدل عليه بثواني بدل ما صمم كل شي من الصفر.»</p><a href="https://course.manasadigital.com/images/testimonials/testimonial-2.jpg" target="_blank" rel="noopener">صورة الرسالة الأصلية عن العروض التقديمية ↗</a></blockquote>
 <blockquote><strong>الفيديو التعليمي</strong><p>«تعلمت كيف اكتب سيناريو مرتب، وقسم الشرح لمشاهد، وحدد شو يطلع ع الشاشة وشو ينحكى بصوت.»</p><a href="https://course.manasadigital.com/images/testimonials/testimonial-3.jpg" target="_blank" rel="noopener">صورة الرسالة الأصلية عن الفيديو التعليمي ↗</a></blockquote>
 </section>
-  <article class="course-section">
+  <article class="course-section" id="trainer">
     <h2>معلومات المدرب</h2>
     <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;">
       <img src="/assets/nawaf-portrait.webp" alt="نواف أحمد الإبراهيم البوسطة — مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال" width="120" height="120" style="width:120px;height:120px;border-radius:16px;object-fit:cover;border:1px solid var(--line);" loading="lazy">
       <div style="flex:1;min-width:220px;">
         <h3 style="margin-top:0;">نواف أحمد الإبراهيم البوسطة</h3>
         <p style="margin-bottom:10px;">مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال من سوريا، متخصص في الذكاء الاصطناعي منذ 2023. درّب +800 متدرب ومتدربة في 90 دورة و130 ورشة تقريباً.</p>
-        <p style="color:var(--muted);margin-bottom:10px;">+800 متدرب ومتدربة · 90 دورة · 130 ورشة · +3 سنوات خبرة — بحسب إحصاء المدرب.</p>
         <p style="margin:0;"><a href="/about">اقرأ قصته كاملة ←</a></p>
       </div>
     </div>
   </article>
 
-  <article class="course-section" id="offer">
-    <h2>ماذا يشمل التسجيل؟</h2>
+  <span id="includes"></span><article class="course-section" id="offer">
+    <h2>ماذا يشمل التسجيل؟ الدعم والاسترجاع</h2>
     <ul class="check-list">
-      <li>الكورس كاملاً مسجلاً (نحو 4.5 ساعات عملية)</li>
+      <li>الكورس كاملاً مسجلاً، بلا جلسات مباشرة</li>
       <li>ملفات PDF وقوالب العمل الجاهزة للتطبيق المباشر</li>
       <li>40 أمراً تعليمياً مخصصاً لصياغة الدروس والأسئلة</li>
       <li>متابعة عبر واتساب للدخول والاستخدام، وقد يستغرق الرد بعض الوقت.</li>
-      <li>وصول دائم إلى الدروس المسجّلة عبر Telegram</li>
+      <li>وصول دائم وشخصي إلى الدروس المسجّلة عبر Telegram</li>
+      <li>ضمان استرجاع كامل المبلغ خلال 7 أيام إن لم يناسبك الكورس — برسالة واتساب واحدة</li>
+      <li>الأدوات المستخدمة مجانية ضمن خططها المجانية؛ لا رسوم خفية ضمن رسوم الكورس</li>
+      <li>راجع مخرجات الذكاء الاصطناعي قبل استخدامها مع طلابك — المراجعة والقرار التربوي بيدك كمعلم</li>
     </ul>
     <div class="price-box">
       <div>
@@ -229,17 +264,15 @@
       </div>
       <a class="button" style="margin:0;" href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86." target="_blank" rel="noopener">احجز مقعدك الآن</a>
     </div>
-    <div class="guarantee-badge">🛡️ ضمان استرجاع كامل المبلغ خلال 7 أيام — التسجيل والدفع عبر واتساب.</div>
   </article>
 
   <article class="course-section">
     <h2>آلية التسجيل</h2>
-    <ol style="margin:14px 0 0;padding-inline-start:22px;display:grid;gap:10px;">
+    <ol class="reg-steps">
       <li style="font-weight:600;">اضغط «احجز مقعدك الآن» وراسلنا واتساب.</li>
       <li style="font-weight:600;">نرسل لك تفاصيل الدفع — الدفع يدوياً عبر واتساب.</li>
       <li style="font-weight:600;">أرسل تفاصيل الدفع عبر واتساب. بعد التحقق نرسل لك رابط الوصول الدائم عبر Telegram.</li>
     </ol>
-    <p style="margin-top:14px;"><a class="button" style="margin:0;" href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86." target="_blank" rel="noopener">ابدأ التسجيل عبر واتساب</a></p>
   </article>
 
   <section class="faq-box" id="faq" aria-label="الأسئلة الشائعة">
@@ -254,27 +287,16 @@
     <details><summary>هل أحصل على شهادة؟</summary><p>الشهادة ليست ضمن محتوى الكورس المسجّل نفسه؛ إن احتجتها لجهة عملك، اسألنا عبر واتساب قبل التسجيل عن الخيارات المتاحة حتى تقرر بوضوح.</p></details>
   </section>
 
-  <article class="course-section">
-    <h2>الدعم والاسترجاع</h2>
-    <ul class="check-list">
-      <li>الوصول الدائم عبر Telegram ومساعدة عبر واتساب عند الحاجة</li>
-      <li>لتفعيل التسجيل أرسل تفاصيل الدفع عبر واتساب</li>
-      <li>ضمان استرجاع كامل المبلغ خلال 7 أيام إن لم يناسبك الكورس — برسالة واتساب واحدة</li>
-      <li>الوصول دائم وشخصي لحسابك</li>
-      <li>الأدوات المستخدمة مجانية ضمن خططها المجانية؛ لا رسوم خفية ضمن رسوم الكورس</li>
-      <li>راجع مخرجات الذكاء الاصطناعي قبل استخدامها مع طلابك — المراجعة والقرار التربوي بيدك كمعلم</li>
-    </ul>
-  </article>
 
   <section class="course-section" aria-label="أي مسار يناسبك؟">
     <h2>خيارات التدريب للأفراد والجهات</h2>
     <div class="dc-route">
       <div class="dc-card"><span class="dc-who">أنا معهد أو مدرسة</span><h3>برنامج شراكة لفريقك</h3><p>برنامج الذكاء الاصطناعي للمعلمين عبر معهدك: 6 جلسات مباشرة (12 ساعة) وحقيبة تطبيقية لكل معلم.</p><a href="/institutes">تفاصيل شراكة المعاهد</a></div>
       <div class="dc-card"><span class="dc-who">أنا شركة</span><h3>تدريب وأتمتة للشركات</h3><p>تدريب فرق العمل وأنظمة الذكاء الاصطناعي وأتمتة الأعمال عبر Manasa Digital.</p><a href="/companies">استكشف حلول الشركات</a></div>
-      <div class="dc-card"><span class="dc-who">أنا معلم</span><h3>الكورس المسجل</h3><p>نحو 4.5 ساعة مسجلة بالكامل، بلا جلسات مباشرة، ووصول دائم عبر Telegram بوقتك المناسب.</p><a href="#offer">ماذا يشمل التسجيل؟</a></div>
+      <div class="dc-card"><span class="dc-who">أنا معلم</span><h3>الكورس المسجل</h3><p>ابدأ من درس في مادتك وطبّق خطوة بخطوة من هاتفك.</p><a href="#offer">ماذا يشمل التسجيل؟</a></div>
     </div>
   </section>
-  <section class="final-cta"><h2>ابدأ بدرس من مادتك</h2><p>سجّل وفعّل اشتراكك عبر واتساب بعد التحقق من الدفع — وصول دائم وضمان استرجاع 7 أيام.</p><a class="button" href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86." target="_blank" rel="noopener">ابدأ التسجيل عبر واتساب</a></section>
+  <section class="final-cta"><h2>ابدأ بدرس من مادتك</h2><p>سجّل وفعّل اشتراكك عبر واتساب بعد التحقق من الدفع.</p><a class="button" href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86." target="_blank" rel="noopener">ابدأ التسجيل عبر واتساب</a></section>
 </main>
 
 <div class="sticky-cta">
