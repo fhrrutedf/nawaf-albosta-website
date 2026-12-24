@@ -267,7 +267,7 @@ window.SITE_CONFIG = {
 <a href="/companies">الشركات</a>
 <div class="has-submenu"><a href="/courses">الكورسات</a><div class="submenu"><a href="/courses">كل الكورسات</a><a href="/courses/ai-for-teachers">الذكاء الاصطناعي للمعلمين</a></div></div>
 <a href="/works">الأعمال</a>
-<div class="has-submenu"><a href="/blog">المقالات والموارد</a><div class="submenu"><a href="/blog">المقالات والأدلة</a><a href="/#guide">الدليل المجاني</a><a href="/#resources">مكتبة الموارد</a></div></div>
+<div class="has-submenu"><a href="/blog">المقالات والموارد</a><div class="submenu"><a href="/blog">المقالات والأدلة</a><a href="/guides/">الدليل المجاني</a><a href="/#resources">مكتبة الموارد</a></div></div>
 <div class="has-submenu"><a href="/about">عن نواف</a><div class="submenu"><a href="/about">السيرة والقصة</a><a href="/assets/nawaf-cv.pdf" target="_blank" rel="noopener">السيرة الذاتية (PDF)</a><a href="/assets/nawaf-portfolio.pdf" target="_blank" rel="noopener">ملف الأعمال (PDF)</a></div></div>
 <a href="/contact" class="btn btn-red btn-sm nav-cta">تواصل معنا</a>
 <span class="header-controls" id="headerControls"></span>
@@ -354,7 +354,7 @@ window.SITE_CONFIG = {
           <h3>تصميم مواد تعليمية</h3>
           <p>شاهد كيف يحوّل نواف مفهوماً من المنهج إلى شرح بصري ونشاط صفي واختبار قابل للطباعة.</p>
           <a class="btn btn-red" href="/courses/ai-for-teachers">نماذج من الكورس</a>
-          <a class="btn btn-ghost" href="#guide">الدليل المجاني</a>
+          <a class="btn btn-ghost" href="/guides/">الدليل المجاني</a>
         </article>
       </div>
     </div>
@@ -533,45 +533,7 @@ window.SITE_CONFIG = {
       <p style="margin-top:18px;"><a class="btn btn-ghost" href="/blog">عرض جميع المقالات</a></p>
 
       <!-- الدليل المجاني -->
-      <div class="guide-grid" id="guide" style="margin-top:64px;">
-        <div>
-          <span class="kicker">دليل مجاني</span>
-          <h2 style="font-size:clamp(28px,4.4vw,40px);font-weight:900;">دليل البدء العملي مع <span class="red">الذكاء الاصطناعي</span></h2>
-          <p style="color:var(--muted);margin-top:14px;font-size:17.5px;">دليل PDF مركّز يجمع <b style="color:var(--ink);">خمسة برومبتات أساسية</b> جاهزة للنسخ والتطبيق فوراً على شغلك — هي نفس البرومبتات التي أبدأ بها مع كل متدرب، مهما كان مجاله: معلماً أو مدير مشاريع أو مسوّقاً أو صانع محتوى.</p>
-          <div class="guide-inside">
-            <div class="gi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>١ — خطة عمل أو درس</b><span>برومبت يحوّل هدفك إلى خطة منظمة: أهداف وخطوات ومهام مرتبة قابلة للتنفيذ.</span></div></div>
-            <div class="gi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>٢ — تبسيط فكرة صعبة</b><span>برومبت يحوّل أي فكرة معقدة إلى شرح واضح يناسب جمهورك، مع مثال من حياتهم اليومية.</span></div></div>
-            <div class="gi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>٣ — أسئلة واختبار</b><span>برومبت أسئلة متوازنة على مستويات مختلفة مع مفتاح إجابة منفصل — للتقويم أو لاختبار فهم فريقك وجمهورك.</span></div></div>
-            <div class="gi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>٤ — هيكل عرض تقديمي</b><span>من نصّك الخام إلى هيكل عرض من ١٠ شرائح في دقائق — لدرس أو اجتماع أو عرض عميل.</span></div></div>
-            <div class="gi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>٥ — أسئلة نقاش</b><span>برومبت أسئلة تفتح نقاشاً حقيقياً وتكشف مستوى الفهم — في الصف أو الاجتماع أو فريق العمل.</span></div></div>
-          </div>
-          <div class="sample">
-            <div class="lbl"><span>عيّنة من الدليل — برومبت الاختبار المتوازن</span><button class="copy-btn" id="copyPrompt" type="button">نسخ البرومبت</button></div>
-            <p>«أنشئ اختباراً في مادة [المادة] للصف [الصف] عن درس «[العنوان]» مكوّناً من: ٥ أسئلة اختيار من متعدد، و٣ أسئلة صح/خطأ، وسؤالين مقاليين قصيرين. وزّع الأسئلة على مستويات بلوم، وضع مفتاح الإجابة كاملاً في النهاية بعد خط فاصل، ونسّق الناتج جاهزاً للطباعة.»</p>
-          </div>
-        </div>
-        <div class="form-card">
-          <div id="nlFormWrap">
-            <h3>اشترك واحصل على الدليل المجاني</h3>
-            <p class="sub">سجّل بريدك ليصلك ملف الـ PDF مباشرة وتنضم للنشرة الأسبوعية العملية.</p>
-            <form id="newsletterForm" novalidate>
-              <div hidden><label>الموقع الإلكتروني <input name="website" tabindex="-1" autocomplete="off"></label></div>
-              <div class="field"><label for="nlName">الاسم</label><input id="nlName" name="name" type="text" required minlength="2" maxlength="100" placeholder="اسمك الكريم" /></div>
-              <div class="field"><label for="nlEmail">البريد الإلكتروني</label><input id="nlEmail" name="email" type="email" required maxlength="254" placeholder="you@example.com" dir="ltr" /></div>
-              <div class="field"><label for="nlRole">مجالك</label><select id="nlRole" name="role" required><option value="">اختر مجالك</option><option>معلّم</option><option>مسوّق</option><option>صاحب مشروع</option><option>صانع محتوى</option><option>أخرى</option></select></div>
-              <p class="form-err" id="nlErr" role="alert"></p>
-              <button class="btn btn-red btn-block" type="submit" id="nlBtn">أرسل لي الدليل المجاني</button>
-              <p class="privacy">بتسجيلك أنت توافق على <a href="/privacy.html">سياسة الخصوصية</a>. لا رسائل مزعجة أبداً.</p>
-            </form>
-          </div>
-          <div class="dl-done" id="nlDone">
-            <span class="ok"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-            <h4>أهلاً بك! دليلك جاهز</h4>
-            <p>يمكنك تحميل الملف الآن مباشرة:</p>
-            <a class="btn btn-red" id="nlDownload" download>تحميل الدليل (PDF)</a>
-          </div>
-        </div>
-      </div>
+      
 
       <div id="resources" class="center">
         <a class="btn btn-ghost" href="/tracks/marketers">أدلة للمسوّقين وصنّاع المحتوى</a>

@@ -249,7 +249,7 @@
     'واتساب': 'WhatsApp',
     'مركز المحتوى والمقالات': 'Content & Articles Hub',
     'مقالات وأدلة عملية عن توظيف الذكاء الاصطناعي في الشغل اليومي للمعلمين، المسوّقين، وصنّاع المحتوى.': 'Practical articles and guides on applying AI in daily work for teachers, marketers, and creators.',
-    'حمّل دليل ٥ برومبتات مجاني': 'Download 5 Free Prompts Guide',
+    'تصفّح الأدلة المجانية': 'Download 5 Free Prompts Guide',
     'اقرأ المزيد ←': 'Read more →',
     'شارك المقال': 'Share Article',
     'محتويات المقال': 'Table of Contents',

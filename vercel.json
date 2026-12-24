@@ -156,6 +156,21 @@
       "source": "/terms/",
       "destination": "/terms.html",
       "statusCode": 301
+    },
+    {
+      "source": "/campaign",
+      "destination": "/guides/first-campaign",
+      "permanent": true
+    },
+    {
+      "source": "/campaign/",
+      "destination": "/guides/first-campaign",
+      "permanent": true
+    },
+    {
+      "source": "/guides/ai-prompts",
+      "destination": "/guides/",
+      "permanent": false
     }
   ],
   "rewrites": [

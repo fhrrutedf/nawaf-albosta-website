@@ -8,7 +8,7 @@ const pages = [
   ['works.html', '/works', '/en/works'], ['en/works.html', '/en/works', '/works'],
   ['contact.html', '/contact'], ['homs.html', '/homs'], ['links.html', '/links/'], ['privacy.html', '/privacy.html'],
   ['terms.html', '/terms.html'], ['programs.html', '/programs'], ['work-with-me.html', '/work-with-me'],
-  ['campaign/index.html', '/campaign/'], ['campaign/article.html', '/campaign/article.html'],
+  ['guides/first-campaign.html', '/guides/first-campaign'], ['campaign/article.html', '/campaign/article.html'],
   ['courses/ai-for-teachers.html', '/courses/ai-for-teachers'], ['tracks/marketers.html', '/tracks/marketers'],
   ['services/ai-automation.html', '/services/ai-automation', '/en/services/ai-automation'],
   ['en/services/ai-automation.html', '/en/services/ai-automation', '/services/ai-automation']

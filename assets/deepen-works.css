@@ -95,3 +95,5 @@ input[type=checkbox]{width:22px;height:22px;flex:none}
 .dp-pills button.dp-pill:hover{background:var(--dp-soft)!important}
 .dp-pills button.dp-pill.active{background:var(--dp-ink)!important;color:#fff!important}
 button.dp-clear{background:#fff!important;color:var(--dp-red-text)!important}
+
+/* guides-clear-fix */ button.dp-clear{background:#fff!important;color:#b91c1c!important;border-color:#b91c1c!important}

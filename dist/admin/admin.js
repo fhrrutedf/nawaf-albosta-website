@@ -48,12 +48,12 @@ function stripNotesFields(notes) {
 // نوع الدفعة: العمود عند وجوده (بعد migration 20261209000001)، وإلا من notes.
 function batchTypeOf(item) {
   return (item.batch_type || '').trim()
-    || extractNotesField(item.notes, 'نوع الدفعة');
+    || (typeof item.subject === 'string' ? '' : extractNotesField(item.notes, 'نوع الدفعة'));
 }
 // موضوع رسالة التواصل: من notes (الصفوف الجديدة) أو من city إن كان أحد
 // مواضيع النموذج القديم (الصفوف القديمة) أو من عمود subject إن أُضيف لاحقاً.
 function topicOf(item) {
-  if (item.subject) return String(item.subject).trim();
+  if (typeof item.subject === 'string') return item.subject.trim();
   const fromNotes = extractNotesField(item.notes, 'الموضوع');
   if (fromNotes) return fromNotes;
   const city = String(item.city || '').trim();
@@ -62,27 +62,28 @@ function topicOf(item) {
 // المدينة الحقيقية فقط — قيمة city التي هي موضوع رسالة قديم ليست مدينة.
 function realCityOf(item) {
   const city = String(item.city || '').trim();
-  return KNOWN_CONTACT_TOPICS.includes(city) ? '' : city;
+  return typeof item.subject !== 'string' && KNOWN_CONTACT_TOPICS.includes(city) ? '' : city;
 }
 function countryOf(item) {
-  return (item.country || '').trim() || extractNotesField(item.notes, 'الدولة');
+  return (item.country || '').trim() || (typeof item.subject === 'string' ? '' : extractNotesField(item.notes, 'الدولة'));
 }
 function emailOf(item) {
-  return (item.email || '').trim() || extractNotesField(item.notes, 'البريد');
+  return (item.email || '').trim() || (typeof item.subject === 'string' ? '' : extractNotesField(item.notes, 'البريد'));
 }
 function cooperationOf(item) {
-  return (item.cooperation_type || '').trim() || extractNotesField(item.notes, 'نوع التعاون');
+  return (item.cooperation_type || '').trim() || (typeof item.subject === 'string' ? '' : extractNotesField(item.notes, 'نوع التعاون'));
 }
 // ما يظهر في شارة البطاقة كـ «نوع الطلب»: الموضوع الدقيق وحده عندما يوجد
 // (وهو أدق من service_type للصفوف القديمة التي حُفظت بالافتراضي الخاطئ
 // 'تدريب معلمين' — فيُحجب الافتراضي)، وإلا نوع التعاون القديم + service_type
 // معاً عندما يوجدان (صفوف المعاهد القديمة)، وإلا service_type.
 function requestLabelOf(item) {
+  if (item.service_type === 'جلسة استشارية مجانية للشركات') return item.service_type;
   const topic = topicOf(item);
   if (topic) return topic;
   const coop = cooperationOf(item);
   const service = (item.service_type || '').trim();
-  return [coop, service].filter(Boolean).join(' · ') || 'تدريب';
+  return [coop, service].filter(Boolean).join(' · ') || 'طلب تواصل';
 }
 /* CRM field helpers — END */
 let editingSlug = null;
@@ -293,7 +294,7 @@ function updateCourseScore() {
   const checks = [
     Boolean(form.elements.title.value.trim()),
     Boolean(cd.subtitle),
-    Boolean(cd.promo_video || form.elements.cover_image?.value.trim()),
+    Boolean(cd.promo_video || coverField()?.value.trim()),
     Boolean(cd.cta_text),
     cd.pain_points.length >= 2,
     cd.who_for.length >= 1,
@@ -410,7 +411,7 @@ function setEditMode(entry) {
   form.elements.description.value = entry.description || '';
   form.elements.body.value = entry.body || '';
   form.elements.link.value = entry.link || '';
-  if (form.elements.cover_image) form.elements.cover_image.value = entry.cover_image || '';
+  if (coverField()) coverField().value = entry.cover_image || '';
   if (form.elements.cover_alt) form.elements.cover_alt.value = entry.cover_alt || '';
   if (form.elements.og_image) form.elements.og_image.value = entry.og_image || '';
   form.elements.en_title.value = entry.en_data?.title || '';
@@ -630,7 +631,7 @@ function renderCrm(data) {
   data.leads.forEach(item => {
     const card = document.createElement('div');
     card.className = 'content-item';
-    card.innerHTML = `<span class="badge">${esc(item.role)} · ${esc(item.source)}</span><h3>${esc(item.name)}</h3><p dir="ltr" style="text-align:right">${esc(item.email)}</p>`;
+    card.innerHTML = `<span class="badge">${esc(item.role)} · ${esc(item.source)}${item.campaign ? ' · ' + esc(item.campaign) : ''}</span><h3>${esc(item.name)}</h3><p dir="ltr" style="text-align:right">${esc(item.phone || item.email)}</p>${item.task ? `<p>أكتر مهمة متكررة: ${esc(item.task)}</p>` : ''}${item.notes ? `<p>${esc(item.notes)}</p>` : ''}`;
     const actions = document.createElement('div');
     actions.className = 'item-actions';
     actions.append(
@@ -652,18 +653,22 @@ function renderCrm(data) {
     const city = realCityOf(item);
     const country = countryOf(item);
     const email = emailOf(item);
-    const userNotes = stripNotesFields(item.notes);
+    const userNotes = typeof item.subject === 'string' ? (item.notes || '') : stripNotesFields(item.notes);
+    const received = item.created_at ? new Date(item.created_at) : null;
+    const receivedText = received && Number.isFinite(received.getTime())
+      ? new Intl.DateTimeFormat('ar', { dateStyle: 'medium', timeStyle: 'short' }).format(received) : '';
     const badgeParts = [
       batch ? `دفعة: ${batch}` : '',
       requestLabelOf(item),
-      `فريق: ${item.team_size || item.teachers_count || '—'}`
+      item.team_size || item.teachers_count ? `فريق: ${item.team_size || item.teachers_count}` : ''
     ].filter(Boolean).join(' · ');
     const infoParts = [
       item.contact_name ? `الاسم: ${item.contact_name}` : '',
       item.phone ? `الهاتف: ${item.phone}` : '',
       country ? `الدولة: ${country}` : '',
       city ? `المدينة: ${city}` : '',
-      email ? `البريد: ${email}` : ''
+      email ? `البريد: ${email}` : '',
+      receivedText ? `الاستلام: ${receivedText}` : ''
     ].filter(Boolean).join(' · ');
     card.innerHTML = `<span class="badge">${esc(badgeParts)}</span><h3>${esc(item.organization_name)}</h3><p>${esc(infoParts)}${userNotes ? `<br>ملاحظات: ${esc(userNotes)}` : ''}</p>`;
     const actions = document.createElement('div');
@@ -741,9 +746,127 @@ async function loadCrm() {
 
 loadCrmBtn.addEventListener('click', loadCrm);
 
+/* Article preview + SEO gate — mirrors lib/content-render.js renderArticleBody
+   (## H2, ### H3, - / 1. lists, **bold**, links, ![alt](img), | tables |) so
+   what the editor previews is what crawlers and readers get. */
+const coverField = () => {
+  const el = form.elements.cover_image;
+  // Defensive: if a duplicate field ever returns, form.elements yields a
+  // RadioNodeList whose .value is the checked radio (usually '') — take the
+  // first non-empty value instead of silently losing the cover.
+  if (el && typeof el.length === 'number' && !el.tagName) {
+    for (const node of el) if (node.value && node.value.trim()) return node;
+    return el[0];
+  }
+  return el;
+};
+const validImageRef = value => !value || /^https:\/\/[^\s]+$/.test(value) || /^\/assets\/[^\s]+$/.test(value);
+
+/* Mirrors lib/content-render.js (2026-12-20 fix): images need alt + safe
+   src, pipe tables, H3 — preview must equal what readers/crawlers get. */
+const safeHrefPreview = h => /^(?:https:\/\/[^\s"'<>]+|\/(?![\/\s"'<>])[^\s"'<>]*)$/.test(h) && !/&(?:quot|#39|lt|gt);/.test(h);
+const safeImgPreview = h => /^(?:https:\/\/[^\s"'<>]+|\/assets\/[^\s"'<>]+)$/.test(h) && !/&(?:quot|#39|lt|gt);/.test(h);
+function renderInlinePreview(text) {
+  const stash = [];
+  const keep = html => `\u0001${stash.push(html) - 1}\u0002`;
+  const out = esc(text)
+    .replace(/!\[([^\]]*)\]\(([^\s)]+)(?:\s+&quot;([^&]*?)&quot;)?\)/g, (m, alt, src, cap) => {
+      if (!alt.trim() || !safeImgPreview(src)) return m;
+      return keep(`<figure class="article-figure"><img src="${src}" alt="${alt.trim()}" loading="lazy">${cap && cap.trim() ? `<figcaption>${cap.trim()}</figcaption>` : ''}</figure>`);
+    })
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^\s)]+)\)/g, (m, label, href) =>
+      safeHrefPreview(href) ? `<a href="${href}"${href.startsWith('https://') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>` : m);
+  return out.replace(/\u0001(\d+)\u0002/g, (_, i) => stash[Number(i)]);
+}
+const splitRowPreview = line => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+const isRowPreview = line => /^\s*\|.*\|\s*$/.test(line || '');
+
+function renderBodyPreview(rawBody) {
+  const blocks = [];
+  let para = [];
+  let list = null;
+  const flushPara = () => { if (para.length) { blocks.push(`<p>${para.map(renderInlinePreview).join('<br>')}</p>`); para = []; } };
+  const flushList = () => { if (list) { blocks.push(`<${list.tag}>${list.items.map(i => `<li>${renderInlinePreview(i)}</li>`).join('')}</${list.tag}>`); list = null; } };
+  const lines = String(rawBody || '').split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (isRowPreview(line) && isRowPreview(lines[i + 1]) && splitRowPreview(lines[i + 1]).every(c => /^:?-{3,}:?$/.test(c)) && isRowPreview(lines[i + 2])) {
+      flushPara(); flushList();
+      const header = splitRowPreview(line); const rows = []; i += 2;
+      while (i < lines.length && isRowPreview(lines[i])) { rows.push(splitRowPreview(lines[i])); i++; }
+      i--;
+      blocks.push(`<div class="article-table-wrap" tabindex="0" role="region" aria-label="جدول بيانات"><table class="article-table"><thead><tr>${header.map(h => `<th scope="col">${renderInlinePreview(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${header.map((_, j) => `<td>${renderInlinePreview(r[j] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
+    const h3 = line.match(/^###\s+(.+)$/);
+    const h2 = !h3 && line.match(/^##\s+(.+)$/);
+    const ul = line.match(/^\s*[-*]\s+(.+)$/);
+    const ol = !ul && line.match(/^\s*\d+[.)]\s+(.+)$/);
+    if (h3) { flushPara(); flushList(); blocks.push(`<h3>${renderInlinePreview(h3[1].trim())}</h3>`); }
+    else if (h2) { flushPara(); flushList(); blocks.push(`<h2>${renderInlinePreview(h2[1].trim())}</h2>`); }
+    else if (ul || ol) {
+      flushPara();
+      const tag = ul ? 'ul' : 'ol';
+      if (!list || list.tag !== tag) { flushList(); list = { tag, items: [] }; }
+      list.items.push((ul || ol)[1].trim());
+    } else if (!line.trim()) { flushPara(); flushList(); }
+    else { flushList(); para.push(line); }
+  }
+  flushPara(); flushList();
+  return blocks.join('\n');
+}
+
+function seoGateWarnings(content) {
+  const warnings = [];
+  const seoTitle = (content.meta_title || content.title || '').trim();
+  const seoDesc = (content.meta_description || content.description || '').trim();
+  if (seoTitle.length > 60) warnings.push(`عنوان SEO طويل (${seoTitle.length} حرفاً، المثالي حتى 60) — سيُقتطع في نتائج البحث.`);
+  if (seoTitle.length < 15) warnings.push(`عنوان SEO قصير جداً (${seoTitle.length} حرفاً).`);
+  if (!content.meta_title) warnings.push('لا Meta Title مخصص — سيُستخدم العنوان الرئيسي.');
+  if (seoDesc.length < 70 || seoDesc.length > 160) warnings.push(`وصف SEO خارج النطاق المثالي 70–160 حرفاً (حالياً ${seoDesc.length}).`);
+  if (!content.meta_description) warnings.push('لا Meta Description مخصص — سيُستخدم الوصف المختصر.');
+  if (!content.cover_image) warnings.push('لا صورة غلاف — سيظهر الغلاف الافتراضي في البطاقات والمشاركة.');
+  else if (!content.cover_alt) warnings.push('الغلاف بلا نص بديل (Alt) — أضفه لبحث الصور وإمكانية الوصول.');
+  if (content.type !== 'course') {
+    if (!content.tldr) warnings.push('لا خلاصة TL;DR — تضعف فرصة الاقتباس في إجابات الذكاء الاصطناعي.');
+    if (!content.faqs || content.faqs.length < 2) warnings.push('الأسئلة الشائعة أقل من سؤالين — لن تُبنى FAQ Schema غنية.');
+    if (!/^##\s/m.test(content.body || '')) warnings.push('النص بلا عناوين فرعية ## — لا جدول محتويات وبنية أضعف.');
+    if (!/\[[^\]]+\]\(\//.test(content.body || '')) warnings.push('لا روابط داخلية داخل النص — أضف [نص](/blog/...) أو [نص](/companies).');
+    const bodyImgs = [...String(content.body || '').matchAll(/!\[([^\]]*)\]\(([^\s)]+)[^)]*\)/g)];
+    bodyImgs.forEach((m, i) => {
+      if (!m[1].trim()) warnings.push(`صورة المتن ${i + 1} بلا نص بديل (alt) — لن تُعرض حتى يُكتب وصف حقيقي.`);
+      else if (!safeImgPreview(m[2])) warnings.push(`صورة المتن ${i + 1} برابط غير آمن/غير مدعوم (${m[2]}) — استخدم HTTPS أو /assets/.`);
+    });
+    if (/^##\s+(?:الأسئلة الشائعة|أسئلة شائعة)\s*$/m.test(content.body || '') && content.faqs && content.faqs.length)
+      warnings.push('الأسئلة الشائعة مكررة داخل الجسم وفي حقل FAQ — سيُعرض الحقل فقط؛ احذف قسم الجسم.');
+    if (/^##\s+(?:الإجابة المباشرة|الخلاصة)\s*$/m.test(content.body || '') && content.tldr)
+      warnings.push('قسم «الإجابة المباشرة» داخل الجسم يكرر حقل الخلاصة — ستُعرض نسخة واحدة (الأغنى)؛ راجع التداخل.');
+    if (/^\s*بقلم\s+/m.test(content.body || ''))
+      warnings.push('سطر «بقلم» داخل الجسم — القالب يعرضه مع بطاقة الكاتب تلقائياً؛ احذفه من الجسم.');
+  }
+  return warnings;
+}
+
 document.querySelector('#show').addEventListener('click', () => {
-  preview.textContent = form.elements.body.value;
-  preview.hidden = !form.elements.body.value;
+  const title = form.elements.title.value.trim();
+  const description = form.elements.description.value.trim();
+  const cover = (coverField()?.value || '').trim();
+  const coverAlt = form.elements.cover_alt?.value.trim() || title;
+  const tldr = form.elements.tldr?.value.trim() || '';
+  const faqs = collectFaqs();
+  const warnings = seoGateWarnings(Object.fromEntries(new FormData(form)));
+  preview.innerHTML =
+    `<p style="font-weight:800;color:var(--faint);margin:0 0 8px;">معاينة قبل النشر — كما ستظهر للزائر ومحركات البحث</p>` +
+    (title ? `<h1>${esc(title)}</h1>` : '') +
+    (description ? `<p>${esc(description)}</p>` : '') +
+    (cover && validImageRef(cover) ? `<img src="${esc(cover)}" alt="${esc(coverAlt)}" style="max-width:100%;border-radius:14px;">` : '') +
+    (tldr ? `<div class="tldr-box"><b>الخلاصة</b><p>${esc(tldr)}</p></div>` : '') +
+    renderBodyPreview(form.elements.body.value) +
+    (faqs.length ? `<h2>الأسئلة الشائعة</h2>${faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}` : '') +
+    (warnings.length ? `<div style="margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:12px;"><strong>فحص SEO قبل النشر:</strong><ul>${warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : '<p style="margin-top:16px;font-weight:800;">فحص SEO: لا ملاحظات.</p>');
+  preview.hidden = false;
+  preview.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 cancelEditBtn.addEventListener('click', () => setEditMode(null));
@@ -752,7 +875,22 @@ refreshBtn.addEventListener('click', loadContent);
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const content = Object.fromEntries(new FormData(form));
+  content.cover_image = (coverField()?.value || '').trim();
   content.faqs = collectFaqs();
+  // Hard gate: an invalid cover/OG reference would be silently dropped by
+  // the renderer — refuse here instead of publishing without a cover.
+  for (const [field, label] of [['cover_image', 'رابط الغلاف'], ['og_image', 'رابط صورة OG']]) {
+    if (!validImageRef((content[field] || '').trim())) {
+      statusEl.textContent = `${label} غير صالح: استخدم رابط HTTPS أو مساراً يبدأ بـ /assets/ — لم يُنشر شيء.`;
+      return;
+    }
+  }
+  // SEO gate: warn with the exact gaps and require explicit confirmation.
+  const seoWarnings = seoGateWarnings(content);
+  if (seoWarnings.length && !confirm(`فحص SEO قبل النشر وجد ${seoWarnings.length} ملاحظة:\n\n- ${seoWarnings.join('\n- ')}\n\nالنشر رغم ذلك؟`)) {
+    statusEl.textContent = 'أُلغي النشر من بوابة SEO — عالج الملاحظات أو أكّد النشر رغمها.';
+    return;
+  }
   if (content.type === 'course') {
     content.course_data = collectCourseData();
   }
