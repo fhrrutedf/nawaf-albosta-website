@@ -23,6 +23,33 @@ module.exports = async function handler(req, res) {
     });
   }
 
+  if (req.query?.view === 'consultations') {
+    const states = ['new', 'review', 'more_info', 'qualified', 'not_now', 'closed'];
+    let name, body;
+    if (req.method === 'GET') {
+      const { q = '', status = '', page = '1' } = req.query;
+      if (typeof q !== 'string' || q.length > 100 || (status && !states.includes(status)) ||
+          typeof page !== 'string' || !/^\d{1,5}$/.test(page) || +page < 1) {
+        return res.status(400).json({ ok:false, error:'مرشح غير صالح.' });
+      }
+      name = 'list_consultations';
+      body = { p_query:q.trim(), p_status:status, p_page:+page };
+    } else if (req.method === 'PATCH') {
+      const { id, status, note = '' } = parseBody(req.body) || {};
+      if (!/^[1-9]\d{0,14}$/.test(String(id)) || !states.includes(status) || typeof note !== 'string' || note.length > 1000) {
+        return res.status(400).json({ ok:false,error:'بيانات تحديث غير صالحة.' });
+      }
+      name = 'update_consultation';
+      body = { p_id:id,p_status:status,p_note:note.trim() };
+    } else return res.status(405).json({ok:false});
+    try {
+      const result = await supabaseFetch('rpc/' + name, {method:'POST',useSecret:true,body});
+      if (!result.ok) throw new Error('RPC failed');
+      if (result.data === false) return res.status(404).json({ok:false,error:'الطلب غير موجود.'});
+      return res.status(200).json({ok:true,...(name === 'list_consultations' ? result.data : {})});
+    } catch { return res.status(502).json({ok:false,error:'تعذّر الاتصال بقاعدة الطلبات.'}); }
+  }
+
   if (req.method === 'GET') {
     try {
       const [leadsRes, workshopsRes, ordersRes, eventsRes, settingsRes] = await Promise.all([

@@ -148,6 +148,35 @@ function normalize(body) {
   };
 }
 
+const consultationServices = require('../assets/consultation-fields');
+function consultationDetails(body) {
+  const code = body.consultation_service;
+  if (!Object.hasOwn(consultationServices, code)) validation('consultation_service', 'اختر خدمة من القائمة.');
+  const field = (name, max, min = 0) => {
+    const value = body[name] ?? '';
+    if (typeof value !== 'string' || value.trim().length < min || value.length > max || /[\x00-\x1f\x7f]/.test(value)) {
+      validation(name, 'تحقق من البيانات المدخلة.');
+    }
+    return value.trim();
+  };
+  if (!['whatsapp','email'].includes(body.preferred_contact)) validation('preferred_contact', 'اختر وسيلة التواصل.');
+  field('contact_name',120,2);
+  field('country',80,2);
+  field(body.preferred_contact === 'email' ? 'email' : 'phone', body.preferred_contact === 'email' ? 150 : 40, 5);
+  if (body.consent !== true || (body.marketing_consent != null && typeof body.marketing_consent !== 'boolean')) {
+    validation('consent', 'تحقق من خيارات الموافقة.');
+  }
+  return {
+    code,
+    context: field('service_context',300,2),
+    technical: field('technical',200),
+    budget: field('budget',80),
+    form_version: 1,
+    privacy_version: 'consultation-v1',
+    marketing_consent: body.marketing_consent === true
+  };
+}
+
 async function rpc(name, body) {
   return supabaseFetch('rpc/' + name, { method: 'POST', useSecret: true, body });
 }
@@ -166,7 +195,20 @@ module.exports = async function handler(req, res) {
     key = headerKey ?? body.idempotency_key;
     if (typeof key !== 'string' || !uuid.test(key)) validation('request', 'حدّث الصفحة وأعد محاولة إرسال الطلب.');
     key = key.toLowerCase();
-    record = normalize(body);
+    if (Object.hasOwn(body, 'consultation_service')) {
+      if (JSON.stringify(body).length > 12000) validation('request', 'الطلب أكبر من الحد المسموح.');
+      const details = consultationDetails(body);
+      record = normalize({
+        contact_name: body.contact_name, organization_name: body.organization_name,
+        country: body.country, phone: body.phone, email: body.email,
+        consent: body.consent, marketing_consent: body.marketing_consent,
+        preferred_contact: body.preferred_contact, website: body.website,
+        notes: body.notes, source_page: '/consultation', channel: 'web',
+        service_type: consultationServices[details.code][1]
+      });
+      if (record.notes.split('— تفاصيل إضافية —')[0].trim().length < 5) validation('notes','صف احتياجك باختصار.');
+      record.consultation = details;
+    } else record = normalize(body);
   } catch (err) {
     return res.status(400).json({ ok: false, field: err.field || 'request', error: err.field ? err.message : 'صيغة الطلب غير صالحة.' });
   }
@@ -176,7 +218,7 @@ module.exports = async function handler(req, res) {
   const hash = createHash('sha256').update(JSON.stringify(record)).digest('hex');
   let saved;
   try {
-    const result = await rpc('store_workshop_intent', { p_key: key, p_hash: hash, p_record: record });
+    const result = await rpc(record.consultation ? 'store_consultation_intent' : 'store_workshop_intent', { p_key: key, p_hash: hash, p_record: record });
     if (!result.ok) {
       console.error('[workshop-intake] storage rejected', { status: result.status, code: result.data?.code });
       return res.status(503).json(retryMessage);
@@ -209,7 +251,7 @@ module.exports = async function handler(req, res) {
     if (claimed) {
       let outcome;
       try {
-        outcome = await dispatchAutomation('workshop.requested', 'workshop_requests', { ...record, id: saved.request_id });
+        outcome = record.consultation ? { status: 'skipped', summary: 'consultation:admin-inbox' } : await dispatchAutomation('workshop.requested', 'workshop_requests', { ...record, id: saved.request_id });
       } catch {
         console.error('[workshop-intake] notification dispatch failed', { id: saved.request_id });
       }

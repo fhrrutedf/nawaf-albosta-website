@@ -52,9 +52,7 @@ module.exports = async function handler(req, res) {
   ].filter(Boolean).join(' | ');
   const cleanPayload = {
     name: name.trim(),
-    // leads.email is NOT NULL in the live schema; WhatsApp-only guide
-    // leads carry a clearly-marked placeholder until the migration lands.
-    email: hasEmail ? email.trim().toLowerCase() : 'whatsapp-' + phone.replace(/\D/g, '') + '@lead.manasadigital.com',
+    email: hasEmail ? email.trim().toLowerCase() : null,
     role,
     source: ['facebook', 'instagram', 'article', 'website', 'linkedin'].includes(source) ? source : 'direct',
     campaign: typeof campaign === 'string' && campaign.trim() ? campaign.trim().slice(0, 60) : 'campaign-guide',

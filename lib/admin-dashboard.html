@@ -454,6 +454,20 @@
   </section>
 </main>
 
+<section id="consult-admin" style="margin:2rem auto;max-width:1000px;padding:1rem">
+  <h2>طلبات الاستشارة</h2>
+  <form id="consult-search">
+    <label>البحث <input name="q" maxlength="100" placeholder="الاسم أو المؤسسة أو بيانات التواصل"></label>
+    <label>الحالة <select name="status"><option value="">جميع الحالات</option></select></label>
+    <button type="submit">عرض الطلبات</button>
+  </form>
+  <p role="status" id="consult-admin-status"></p>
+  <div id="consult-rows"></div>
+  <button type="button" id="consult-prev" disabled>السابق</button>
+  <button type="button" id="consult-next" disabled>التالي</button>
+</section>
+<script src="/assets/consultation-fields.js" defer></script>
+<script src="/admin/consultations.js" defer></script>
 <script src="/admin/admin.js" defer></script>
 <script src="/admin/pricing-engine.js" defer></script>
 <script src="/admin/pricing.js" defer></script>
