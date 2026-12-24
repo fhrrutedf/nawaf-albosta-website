@@ -269,3 +269,8 @@ html body main .md-voices blockquote a{color:#ffb3b8!important;font-size:.92rem}
  html body .site-header.unified-header .site-nav.open a:is(:hover,:focus-visible){
   background:rgba(227,30,36,.28)!important;color:#fff!important}
 }
+
+/* Slim mobile menu (2026-12-24): main links only, no submenu links */
+@media(max-width:1200px){
+ html body .site-header.unified-header .site-nav.open .submenu{display:none!important}
+}
