@@ -39,6 +39,7 @@ with sync_playwright() as pw:
         def fill():
             for node,value in texts.items(): page.fill(node,value)
             for node,value in choose.items(): page.select_option(node, value=value)
+            if route_name == "contact": page.check("#cConsent")
         fill()
         page.locator(btn).click()
         page.wait_for_function("(id)=>document.querySelector(id)?.textContent.includes('تعذّر تأكيد حفظ الطلب')", arg=err)
