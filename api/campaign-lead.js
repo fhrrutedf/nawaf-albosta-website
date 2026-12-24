@@ -66,6 +66,9 @@ module.exports = async function handler(req, res) {
     let guideTitle = '';
     if (guides[cleanPayload.campaign]) {
       download = guideUrl(cleanPayload.campaign);
+      // Absolute signed link so the welcome email carries this guide too,
+      // not only the instant in-browser download.
+      guideDownload = 'https://www.manasadigital.com' + download;
       guideTitle = guides[cleanPayload.campaign].title;
     } else if (!['campaign-guide', 'home-newsletter'].includes(cleanPayload.campaign)) {
       const guide = await supabaseFetch('contents?select=title,link&type=eq.guide&is_published=eq.true&slug=eq.' + encodeURIComponent(cleanPayload.campaign));
