@@ -32,7 +32,7 @@ const publicFiles = [
   'privacy.html', 'programs.html', 'terms.html', 'work-with-me.html', 'homs.html',
   'admin/admin.js', 'admin/login.html',
   'admin/pricing.js', 'admin/pricing.css', 'admin/pricing-engine.js',
-  'campaign/article.html', 'guides/first-campaign.html',
+  'campaign/article.html', 'guides/first-campaign.html', 'guides/index.html', '404.html',
   'campaign/lead.js', 'campaign/style.css',
   'guides/10-agents.html', 'guides/10-employees.html', 'guides/faceless-series.html', 'guides/lead.js',
   'courses/ai-for-teachers.html', 'tracks/marketers.html',
