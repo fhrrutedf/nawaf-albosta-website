@@ -9,6 +9,12 @@ function parseBody(body) {
   return body;
 }
 
+const legacyScope = {
+  leads: '&consultation_identity=is.null',
+  workshop_requests: '&consultation=is.null',
+  course_orders: ''
+};
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -23,11 +29,38 @@ module.exports = async function handler(req, res) {
     });
   }
 
+  if (req.query?.view === 'consultations') {
+    const states = ['new', 'review', 'more_info', 'qualified', 'not_now', 'closed'];
+    let name, body;
+    if (req.method === 'GET') {
+      const { q = '', status = '', page = '1' } = req.query;
+      if (typeof q !== 'string' || q.length > 100 || (status && !states.includes(status)) ||
+          typeof page !== 'string' || !/^\d{1,5}$/.test(page) || +page < 1) {
+        return res.status(400).json({ ok:false, error:'مرشح غير صالح.' });
+      }
+      name = 'list_consultations';
+      body = { p_query:q.trim(), p_status:status, p_page:+page };
+    } else if (req.method === 'PATCH') {
+      const { id, status, note = '' } = parseBody(req.body) || {};
+      if (!/^[1-9]\d{0,14}$/.test(String(id)) || !states.includes(status) || typeof note !== 'string' || note.length > 1000) {
+        return res.status(400).json({ ok:false,error:'بيانات تحديث غير صالحة.' });
+      }
+      name = 'update_consultation';
+      body = { p_id:id,p_status:status,p_note:note.trim() };
+    } else return res.status(405).json({ok:false});
+    try {
+      const result = await supabaseFetch('rpc/' + name, {method:'POST',useSecret:true,body});
+      if (!result.ok) throw new Error('RPC failed');
+      if (result.data === false) return res.status(404).json({ok:false,error:'الطلب غير موجود.'});
+      return res.status(200).json({ok:true,...(name === 'list_consultations' ? result.data : {})});
+    } catch { return res.status(502).json({ok:false,error:'تعذّر الاتصال بقاعدة الطلبات.'}); }
+  }
+
   if (req.method === 'GET') {
     try {
       const [leadsRes, workshopsRes, ordersRes, eventsRes, settingsRes] = await Promise.all([
-        supabaseFetch('leads?select=*&order=created_at.desc&limit=50', { useSecret: true }),
-        supabaseFetch('workshop_requests?select=*&order=created_at.desc&limit=50', { useSecret: true }),
+        supabaseFetch('leads?select=*&consultation_identity=is.null&order=created_at.desc&limit=50', { useSecret: true }),
+        supabaseFetch('workshop_requests?select=*&consultation=is.null&order=created_at.desc&limit=50', { useSecret: true }),
         supabaseFetch('course_orders?select=*&order=created_at.desc&limit=50', { useSecret: true }),
         // webhook_response is selected so the admin events tab can show the
         // per-channel detail (a 'dispatched' row may still hide a partial
@@ -58,7 +91,7 @@ module.exports = async function handler(req, res) {
     if (!allowed[table] || !Number.isInteger(Number(id)) || !allowed[table].includes(status)) {
       return res.status(400).json({ ok: false, error: 'بيانات التحديث غير صالحة.' });
     }
-    const upd = await supabaseFetch(`${table}?id=eq.${Number(id)}`, {
+    const upd = await supabaseFetch(`${table}?id=eq.${Number(id)}${legacyScope[table]}`, {
       method: 'PATCH',
       useSecret: true,
       body: { status }
@@ -73,7 +106,7 @@ module.exports = async function handler(req, res) {
     if (!allowed.includes(table) || !Number.isInteger(Number(id))) {
       return res.status(400).json({ ok: false, error: 'بيانات الحذف غير صالحة.' });
     }
-    const del = await supabaseFetch(`${table}?id=eq.${Number(id)}`, {
+    const del = await supabaseFetch(`${table}?id=eq.${Number(id)}${legacyScope[table]}`, {
       method: 'DELETE',
       useSecret: true
     });

@@ -102,6 +102,12 @@ test('isolated workshop route, Postgres migrations and provider fixtures', async
       const { rows:[r] } = await db.query('select public.consume_request_limit($1,$2,$3) result', [data.bucket_key,data.window_seconds,data.max_hits]);
       return json(r.result);
     }
+    if (url.pathname === '/rest/v1/rpc/store_consultation_intent') {
+      const { rows:[r] } = await db.queryAs('service_role',
+        'select public.store_consultation_intent($1::uuid,$2,$3::jsonb) result',
+        [data.p_key,data.p_hash,JSON.stringify(data.p_record)]);
+      return json(r.result);
+    }
     if (url.pathname === '/rest/v1/rpc/store_workshop_intent') {
       if (mode === 'storage-reject') return json({ code:'PGRST202' }, 503);
       const { rows:[r] } = await db.query('select public.store_workshop_intent($1::uuid,$2,$3::jsonb) result',[data.p_key,data.p_hash,JSON.stringify(data.p_record)]);
@@ -169,6 +175,47 @@ test('isolated workshop route, Postgres migrations and provider fixtures', async
       await assert.rejects(db.queryAs(role,'select * from private.workshop_intake_receipts'),{code:'42501'});
       await assert.rejects(db.queryAs(role,'select public.claim_workshop_notification($1::uuid)',[randomUUID()]),{code:'42501'});
     }
+  });
+  await t.test('consultation: phone-only, concurrent retries, contact links, permissions and administration', async () => {
+    const input = {
+      consultation_service:'automation', service_context:'Synthetic process', technical:'لا أعرف',
+      contact_name:'Synthetic Contact', organization_name:'Synthetic Organization', country:'سوريا',
+      preferred_contact:'whatsapp', phone:'+963900000001', consent:true, marketing_consent:false,
+      notes:'Synthetic intake test'
+    };
+    for (const invalid of [{consultation_service:'invalid'},{phone:''},{country:''},{consent:false},{service_context:''},{website:'bot'}]) {
+      assert.equal((await send({...input,...invalid})).status,400);
+    }
+    const key=randomUUID();
+    const before=calls.length;
+    const copies=await Promise.all([send(input,key),send(input,key)]);
+    assert.ok(copies.every(x=>x.status===200));
+    assert.equal(copies[0].body.request_id,copies[1].body.request_id);
+    assert.equal((await send({...input,budget:'different'},key)).status,409);
+    const other=await Promise.all([send({...input,notes:'Another valid request'}),send({...input,notes:'Concurrent valid request'})]);
+    assert.ok(other.every(x=>x.status===200));
+    assert.equal((await send({...input,contact_name:'Different contact'})).status,200);
+    assert.equal(calls.length,before);
+    const query="select id,lead_id from public.workshop_requests where consultation is not null order by id";
+    const requests=(await db.query(query)).rows;
+    assert.equal(requests.length,4);
+    assert.equal(new Set(requests.slice(0,3).map(x=>x.lead_id)).size,1);
+    assert.notEqual(requests[0].lead_id,requests[3].lead_id);
+    assert.equal((await db.query('select email from public.leads where id=$1',[requests[0].lead_id])).rows[0].email,null);
+    for(const role of ['anon','authenticated']) {
+      assert.equal((await db.queryAs(role,query)).rows.length,0);
+      assert.equal((await db.queryAs(role,"select id from public.leads where campaign='consultation'")).rows.length,0);
+      await assert.rejects(db.queryAs(role,"select public.list_consultations('','',1)"),{code:'42501'});
+      await assert.rejects(db.queryAs(role,"select public.update_consultation(1,'closed','')"),{code:'42501'});
+      await assert.rejects(db.queryAs(role,"select public.store_consultation_intent($1,'hash','{}')",[randomUUID()]),{code:'42501'});
+    }
+    const id=requests[0].id;
+    assert.equal((await db.queryAs('service_role',"select public.update_consultation($1,'review','Fixture note') updated",[id])).rows[0].updated,true);
+    const list=(await db.queryAs('service_role',"select public.list_consultations('synthetic','review',1) result")).rows[0].result;
+    assert.equal(list.total,1);
+    assert.equal(list.rows[0].notification,'skipped');
+    assert.equal(list.rows[0].consultation_history.at(-1).note,'Fixture note');
+    assert.equal((await db.queryAs('service_role',"select public.list_consultations('','',2) result")).rows[0].result.rows.length,0);
   });
   await t.test('phone OR email; no default batch/city/country; validation, honeypot, rate-limit', async () => {
     assert.equal((await send({...fixture,contact_name:''})).status,400);
