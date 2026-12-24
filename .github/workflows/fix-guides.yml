@@ -1,0 +1,93 @@
+name: fix-guides
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Apply guide fixes
+        run: |
+          cat > /tmp/fix.js <<'EOF'
+          const fs=require('fs'),path=require('path');
+          const root=process.cwd();
+          const skip=new Set(['.git','node_modules']);
+          function walk(d,a=[]){for(const e of fs.readdirSync(d,{withFileTypes:true})){if(skip.has(e.name))continue;const p=path.join(d,e.name);if(e.isDirectory())walk(p,a);else a.push(p);}return a;}
+          const rel=p=>path.relative(root,p);
+          const textExt=/\.(html|js|json|xml|md|txt|css)$/;
+          let files=walk(root).filter(p=>textExt.test(p)&&!rel(p).startsWith('.github')&&path.basename(p)!=='package-lock.json');
+          function ctx(pat){for(const p of files){let s;try{s=fs.readFileSync(p,'utf8')}catch{continue}let i=0,c=0;while((i=s.indexOf(pat,i))>=0&&c<3){console.log('CTX',rel(p),JSON.stringify(s.slice(Math.max(0,i-120),i+180)));i+=pat.length;c++;}}}
+          ['ai-prompts','guideForm','campaign/index.html','publicFiles','sitemap','EMAIL_FROM','<form'].forEach(x=>{console.log('---',x);ctx(x);});
+          // Move campaign guide
+          let campSrc=['campaign/index.html','campaign.html'].map(x=>path.join(root,x)).find(p=>fs.existsSync(p));
+          if(campSrc){fs.mkdirSync(path.join(root,'guides'),{recursive:true});fs.copyFileSync(campSrc,path.join(root,'guides/first-campaign.html'));fs.rmSync(path.join(root,'campaign'),{recursive:true,force:true});if(fs.existsSync(path.join(root,'campaign.html')))fs.rmSync(path.join(root,'campaign.html'));console.log('moved campaign from',rel(campSrc));}
+          // Remove homepage #guide section (balanced div)
+          let idx=path.join(root,'index.html');
+          if(fs.existsSync(idx)){let s=fs.readFileSync(idx,'utf8');let m=s.match(/<div[^>]*id=["']guide["'][^>]*>/);if(m){let start=m.index,depth=0,re=/<\/?div\b[^>]*>/g;re.lastIndex=start;let t,end=-1;while((t=re.exec(s))){depth+=t[0].startsWith('</')?-1:1;if(depth===0){end=re.lastIndex;break;}}if(end>0){s=s.slice(0,start)+s.slice(end);fs.writeFileSync(idx,s);console.log('removed #guide section');}}}
+          // Remove ai-prompts objects in lib files
+          for(const f of ['lib/guides.js','lib/guide-files.js']){let p=path.join(root,f);if(!fs.existsSync(p))continue;let s=fs.readFileSync(p,'utf8');let o=s;s=s.replace(/\{\s*slug:\s*'ai-prompts'[\s\S]*?\n\s*\},?/,'');s=s.replace(/'ai-prompts':\s*\{[\s\S]*?\n\s*\},?/,'');s=s.replace(/"ai-prompts":\s*\{[\s\S]*?\n\s*\},?/,'');if(s!==o){fs.writeFileSync(p,s);console.log('removed ai-prompts from',f);}}
+          // content.json entries removal
+          let cj=path.join(root,'learn/content.json');
+          if(fs.existsSync(cj)){try{let j=JSON.parse(fs.readFileSync(cj,'utf8'));let arr=Array.isArray(j)?j:(j.entries||j.items||j.articles||[]);let before=arr.length;let kept=arr.filter(e=>!JSON.stringify(e).includes('ai-prompts'));if(kept.length!==before){if(Array.isArray(j))j=kept;else if(j.entries)j.entries=kept;else if(j.items)j.items=kept;else if(j.articles)j.articles=kept;fs.writeFileSync(cj,JSON.stringify(j,null,2)+'\n');console.log('content.json removed',before-kept.length);}}catch(e){console.log('content.json parse err',e.message)}}
+          // Global replacements
+          files=walk(root).filter(p=>textExt.test(p)&&!rel(p).startsWith('.github')&&path.basename(p)!=='package-lock.json');
+          for(const p of files){let s=fs.readFileSync(p,'utf8'),o=s;
+            s=s.split('https://www.manasadigital.com/#guide').join('https://www.manasadigital.com/guides/');
+            s=s.split('https://manasadigital.com/#guide').join('https://www.manasadigital.com/guides/');
+            s=s.split('/#guide').join('/guides/');
+            s=s.replace(/href=(["'])#guide\1/g,'href=$1/guides/$1');
+            s=s.replace(/(["'])#guide\1/g,'$1/guides/$1');
+            s=s.split('campaign/index.html').join('guides/first-campaign.html');
+            s=s.replace(/\/campaign\/(?=["'\s<)\]])/g,'/guides/first-campaign');
+            s=s.replace(/\/campaign(?=["'\s<)\]])/g,'/guides/first-campaign');
+            s=s.replace(/حمّل دليل [٥5] برومبتات مجاني/g,'تصفّح الأدلة المجانية');
+            s=s.replace(/حمّل دليل [٥5] برومبتات/g,'تصفّح الأدلة المجانية');
+            if(s!==o)fs.writeFileSync(p,s);}
+          // Blog cards + sort in content-render
+          let cr=path.join(root,'lib/content-render.js');
+          if(fs.existsSync(cr)){let s=fs.readFileSync(cr,'utf8');
+            if(!s.includes("/guides/10-agents")){let anchor=s.match(/\{ type: 'guide', title: 'دليل تخطيط أول حملة'[^}]*\},/);let add="{ type: 'guide', title: '10 وكلاء ذكاء اصطناعي تبنيهم قبل ما توظّف', excerpt: 'دليل عملي لبناء 10 وكلاء ذكاء اصطناعي لأعمالك قبل التوظيف.', href: '/guides/10-agents', date: '2026-12-24', read: 'دليل مجاني' },\n    { type: 'guide', title: '10 موظفين ذكاء اصطناعي لشركتك', excerpt: 'دليل عملي لتوظيف 10 موظفين ذكاء اصطناعي داخل شركتك.', href: '/guides/10-employees', date: '2026-12-24', read: 'دليل مجاني' },\n    ";if(anchor){s=s.replace(anchor[0],add+anchor[0]);console.log('added blog guide cards');}else console.log('WARN featured anchor not found');}
+            s=s.replace("const allItems = [...entries, ...featured.filter(f => f.type !== 'course')];","const allItems = [...entries, ...featured.filter(f => f.type !== 'course')].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));" );
+            fs.writeFileSync(cr,s);}
+          // Clear button contrast
+          let css=path.join(root,'assets/deepen-works.css');
+          if(fs.existsSync(css)){let s=fs.readFileSync(css,'utf8');if(!s.includes('guides-clear-fix'))fs.writeFileSync(css,s+'\n/* guides-clear-fix */ button.dp-clear{background:#fff!important;color:#b91c1c!important;border-color:#b91c1c!important}\n');}
+          // Email sender
+          let au=path.join(root,'lib/automation.js');
+          if(fs.existsSync(au)){let s=fs.readFileSync(au,'utf8'),o=s;s=s.replace(/from:\s*process\.env\.EMAIL_FROM[^,\n]*/,"from: 'Manasa Digital <noaf@manasadigital.com>'");s=s.replace(/process\.env\.EMAIL_FROM\s*\|\|\s*'[^']*'/,"'Manasa Digital <noaf@manasadigital.com>'");if(s!==o){fs.writeFileSync(au,s);console.log('email sender forced');}else console.log('WARN email sender pattern not found');}
+          let env=path.join(root,'.env.example');if(fs.existsSync(env)){let s=fs.readFileSync(env,'utf8');s=s.replace(/^EMAIL_FROM=.*$/m,'EMAIL_FROM=Manasa Digital <noaf@manasadigital.com>');fs.writeFileSync(env,s);}
+          // vercel redirects
+          let vj=path.join(root,'vercel.json');let v=JSON.parse(fs.readFileSync(vj,'utf8'));v.redirects=v.redirects||[];
+          for(const r of [{source:'/campaign',destination:'/guides/first-campaign',permanent:true},{source:'/campaign/',destination:'/guides/first-campaign',permanent:true},{source:'/guides/ai-prompts',destination:'/guides/',permanent:false}]){if(!v.redirects.some(x=>x.source===r.source))v.redirects.push(r);}
+          fs.writeFileSync(vj,JSON.stringify(v,null,2)+'\n');
+          // Guides index + 404
+          const guides=[['10-agents','10 وكلاء ذكاء اصطناعي تبنيهم قبل ما توظّف','دليل عملي لبناء 10 وكلاء ذكاء اصطناعي لأعمالك قبل التوظيف.'],['10-employees','10 موظفين ذكاء اصطناعي لشركتك','دليل عملي لتوظيف 10 موظفين ذكاء اصطناعي داخل شركتك.'],['faceless-series','دليل السلسلة بلا وجه بالذكاء الاصطناعي','ابنِ مسلسلاً قصيراً بالذكاء الاصطناعي من دون الظهور بوجهك.'],['first-campaign','دليل تخطيط أول حملة','ورقة عمل لتحديد جمهورك وقياس نتائج الحملة.']];
+          const shell=(title,desc,body)=>`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | نواف البوسطة</title><meta name="description" content="${desc}"><link rel="canonical" href="https://www.manasadigital.com/guides/"><style>body{margin:0;background:#0b0b0f;color:#f5f5f7;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}header,main,footer{max-width:1100px;margin:auto;padding:24px}nav{display:flex;gap:18px;flex-wrap:wrap}nav a,footer a{color:#f5f5f7;text-decoration:none}.brand{font-weight:800}.brand b{background:#e11d2e;color:#fff;border-radius:8px;padding:2px 9px}h1{font-size:clamp(32px,6vw,56px);line-height:1.2}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.card{background:#17171d;border:1px solid #2a2a33;border-radius:18px;padding:24px}.card a{color:#fff;text-decoration:none}.card h2{line-height:1.5}.card p{color:#c9c9d1;line-height:1.9}.btn{display:inline-block;background:#e11d2e;color:#fff!important;padding:12px 20px;border-radius:12px;font-weight:700}</style></head><body><header><nav><a class="brand" href="/"><b>M</b> Manasa Digital</a><a href="/">الرئيسية</a><a href="/guides/">الأدلة المجانية</a><a href="/blog/">المقالات والموارد</a><a href="/contact">تواصل معنا</a></nav></header><main>${body}</main><footer><p>© 2026 نواف البوسطة — Manasa Digital</p></footer></body></html>`;
+          fs.mkdirSync(path.join(root,'guides'),{recursive:true});
+          fs.writeFileSync(path.join(root,'guides/index.html'),shell('الأدلة المجانية','كل الأدلة والموارد المجانية من Manasa Digital في مكان واحد.',`<h1>الأدلة المجانية</h1><p>كل الأدلة والموارد المجانية في مكان واحد. اختر دليلاً وسجّل ليصلك على بريدك.</p><div class="grid">${guides.map(g=>`<article class="card"><h2><a href="/guides/${g[0]}">${g[1]}</a></h2><p>${g[2]}</p><a class="btn" href="/guides/${g[0]}">احصل على الدليل مجاناً</a></article>`).join('')}</div>`));
+          fs.writeFileSync(path.join(root,'404.html'),shell('الصفحة غير موجودة','الصفحة التي تبحث عنها غير موجودة.',`<h1>404 — الصفحة غير موجودة</h1><p>ربما تغيّر رابط الصفحة أو حُذفت. جرّب الأدلة المجانية أو المقالات.</p><p><a class="btn" href="/guides/">الأدلة المجانية</a> <a class="btn" href="/blog/">المقالات والموارد</a> <a class="btn" href="/">الرئيسية</a></p>`));
+          // Sitemaps
+          for(const p of walk(root).filter(p=>path.basename(p)==='sitemap.xml')){let s=fs.readFileSync(p,'utf8');s=s.replace(/<url>[\s\S]*?(ai-prompts|\/campaign\/?<)[\s\S]*?<\/url>/g,'');for(const u of ['https://www.manasadigital.com/guides/','https://www.manasadigital.com/guides/10-agents','https://www.manasadigital.com/guides/10-employees','https://www.manasadigital.com/guides/faceless-series','https://www.manasadigital.com/guides/first-campaign']){if(!s.includes(u))s=s.replace('</urlset>',`  <url><loc>${u}</loc></url>\n</urlset>`);}fs.writeFileSync(p,s);console.log('sitemap',rel(p));}
+          // Diagnostics after
+          files=walk(root).filter(p=>textExt.test(p)&&!rel(p).startsWith('.github'));
+          for(const pat of ['ai-prompts','/#guide','href="#guide"','/campaign/','guideForm']){let hits=[];for(const p of files){if(fs.readFileSync(p,'utf8').includes(pat))hits.push(rel(p));}console.log('REMAIN',pat,hits.join(','));}
+          for(const g of guides){let p=path.join(root,'guides',g[0]+'.html');console.log('GUIDE',g[0],fs.existsSync(p)?(fs.readFileSync(p,'utf8').match(/<form/g)||[]).length+' forms':'MISSING');}
+          // Broken internal links (html only)
+          let broken=new Set();
+          for(const p of files.filter(p=>p.endsWith('.html')&&!rel(p).startsWith('dist'))){let s=fs.readFileSync(p,'utf8');for(const m of s.matchAll(/href="(\/[^"]*)"/g)){let u=m[1].split('#')[0].split('?')[0];if(!u||u.startsWith('/api/'))continue;let cands=[path.join(root,u),path.join(root,u+'.html'),path.join(root,u,'index.html')];if(!cands.some(c=>fs.existsSync(c)))broken.add(u+' <- '+rel(p));}}
+          console.log('BROKEN',[...broken].slice(0,80).join('\n'));
+          EOF
+          node /tmp/fix.js
+          node build-content.js || echo BUILD_CONTENT_FAILED
+          git config user.name "Manasa Digital"
+          git config user.email "noaf@manasadigital.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git commit -m "Fix free guides and resources" || echo NOTHING_TO_COMMIT
+          git push
