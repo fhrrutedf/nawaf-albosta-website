@@ -35,3 +35,18 @@ body.courses-academy .sticky-cta{box-shadow:0 -8px 28px rgba(20,20,20,.14)}
 /* نفس غلاف الكورس من بره ومن جوه — كامل بلا قص للوجه أو اليد أو العبارة */
 html body main .academy-grid .academy-card:only-child .card-media{padding:0;background:#141414}
 html body main .academy-grid .academy-card:only-child .card-media img{object-fit:contain;object-position:center;background:#141414}
+
+/* Three equal course cards (2026-12-24): teachers card same size/format as the two coming programs */
+.courses-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;margin:8px 0}
+.courses-trio .academy-card,.courses-trio .future-track{display:flex;flex-direction:column;border:1px solid rgba(227,30,36,.4);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(20,20,20,.07);padding:0;margin:0}
+.courses-trio .future-track{padding:0 0 24px}
+.courses-trio .future-track>*:not(img){margin-inline:24px}
+.courses-trio .future-track img{margin:0 0 16px!important;border-radius:0!important;width:100%;aspect-ratio:4/5;object-fit:contain;background:#141414}
+.courses-trio .academy-card .card-media{padding:0;background:#141414}
+.courses-trio .academy-card .card-media img{width:100%;height:auto;min-height:0;aspect-ratio:4/5;object-fit:contain;background:#141414}
+.courses-trio .academy-card>div{padding:0 24px}
+.courses-trio .academy-card>div:first-of-type{padding-top:16px}
+.courses-trio .academy-card>div:last-of-type{margin-top:auto!important;padding-bottom:24px;padding-top:18px}
+.courses-trio h3{font-size:24px;margin:10px 0;line-height:1.4}
+.courses-trio .future-track a.button{margin-top:auto!important}
+@media(max-width:900px){.courses-trio{grid-template-columns:1fr}}
