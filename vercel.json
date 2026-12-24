@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/campaign-lead.js": {
-      "includeFiles": "lib/{campaign-worksheet.html}"
+      "includeFiles": "lib/{campaign-worksheet.html,whatsapp-guide.js}"
     },
     "api/admin-gate.js": {
       "includeFiles": "lib/admin-dashboard.html"
@@ -173,7 +173,7 @@
       "permanent": false
     },
     {
-      "source": "/blog/faceless-series",
+      "source": "/blog/whatsapp-claude-code-chatgpt", "destination": "/guides/whatsapp-claude-code-chatgpt", "permanent": false}, {"source": "/blog/whatsapp-claude-code-chatgpt/", "destination": "/guides/whatsapp-claude-code-chatgpt", "permanent": false}, {"source": "/blog/faceless-series",
       "destination": "/guides/faceless-series",
       "permanent": false
     },
@@ -193,7 +193,7 @@
       "destination": "/guides/10-employees.html"
     },
     {
-      "source": "/guides/10-agents/",
+      "source": "/guides/whatsapp-claude-code-chatgpt/", "destination": "/guides/whatsapp-claude-code-chatgpt.html"}, {"source": "/guides/whatsapp-claude-code-chatgpt", "destination": "/guides/whatsapp-claude-code-chatgpt.html"}, {"source": "/guides/10-agents/",
       "destination": "/guides/10-agents.html"
     },
     {
