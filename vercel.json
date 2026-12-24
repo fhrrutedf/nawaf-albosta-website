@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/campaign-lead.js": {
-      "includeFiles": "lib/{ai-prompts-guide.pdf,campaign-worksheet.html}"
+      "includeFiles": "lib/{campaign-worksheet.html}"
     },
     "api/admin-gate.js": {
       "includeFiles": "lib/admin-dashboard.html"
@@ -457,6 +457,14 @@
     {
       "source": "/services/lead-qualification-sales/",
       "destination": "/services/lead-qualification-sales.html"
+    },
+    {
+      "source": "/guides/first-campaign",
+      "destination": "/guides/first-campaign.html"
+    },
+    {
+      "source": "/guides/first-campaign/",
+      "destination": "/guides/first-campaign.html"
     }
   ],
   "headers": [
