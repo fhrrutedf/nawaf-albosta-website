@@ -18,3 +18,17 @@ body.courses-academy .sticky-cta{box-shadow:0 -8px 28px rgba(20,20,20,.14)}
 .final-cta{background:#141414;color:#fff;border-radius:22px;padding:34px 28px;text-align:center;margin:28px 0}
 .final-cta h2{color:#fff;margin-top:0}
 @media(max-width:768px){.academy-card{grid-template-columns:1fr}.academy-card .card-media img{min-height:200px}.academy-intro{padding:28px 22px}body.courses-academy{padding-bottom:84px}}
+
+/* Courses showcase 2026-12-24 — dark hero + big open card + coming cards, simple */
+.courses-hero{background:radial-gradient(600px 300px at 85% 0%,rgba(227,30,36,.35),transparent 60%),linear-gradient(135deg,#141414,#2a0a0c);color:#fff;border-radius:24px;padding:38px 32px;margin:8px 0 24px;border:1px solid rgba(227,30,36,.45)}
+.courses-badge{display:inline-block;border:1px solid rgba(227,30,36,.7);color:#ffb3b8;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
+.courses-hero h2{margin:16px 0 10px;font-size:clamp(30px,5vw,52px);line-height:1.2;color:#fff}
+.courses-hero h2 em{font-style:normal;color:#E31E24}
+.courses-hero p{color:#f3d9db;margin:0;max-width:640px}
+.courses-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px;color:#f3d9db}
+.courses-stats b{color:#fff;font-size:22px}
+.courses-showcase{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start}
+.courses-side .future-tracks{grid-template-columns:1fr;margin-top:14px}
+.courses-side h2{margin-top:0!important}
+.ic-page .academy-card{border-color:rgba(227,30,36,.4)}
+@media(max-width:900px){.courses-showcase{grid-template-columns:1fr}.courses-hero{padding:28px 22px}}
