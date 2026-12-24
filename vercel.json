@@ -176,6 +176,14 @@
       "destination": "/guides/10-agents.html"
     },
     {
+      "source": "/guides/faceless-series/",
+      "destination": "/guides/faceless-series.html"
+    },
+    {
+      "source": "/guides/faceless-series",
+      "destination": "/guides/faceless-series.html"
+    },
+    {
       "source": "/en",
       "destination": "/en/index.html"
     },
