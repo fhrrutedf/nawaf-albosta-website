@@ -56,7 +56,7 @@ html[data-theme="dark"] .dc-dist-track{background:#2C171B}
 .work-card.dc-pop{animation:dc-pop .35s ease both}
 @keyframes dc-pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.work-card.dc-pop{animation:none}}
-@media (max-width:640px){.dc-filterbar{top:64px}.dc-dist-row{grid-template-columns:1fr 64px}.dc-dist-track{grid-column:1/-1;order:3}}
+@media (max-width:760px){.dc-filterbar{position:static;top:auto}.dc-dist-row{grid-template-columns:1fr 64px}.dc-dist-track{grid-column:1/-1;order:3}}
 
 /* ---------- about: proof board + counters ---------- */
 .dc-proof{background:var(--ink);color:#F4F4F6;border-radius:22px;padding:28px;margin:0 0 40px;box-shadow:var(--shadow-md)}
