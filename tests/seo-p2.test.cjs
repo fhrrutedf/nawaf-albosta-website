@@ -46,7 +46,9 @@ test('all 8 articles have a cover wired to cover_image + og_image', () => {
   const vibeJpg = Buffer.from(covers['article-cover-vibe-coding-honestly-v2.jpg'], 'base64');
   assert.deepEqual([...vibeJpg.subarray(0, 3)], [0xff, 0xd8, 0xff], 'vibe og file is JPEG');
   assert.ok(vibeJpg.length < 200 * 1024, 'vibe og size cap for WhatsApp');
-  assert.ok(html.includes(`<img src="${item.cover_image}"`), 'cover img in article');
+  // Same-origin images use relative paths so staging does not hotlink production.
+  const src = html.match(/<img [^>]*src="([^"]+)"/)[1];
+  assert.equal(new URL(src, item.cover_image).href, item.cover_image, 'cover img in article');
   assert.ok(html.includes('width="1200" height="630"'), 'cover intrinsic size');
 });
 
@@ -57,6 +59,16 @@ test('EN fields for all 8 articles; EN page renders with hreflang both ways', ()
       assert.ok(en[k] && en[k].trim().length > 10, `${a.slug} en.${k}`);
     assert.ok(en.description.length >= 70 && en.description.length <= 160, a.slug + ' en desc range');
     assert.ok(!/[؀-ۿ]/.test(en.title), a.slug + ' en title is English');
+  }
+  for (const lang of ['ar','en']) {
+    const list = withPaths(entries, lang);
+    for (const item of list) {
+      const page = detail(item, lang, list);
+      for (const [code, prefix] of [['ar',''],['en','/en'],['x-default','']]) {
+        assert.ok(page.includes(`hreflang="${code}" href="https://www.manasadigital.com${prefix}/blog/${item.slug}"`), item.slug + code);
+      }
+      assert.ok(page.includes(`rel="canonical" href="https://www.manasadigital.com${item.path}"`), item.slug);
+    }
   }
   const enItems = withPaths(entries, 'en');
   assert.equal(enItems.length, 8, 'all 8 translated entries listed in EN');

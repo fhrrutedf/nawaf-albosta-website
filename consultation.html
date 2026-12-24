@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلب استشارة | Manasa Digital</title>
+<link rel="stylesheet" href="/assets/manasa.css">
+<script src="/assets/site-prefs.js" defer></script>
+<script src="/assets/consultation-fields.js" defer></script>
+<script src="/assets/consultation.js" defer></script>
+<style>
+main{max-width:740px;margin:2rem auto;padding:0 1rem}form{display:grid;gap:1rem}
+form label,fieldset{display:grid;gap:.45rem;min-width:0}form input:not([type=checkbox]),form textarea,form select{width:100%;box-sizing:border-box;padding:.65rem;background:var(--card,Canvas);color:var(--ink,CanvasText);border:1px solid var(--line,#888);border-radius:.5rem}form label.check{display:flex;align-items:start;gap:.5rem}
+fieldset{padding:1rem;border:1px solid var(--line,#888);border-radius:.5rem}details>label{margin-top:1rem}.trap{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.submit{justify-self:start;background:#b51823;color:white;border:0;border-radius:.5rem;padding:.75rem 1rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<a href="/companies">Manasa Digital · الشركات</a>
+<h1>اطلب استشارة</h1>
+<p>اختر الخدمة وصف احتياجك. نراجع طلبك قبل تنسيق أي موعد.</p>
+<form id="consult-form" method="post" action="/api/workshop-request">
+<label>الخدمة<select name="consultation_service" required></select></label>
+<label>ما الذي تريد إنجازه؟ <textarea name="notes" minlength="5" maxlength="800" required rows="3"></textarea></label>
+<label><span id="context-label"></span><input name="service_context" minlength="2" maxlength="300" required></label>
+<details><summary>معلومات إضافية اختيارية</summary>
+<label><span id="technical-label"></span><input name="technical" placeholder="يمكنك كتابة «لا أعرف»" maxlength="200" list="technical-options"></label><datalist id="technical-options"><option value="لا أعرف"></datalist>
+<label>ميزانية تقريبية<input name="budget" maxlength="80"></label>
+</details>
+<fieldset><legend>بيانات التواصل</legend>
+<label>الاسم<input name="contact_name" required minlength="2" maxlength="120" autocomplete="name"></label>
+<label>المؤسسة<input name="organization_name" required minlength="2" maxlength="150" autocomplete="organization"></label>
+<label>الدولة<input name="country" required minlength="2" maxlength="80" autocomplete="country-name"></label>
+<label>قناة التواصل<select name="preferred_contact"><option value="whatsapp">واتساب</option><option value="email">البريد الإلكتروني</option></select></label>
+<label id="via-phone">رقم واتساب مع رمز الدولة<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+<label id="via-email" hidden>البريد الإلكتروني<input name="email" type="email" maxlength="150" autocomplete="email"></label>
+</fieldset>
+<div class="trap" aria-hidden="true"><label>اترك هذا الحقل فارغاً<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p>نستخدم بياناتك لمراجعة الطلب والتواصل بشأنه. <a href="/privacy.html">سياسة الخصوصية</a></p>
+<label class="check"><input name="consent" type="checkbox" required>أوافق على معالجة بياناتي للرد على هذا الطلب.</label>
+<label class="check"><input name="marketing_consent" type="checkbox">أوافق اختيارياً على تلقي رسائل تسويقية عبر قناة التواصل المختارة.</label>
+<button class="submit" type="submit">أرسل الطلب للمراجعة</button>
+<p id="consult-status" role="status" aria-live="polite"></p>
+</form>
+</main></body></html>

@@ -16,55 +16,56 @@ test('hero, SEO title without duplicated suffix, canonical/OG', () => {
   assert.match(ar, /rel="canonical" href="https:\/\/www\.manasadigital\.com\/companies"/);
   assert.match(ar, /property="og:title"/);
   assert.match(ar, /درّب فريقك على الذكاء الاصطناعي وأتمت العمليات التي تستهلك وقت شركتك/);
-  assert.match(ar, /احجز استشارة مجانية/);
-  assert.match(ar, /استكشف حلول الشركات/);
-  assert.match(ar, /30 دقيقة أونلاين · بالعربية · دون التزام/);
+  assert.match(ar, /اطلب استشارة تعريفية/);
+  assert.match(ar, /جرّب الحلول/);
+  assert.match(ar, /الاستشارة التعريفية مجانية لمدة 30 دقيقة، بعد مراجعة الطلب/);
   assert.match(en, /Train your team on AI and automate/);
   assert.match(en, /rel="canonical" href="https:\/\/www\.manasadigital\.com\/en\/companies"/);
 });
 
 test('problems, services, comparison, sectors counts', () => {
-  assert.match(ar, /هل تواجه شركتك إحدى هذه التحديات؟/);
-  assert.equal((ar.match(/ناقش هذا الحل لشركتك/g) || []).length, 8);
-  for (const h of ['تدريب الموظفين والقيادات', 'أتمتة العمليات والأنظمة الذكية', 'نبني النظام وندرّب فريقك على استخدامه', 'الحل المتكامل', 'ماذا تستلم شركتك؟'])
-    assert.ok(ar.includes(h), h);
+  const matrix = ar.split('id="services"')[1].split('</section>')[0];
+  assert.match(matrix, /ما الذي يعيق عمل فريقك/);
+  assert.equal(matrix.match(/<summary/g).length, 6);
+  for (const model of ['A','B','C']) {
+    assert.ok(ar.includes(`href="#request" data-model="${model}"`));
+    assert.ok(ar.includes(`<option data-model="${model}">`));
+  }
+  for (const h of ['تدريب الفريق','أتمتة عملية محددة','الحل المتكامل','وكلاء الذكاء الاصطناعي','ربط الأنظمة والبيانات','استشارات التحول']) assert.ok(ar.includes(h), h);
   assert.ok(!/المسار [١٢٣]|Track [123]|الأكثر مبيعاً/.test(ar + en));
-  assert.match(ar, /حتى 20 مشاركاً/); assert.match(ar, /حتى 15 مشاركاً/); assert.match(ar, /حتى 10 مشاركين/);
-  assert.match(ar, /ناقش تدريب فريقك/); assert.match(ar, /ناقش أتمتة أعمالك/);
-  assert.match(ar, /احجز جلسة لتحديد الحل المناسب/);
-  // مقارنة 11 صفاً
-  assert.equal((ar.match(/<tr><th scope="row">/g) || []).length, 11);
-  // قطاعات 5 تبويبات + وسم توضيحي
-  assert.equal((ar.match(/role="tab"/g) || []).length, 5);
-  assert.match(ar, /أمثلة تطبيقية توضيحية/);
+  for (const row of ['المخرج','المتابعة','البداية']) assert.ok(ar.includes(`<td><b>${row}</b>`));
+  for (const sector of ['real-estate','ecommerce']) assert.ok(ar.includes('/industries/' + sector));
+  assert.equal(en.match(/<tr><th scope="row">/g).length, 11);
+  assert.equal(en.match(/role="tab"/g).length, 5);
 });
 
-test('integrated solution: one-month follow-up + day-30 measurement, AR and EN', () => {
-  for (const s of ['متابعة التطبيق لمدة شهر', 'قياس النتائج بعد 30 يوماً', 'تقرير نتائج وتوصيات حسب البيانات المتاحة'])
-    assert.ok(ar.includes(s), s);
-  for (const s of ['Implementation follow-up for one month', 'Measuring results after 30 days', 'results report and recommendations based on the available data'])
-    assert.ok(en.includes(s), s);
-  const integratedAr = ar.slice(ar.indexOf('id="service-integrated"'), ar.indexOf('id="compare"'));
-  assert.ok(!integratedAr.includes('ضمن نطاق متفق عليه'), 'integrated card must not rely on agreed-scope wording');
+test('integrated solution follows agreed scope and measurement plan, AR and EN', () => {
+  const card = ar.split('class="card featured"')[1].split('</section>')[0];
+  for (const step of ['تشخيص الاحتياج','بناء النظام واختباره وتدريب الفريق','قياس الأثر وفق نطاق']) assert.ok(card.includes(step), step);
+  assert.match(ar, /وفق خطة القياس المتفق عليها/);
+  assert.match(en, /Follow-up and measurement as agreed/);
+  assert.doesNotMatch(ar + en, /متابعة التطبيق لمدة شهر|قياس النتائج بعد 30 يوماً|Implementation follow-up for one month|Measuring results after 30 days/i);
 });
 
 test('demos labelled, local-only, reset + similar-solution CTA', () => {
-  assert.equal((ar.match(/نموذج توضيحي تفاعلي/g) || []).length, 3);
-  assert.equal((ar.match(/أريد حلاً مشابهاً لشركتي/g) || []).length, 3);
-  assert.equal((ar.match(/إعادة ضبط النموذج/g) || []).length, 3);
-  assert.match(ar, /جرّب وصول عميل جديد/);
-  assert.match(ar, /جرّب إنشاء التقرير/);
-  assert.match(ar, /\/assets\/companies-tools\.js/);
+  const demo = ar.split('id="demo"')[1].split('</section>')[0];
+  assert.match(demo, /نماذج توضيحية ببيانات تجريبية معلنة/);
+  assert.match(demo, /أريد حلاً مشابهاً لشركتي/);
+  assert.match(demo, /إعادة ضبط النموذج/);
+  for (let i=0; i<4; i++) {
+    assert.ok(demo.includes(`coTab(${i},this)`));
+    assert.ok(demo.includes(`id="d${i}"`));
+  }
+  const local = ar.split('const saleStage=')[1].split('const form=')[0];
+  assert.match(local, /saleStage.selectedIndex=0/);
+  assert.match(en, /companies-tools[.]js/);
   const js = fs.readFileSync(path.join(__dirname, '../assets/companies-tools.js'), 'utf8');
-  assert.ok(!/fetch\(|XMLHttpRequest|localStorage|sessionStorage|document\.cookie/.test(js));
+  assert.ok(!/fetch[(]|XMLHttpRequest|localStorage|sessionStorage|document[.]cookie/.test(js+local));
 });
 
 test('documented work classification, journey, trainer, FAQ 17', () => {
-  for (const h of ['مشروع داخلي حي', '6 تموز 2025', 'شركة خبرة', '1100', 'جامعة الحدود الشمالية', 'ليس منتجاً طبياً معتمداً', 'ليست دراسة حالة'])
-    assert.ok(ar.includes(h), h);
-  assert.match(ar, /حدود الاستشارة المجانية بوضوح/);
-  assert.match(ar, /من سيعمل مع فريقك؟/);
-  assert.ok(ar.includes('+800') && ar.includes('~90') && ar.includes('~130'));
+  for (const h of ['أعمال موثقة','6 تموز 2025','Pulse Ring','مشروع فريق','من التشخيص إلى التسليم','تعرف على من يقود Manasa Digital','لا يضمن','التشخيص الفني التفصيلي','+800','~90','~130']) assert.ok(ar.includes(h),h);
+  assert.ok(ar.includes('href="/works"'));
   assert.equal((ar.match(/faq-item/g) || []).length, 17);
   assert.equal((en.match(/faq-item/g) || []).length, 17);
   assert.ok(!/نضمن|ضمان نتائج|زيادة مبيعات مضمونة/.test(ar.replace('لا نقدّم ضمانات نتائج', '').replace('دون وعود نتائج مضمونة', '')));
@@ -92,12 +93,19 @@ test('schema graph: Service, FAQPage, Breadcrumb, unified Person @id', () => {
 });
 
 test('form: 8 services, required + optional fields, privacy, WA number', () => {
-  const form = ar.slice(ar.indexOf('id="companies-form"'));
-  assert.equal((form.match(/<option value=/g) || []).length, 8);
-  for (const name of ['contact_name', 'organization_name', 'country', 'preferred_contact', 'phone', 'email', 'service_type', 'notes', 'employees', 'department', 'sector', 'preferred_time', 'systems', 'consent'])
-    assert.ok(form.includes(`name="${name}"`), name);
-  assert.match(form, /سياسة الخصوصية/);
-  assert.ok((ar.match(/wa\.me\/963985323170/g) || []).length >= 6);
+  const form = ar.match(/<form id="f"[^>]*>[\s\S]*?<\/form>/)[0];
+  assert.match(form,/action="\/api\/workshop-request"/);
+  const services = form.split('id="svc">')[1].split('</select>')[0];
+  const values = Array.from(services.matchAll(/<option[^>]*>([^<]+)</g), m=>m[1]);
+  assert.equal(new Set(values).size, 8);
+  for (const value of values) assert.ok(workshop.allowedServices.includes(value), value);
+  for (const name of ['contact_name','organization_name','country','preferred_contact','phone','email','service_type','notes','sector','consent','marketing_consent','website']) assert.ok(form.includes(`name="${name}"`),name);
+  for (const name of ['employees','department','preferred_time','systems']) assert.ok(en.includes(`name="${name}"`), name);
+  assert.match(form,/سياسة الخصوصية/);
+  for (const page of [ar,en]) {
+    const links = page.match(/https:\/\/wa[.]me\/\d+/g);
+    assert.ok(links.length && links.every(x=>x.endsWith('/963985323170')));
+  }
   const sectorJs = fs.readFileSync(path.join(__dirname, '../assets/sector-request.js'), 'utf8');
   assert.ok(sectorJs.includes('تم استلام طلبك بنجاح، وسنتواصل معك لتنسيق الخطوة التالية.'));
   assert.ok(sectorJs.includes("params.get('service')"));
