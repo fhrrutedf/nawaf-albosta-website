@@ -37,7 +37,7 @@ html[data-theme="dark"] .dc-dist-track{background:#2C171B}
 .dc-note{color:var(--muted);font-size:14.5px;margin:14px 0 0}
 
 /* ---------- works: sticky filter + search ---------- */
-.dc-filterbar{position:sticky;top:76px;z-index:40;background:var(--bg);
+.dc-filterbar{position:static;top:auto;z-index:40;background:var(--bg);
   backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:26px;box-shadow:var(--shadow-sm)}
 .dc-filterbar .work-tabs{margin-bottom:12px}
 .dc-searchrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
