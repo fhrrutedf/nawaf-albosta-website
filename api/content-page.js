@@ -167,14 +167,14 @@ module.exports = async function handler(req, res) {
       '/en/about': '2026-12-16', '/en/works': '2026-12-16', '/en/blog': '2026-12-16',
       '/en/services/ai-automation': '2026-12-16', '/en/courses': '2026-12-16'
     };
-    const arStatic = ['/', '/institutes', '/companies', '/industries/real-estate', '/industries/ecommerce', '/services', '/services/whatsapp-customer-service', '/services/lead-qualification-sales', '/about', '/homs', '/works', '/contact', '/links', '/blog', '/services/ai-automation', '/guides/', '/guides/10-agents', '/guides/10-employees', '/guides/faceless-series', '/guides/first-campaign', '/courses', '/courses/ai-for-teachers', '/tracks/marketers', '/privacy.html', '/terms.html'];
+    const arStatic = ['/', '/institutes', '/companies', '/industries/real-estate', '/industries/ecommerce', '/services', '/services/whatsapp-customer-service', '/services/lead-qualification-sales', '/about', '/homs', '/works', '/contact', '/links', '/blog', '/services/ai-automation', '/services/ai-agents', '/companies/decision-guide', '/guides/', '/guides/10-agents', '/guides/10-employees', '/guides/faceless-series', '/guides/first-campaign', '/courses', '/courses/ai-for-teachers', '/tracks/marketers', '/privacy.html', '/terms.html'];
     const enStatic = ['/en', '/en/institutes', '/en/companies', '/en/about', '/en/works', '/en/blog', '/en/services/ai-automation', '/en/courses'];
     const staticXml = [...arStatic, ...enStatic].map(path =>
       `<url><loc>${origin}${path}</loc>${staticLastmod[path] ? `<lastmod>${staticLastmod[path]}</lastmod>` : ''}</url>`);
     const arEntries = withPaths(content.entries, 'ar');
     const enEntries = withPaths(content.entries, 'en');
     const staticPaths = new Set([...arStatic, ...enStatic]);
-    const dynamicXml = [...arEntries, ...enEntries].filter(item => item.slug !== 'ai-for-teachers' && !staticPaths.has(item.path)).map(item => {
+    const dynamicXml = [...arEntries, ...enEntries].filter(item => item.slug !== 'ai-for-teachers' && item.slug !== 'faceless-series' && !staticPaths.has(item.path)).map(item => {
       const modified = item.updated_at || item.date;
       return `<url><loc>${origin}${item.path}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(modified) ? `<lastmod>${modified}</lastmod>` : ''}</url>`;
     });

@@ -475,6 +475,22 @@
     {
       "source": "/guides/first-campaign/",
       "destination": "/guides/first-campaign.html"
+    },
+    {
+      "source": "/services/ai-agents",
+      "destination": "/services/ai-agents.html"
+    },
+    {
+      "source": "/services/ai-agents/",
+      "destination": "/services/ai-agents.html"
+    },
+    {
+      "source": "/companies/decision-guide",
+      "destination": "/companies/decision-guide.html"
+    },
+    {
+      "source": "/companies/decision-guide/",
+      "destination": "/companies/decision-guide.html"
     }
   ],
   "headers": [
