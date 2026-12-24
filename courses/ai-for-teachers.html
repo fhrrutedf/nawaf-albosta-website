@@ -91,6 +91,30 @@ body.dc-page .reg-steps li::before{content:counter(step);position:absolute;inset
 body.dc-page .final-cta{background:linear-gradient(135deg,#2a0a0c,#141414);color:#fff;border:1px solid #3a1114;border-radius:20px;padding:26px;margin:14px 0 22px;text-align:center}
 body.dc-page .final-cta h2,body.dc-page .final-cta p{color:#fff}
 @media(max-width:640px){body.dc-page .product-hero,body.dc-page .course-section,body.dc-page .faq-box{padding:18px}}
+body.dc-page .global-outcomes{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.dc-page .global-outcomes li{background:#1d1d1d;border:1px solid #3a1114;border-radius:14px;padding:11px 34px 11px 14px;position:relative;color:#fff;font-weight:700}
+body.dc-page .global-outcomes li::before{content:"✓";position:absolute;inset-inline-start:14px;color:#ff4d55;font-weight:900}
+body.dc-page .enroll-card{display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:18px;padding:18px}
+body.dc-page .enroll-facts{display:grid;gap:4px;color:#fff}.enroll-facts strong{font-size:19px}.enroll-facts span{color:#e6e6e6}.enroll-facts small{color:#bdbdbd}
+body.dc-page .learn-grid{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.dc-page .learn-grid li{background:#101010;border:1px solid #2c2c2c;border-radius:16px;padding:16px;display:grid;gap:6px}
+body.dc-page .learn-grid strong{color:#fff}body.dc-page .learn-grid span{color:#d8d8d8}
+body.dc-page .db-module{background:#101010!important;border-color:#2c2c2c!important}
+body.dc-page .db-module summary h3{color:#fff}
+body.dc-page .sticky-enroll-card{display:none}
+@media(max-width:760px){
+ body.dc-page{padding-bottom:118px}
+ body.dc-page .global-outcomes,body.dc-page .learn-grid{grid-template-columns:1fr}
+ body.dc-page .enroll-card{align-items:stretch;flex-direction:column}
+ body.dc-page .enroll-card .button{text-align:center}
+ body.dc-page .sticky-enroll-card{display:flex;position:fixed;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;align-items:center;gap:12px;background:rgba(20,20,20,.97);border:1px solid #3a1114;border-radius:18px;padding:10px 12px;box-shadow:0 14px 38px rgba(0,0,0,.45)}
+ body.dc-page .sticky-enroll-card img{width:48px;height:60px;object-fit:cover;border-radius:12px;flex:none}
+ body.dc-page .sticky-enroll-text{display:grid;gap:1px;flex:1;min-width:0;color:#fff}
+ body.dc-page .sticky-enroll-text strong{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.dc-page .sticky-enroll-text span,body.dc-page .sticky-enroll-text small{font-size:12px;color:#cfcfcf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.dc-page .sticky-enroll-card .button{margin:0;padding:11px 16px;flex:none}
+}
+
 </style>
 </head>
 <body class="has-sticky-cta courses-academy dc-page">
@@ -121,11 +145,9 @@ body.dc-page .final-cta h2,body.dc-page .final-cta p{color:#fff}
       <span class="kicker">كورس مسجّل للمعلمين</span>
       <h1 style="font-size:clamp(1.8rem,4.2vw,2.6rem);">الذكاء الاصطناعي للمعلمين</h1>
       <p style="font-size:17.5px;">اختر درساً من كتابك وطبّق مع نواف خطوات إعداد خطة الدرس وعرض الشرائح واختبار جاهز للطباعة، بالعربية ومن هاتفك.</p>
-      <div class="price-box">
-        <div>
-
-          <small style="display:block;color:var(--muted);font-size:12.5px;">الدفع يدوياً عبر واتساب</small>
-        </div>
+      <ul class="global-outcomes" aria-label="نتائج التعلم"><li>خطة درس ومذكرة جاهزة</li><li>اختبار جاهز للطباعة</li><li>عرض تقديمي من درسك</li><li>مساعد ذكي من كتبك</li></ul>
+      <div class="price-box enroll-card">
+        <div class="enroll-facts"><strong>التسجيل في الكورس</strong><span>20 محاضرة مسجلة · نحو 4.5 ساعات</span><span>وصول دائم عبر Telegram · ضمان استرجاع 7 أيام</span><small>الدفع يدوياً عبر واتساب</small></div>
         <a class="button" style="margin:0;" href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86." target="_blank" rel="noopener">احجز مقعدك الآن</a>
       </div>
     </div>
@@ -146,18 +168,37 @@ body.dc-page .final-cta h2,body.dc-page .final-cta p{color:#fff}
     <div class="stat"><b>40</b><span>أمراً تعليمياً</span></div>
   </div>
   <p class="stats-note">وصول دائم عبر Telegram · ضمان استرجاع كامل لمدة 7 أيام · لا يُشترط لابتوب</p>
-  <section class="course-section md-voices" id="voices" aria-label="آراء المتدربين"><h2>كيف استخدم المعلمون ما تعلّموه؟</h2><p>آراء حقيقية — مقتطفات من رسائل نشرها نواف على منصة الكورس، مع صورة كل رسالة أصلية.</p><div class="voices-grid"><blockquote><strong>الملخصات البصرية</strong><p>«صار عندي قدرة أعمل ملخص بصري للعلوم أو الكيمياء أو أي درس فيه خطوات ومفاهيم معقدة.»</p><a href="https://course.manasadigital.com/images/testimonials/testimonial-1.jpg" target="_blank" rel="noopener">صورة الرسالة الأصلية عن الملخصات البصرية ↗</a></blockquote>
-<blockquote><strong>العروض التقديمية</strong><p>«هلق صار عندي عرض بقدر راجعه وعدل عليه بثواني بدل ما صمم كل شي من الصفر.»</p><a href="https://course.manasadigital.com/images/testimonials/testimonial-2.jpg" target="_blank" rel="noopener">صورة الرسالة الأصلية عن العروض التقديمية ↗</a></blockquote>
-<blockquote><strong>الفيديو التعليمي</strong><p>«تعلمت كيف اكتب سيناريو مرتب، وقسم الشرح لمشاهد، وحدد شو يطلع ع الشاشة وشو ينحكى بصوت.»</p><a href="https://course.manasadigital.com/images/testimonials/testimonial-3.jpg" target="_blank" rel="noopener">صورة الرسالة الأصلية عن الفيديو التعليمي ↗</a></blockquote>
-</div></section>
-  <nav class="dc-toc" aria-label="أقسام الصفحة"><a href="#voices">آراء المتدربين</a><a href="#who">لمن هذه الدورة؟</a><a href="#samples">نماذج المخرجات</a><a href="#free-lesson">درس مجاني</a><a href="#curriculum">محاور الكورس</a><a href="#compare">أين يذهب وقتك؟</a><a href="#trainer">المدرب</a><a href="#offer">ماذا يشمل التسجيل؟</a><a href="#faq">الأسئلة الشائعة</a></nav>
+  <nav class="dc-toc" aria-label="أقسام الصفحة"><a href="#what-learn">ماذا ستتعلم؟</a><a href="#curriculum">منهج الكورس</a><a href="#samples">نماذج المخرجات</a><a href="#voices">آراء المتدربين</a><a href="#trainer">المدرب</a><a href="#faq">الأسئلة الشائعة</a></nav>
 
 
+  <section class="course-section what-learn" id="what-learn" aria-label="ماذا ستتعلم">
+    <h2>ماذا ستتعلم؟</h2>
+    <p>تطبّق كل محور على درس من مادتك، وتخرج بمخرج عملي جاهز للمراجعة والاستخدام.</p>
+    <ul class="learn-grid">
+      <li><strong>بناء مساعدك الذكي</strong><span>مساعد يعتمد على كتبك ومكتبة ذكية لموادك.</span></li>
+      <li><strong>تحضير الدروس وتبسيط المنهج</strong><span>خطة درس ومذكرة PDF وخرائط ذهنية.</span></li>
+      <li><strong>الاختبارات وبنوك الأسئلة</strong><span>ورقة امتحان للطباعة ومفتاح إجابة وبطاقات مراجعة.</span></li>
+      <li><strong>العروض والشرح البصري</strong><span>عرض تقديمي وإنفوجرافيك من نص الدرس.</span></li>
+      <li><strong>الفيديو والمحتوى التعليمي</strong><span>فيديو شرح وألعاب تفاعلية تعليمية.</span></li>
+      <li><strong>التنظيم والحضور</strong><span>سيستم متابعة لطلابك ونوطة باسمك لمادة كاملة.</span></li>
+    </ul>
+  </section>
   <article class="course-section" id="who">
     <h2>لمن هذه الدورة؟</h2>
     <p>للمعلمين من مختلف التخصصات والمراحل. ابدأ من هاتفك دون خبرة تقنية، وطبّق الشرح على درس من كتابك.</p>
     <p>ستبني مساعداً يعتمد على كتبك، وتُعدّ خطة درس ومذكرة PDF وشرائح وخرائط ذهنية وفيديو تعليمياً. وستنشئ بنك أسئلة واختباراً للطباعة وبطاقات مراجعة وخطة أسبوعية ونظاماً لمتابعة طلابك.</p>
   </article>
+<span id="curriculum"></span><article class="course-section db-reveal" id="visual-curriculum">
+<h2>منهج الكورس في ستة محاور</h2>
+<p>20 محاضرة مسجلة في ستة محاور. افتح أي محور للاطلاع على ما ستطبّقه في مادتك ومخرجه العملي.</p>
+
+<div class="db-trackbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="db-modules"><details class="db-module" open><summary><span class="db-mod-num">١</span><h3>البداية وبناء مساعدك الذكي</h3><span class="db-mod-toggle" aria-hidden="true">+</span></summary><div class="db-module-body"><p>مساعد ذكي من كتبك يجاوبك منها فقط، ومكتبة ذكية فيها فيديوهات يوتيوب، وأسرار الدردشة للمحترفين.</p><span class="db-output-chip">المخرج العملي: مساعدك الذكي جاهز من كتبك</span></div></details><details class="db-module"><summary><span class="db-mod-num">٢</span><h3>تحضير الدروس وتبسيط المنهج</h3><span class="db-mod-toggle" aria-hidden="true">+</span></summary><div class="db-module-body"><p>مذكرة PDF جاهزة من فصل كامل، ومخطط بصري لمنهجك بالخرائط الذهنية، وتقرير بحثي منظم بمصادره.</p><span class="db-output-chip">المخرج العملي: خطة درس ومذكرة جاهزة</span></div></details><details class="db-module"><summary><span class="db-mod-num">٣</span><h3>الاختبارات وبنوك الأسئلة</h3><span class="db-mod-toggle" aria-hidden="true">+</span></summary><div class="db-module-body"><p>ورقة امتحان كاملة جاهزة للطباعة بمفتاح إجابة منفصل، وبنك أسئلة وبطاقات مراجعة وخطة أسبوعية.</p><span class="db-output-chip">المخرج العملي: اختبار جاهز للطباعة</span></div></details><details class="db-module"><summary><span class="db-mod-num">٤</span><h3>العروض والشرح البصري</h3><span class="db-mod-toggle" aria-hidden="true">+</span></summary><div class="db-module-body"><p>عروض تقديمية من نص الدرس: هيكل أولاً ثم تصميم سريع، وإنفوجرافيك تعليمي بالطريقة الصحيحة.</p><span class="db-output-chip">المخرج العملي: عرض تقديمي من درسك</span></div></details><details class="db-module"><summary><span class="db-mod-num">٥</span><h3>الفيديو والمحتوى التعليمي</h3><span class="db-mod-toggle" aria-hidden="true">+</span></summary><div class="db-module-body"><p>فيديو تعليمي متحرك من النص، وفيديو مراجعة وافتتاحية وختامية، وألعاب تفاعلية تعليمية.</p><span class="db-output-chip">المخرج العملي: فيديو شرح من نصك</span></div></details><details class="db-module"><summary><span class="db-mod-num">٦</span><h3>التنظيم والحضور</h3><span class="db-mod-toggle" aria-hidden="true">+</span></summary><div class="db-module-body"><p>منصة تعليمية وسيستم متابعة لطلابك، ونوطة باسمك لمادة كاملة، وحضور كمعلم على السوشيال ميديا.</p><span class="db-output-chip">المخرج العملي: سيستم متابعة لطلابك</span></div></details></div>
+
+</article>
+
+
+
   <span id="outputs"></span><section class="course-section" id="samples" aria-label="نماذج من مخرجات الكورس">
     <h2>نماذج من مخرجات الكورس</h2>
     <p style="color:var(--muted);">نماذج تعليمية من السياق السوري، توضح شكل المخرجات التي ينتجها المتدرب — عروض وقصص، ووسائل بصرية، وتحضير وتقويم.</p>
@@ -207,17 +248,6 @@ body.dc-page .final-cta h2,body.dc-page .final-cta p{color:#fff}
   <p>طابق المصطلحات مع كتاب طلابك وتأكد أن للسؤال جواباً واحداً صحيحاً. جرّب تغيير الموقف إلى بركة صغيرة بعد المطر ثم اطلب من الطالب تفسير اختياره.</p>
   <a href="/blog/ai-printable-exams">تابع إعداد ورقة اختبار للطباعة ←</a>
 </section>
-<span id="curriculum"></span><article class="course-section db-reveal" id="visual-curriculum">
-<h2>منهج الكورس في ستة محاور</h2>
-<p style="color:var(--muted);">افتح المحور للاطلاع على ما ستطبّقه في مادتك.</p>
-
-<div class="db-trackbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="db-modules"><details class="db-module" open><summary><span class="db-mod-num">١</span><h3>البداية وبناء مساعدك الذكي</h3><span class="db-mod-toggle" aria-hidden="true">+</span></summary><div class="db-module-body"><p>مساعد ذكي من كتبك يجاوبك منها فقط، ومكتبة ذكية فيها فيديوهات يوتيوب، وأسرار الدردشة للمحترفين.</p><span class="db-output-chip">المخرج العملي: مساعدك الذكي جاهز من كتبك</span></div></details><details class="db-module"><summary><span class="db-mod-num">٢</span><h3>تحضير الدروس وتبسيط المنهج</h3><span class="db-mod-toggle" aria-hidden="true">+</span></summary><div class="db-module-body"><p>مذكرة PDF جاهزة من فصل كامل، ومخطط بصري لمنهجك بالخرائط الذهنية، وتقرير بحثي منظم بمصادره.</p><span class="db-output-chip">المخرج العملي: خطة درس ومذكرة جاهزة</span></div></details><details class="db-module"><summary><span class="db-mod-num">٣</span><h3>الاختبارات وبنوك الأسئلة</h3><span class="db-mod-toggle" aria-hidden="true">+</span></summary><div class="db-module-body"><p>ورقة امتحان كاملة جاهزة للطباعة بمفتاح إجابة منفصل، وبنك أسئلة وبطاقات مراجعة وخطة أسبوعية.</p><span class="db-output-chip">المخرج العملي: اختبار جاهز للطباعة</span></div></details><details class="db-module"><summary><span class="db-mod-num">٤</span><h3>العروض والشرح البصري</h3><span class="db-mod-toggle" aria-hidden="true">+</span></summary><div class="db-module-body"><p>عروض تقديمية من نص الدرس: هيكل أولاً ثم تصميم سريع، وإنفوجرافيك تعليمي بالطريقة الصحيحة.</p><span class="db-output-chip">المخرج العملي: عرض تقديمي من درسك</span></div></details><details class="db-module"><summary><span class="db-mod-num">٥</span><h3>الفيديو والمحتوى التعليمي</h3><span class="db-mod-toggle" aria-hidden="true">+</span></summary><div class="db-module-body"><p>فيديو تعليمي متحرك من النص، وفيديو مراجعة وافتتاحية وختامية، وألعاب تفاعلية تعليمية.</p><span class="db-output-chip">المخرج العملي: فيديو شرح من نصك</span></div></details><details class="db-module"><summary><span class="db-mod-num">٦</span><h3>التنظيم والحضور</h3><span class="db-mod-toggle" aria-hidden="true">+</span></summary><div class="db-module-body"><p>منصة تعليمية وسيستم متابعة لطلابك، ونوطة باسمك لمادة كاملة، وحضور كمعلم على السوشيال ميديا.</p><span class="db-output-chip">المخرج العملي: سيستم متابعة لطلابك</span></div></details></div>
-
-</article>
-
-
-
   <span id="time"></span><article class="course-section" id="compare">
     <h2>أين يذهب وقتك؟</h2>
     <table class="dc-compare">
@@ -230,6 +260,10 @@ body.dc-page .final-cta h2,body.dc-page .final-cta p{color:#fff}
     </tbody></table>
     <p style="color:var(--muted);margin-top:14px;">القرار التربوي ومراجعة المخرجات قبل استخدامها مع طلابك يبقيان بيدك كمعلم في كل الحالات.</p>
   </article>
+  <section class="course-section md-voices" id="voices" aria-label="آراء المتدربين"><h2>كيف استخدم المعلمون ما تعلّموه؟</h2><p>آراء حقيقية — مقتطفات من رسائل نشرها نواف على منصة الكورس، مع صورة كل رسالة أصلية.</p><div class="voices-grid"><blockquote><strong>الملخصات البصرية</strong><p>«صار عندي قدرة أعمل ملخص بصري للعلوم أو الكيمياء أو أي درس فيه خطوات ومفاهيم معقدة.»</p><a href="https://course.manasadigital.com/images/testimonials/testimonial-1.jpg" target="_blank" rel="noopener">صورة الرسالة الأصلية عن الملخصات البصرية ↗</a></blockquote>
+<blockquote><strong>العروض التقديمية</strong><p>«هلق صار عندي عرض بقدر راجعه وعدل عليه بثواني بدل ما صمم كل شي من الصفر.»</p><a href="https://course.manasadigital.com/images/testimonials/testimonial-2.jpg" target="_blank" rel="noopener">صورة الرسالة الأصلية عن العروض التقديمية ↗</a></blockquote>
+<blockquote><strong>الفيديو التعليمي</strong><p>«تعلمت كيف اكتب سيناريو مرتب، وقسم الشرح لمشاهد، وحدد شو يطلع ع الشاشة وشو ينحكى بصوت.»</p><a href="https://course.manasadigital.com/images/testimonials/testimonial-3.jpg" target="_blank" rel="noopener">صورة الرسالة الأصلية عن الفيديو التعليمي ↗</a></blockquote>
+</div></section>
   <article class="course-section" id="trainer">
     <h2>معلومات المدرب</h2>
     <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;">
@@ -296,9 +330,10 @@ body.dc-page .final-cta h2,body.dc-page .final-cta p{color:#fff}
   <section class="final-cta"><h2>ابدأ بدرس من مادتك</h2><p>سجّل وفعّل اشتراكك عبر واتساب بعد التحقق من الدفع.</p><a class="button" href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86." target="_blank" rel="noopener">ابدأ التسجيل عبر واتساب</a></section>
 </main>
 
-<div class="sticky-cta">
-  <div><small style="color:var(--muted);">التفعيل عبر واتساب</small></div>
-  <a class="button" style="margin:0;padding:9px 18px;font-size:14.5px;" href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86." target="_blank" rel="noopener">ابدأ الكورس الآن</a>
+<div class="sticky-cta sticky-enroll-card" aria-label="بطاقة التسجيل">
+  <img src="/assets/ai-teachers-cover-2026.svg" alt="" width="54" height="68" loading="lazy">
+  <div class="sticky-enroll-text"><strong>كورس المعلمين</strong><span>20 محاضرة · وصول دائم</span><small>ضمان استرجاع 7 أيام</small></div>
+  <a class="button" href="https://wa.me/963985323170?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%88%D8%A7%D9%81%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86." target="_blank" rel="noopener">سجّل الآن</a>
 </div>
 
 <footer class="site-footer"><div class="wrap">
