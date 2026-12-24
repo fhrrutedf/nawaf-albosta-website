@@ -171,6 +171,16 @@
       "source": "/guides/ai-prompts",
       "destination": "/guides/",
       "permanent": false
+    },
+    {
+      "source": "/blog/faceless-series",
+      "destination": "/guides/faceless-series",
+      "permanent": false
+    },
+    {
+      "source": "/blog/faceless-series/",
+      "destination": "/guides/faceless-series",
+      "permanent": false
     }
   ],
   "rewrites": [
