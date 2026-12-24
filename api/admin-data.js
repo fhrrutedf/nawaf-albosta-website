@@ -9,6 +9,12 @@ function parseBody(body) {
   return body;
 }
 
+const legacyScope = {
+  leads: '&consultation_identity=is.null',
+  workshop_requests: '&consultation=is.null',
+  course_orders: ''
+};
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -53,8 +59,8 @@ module.exports = async function handler(req, res) {
   if (req.method === 'GET') {
     try {
       const [leadsRes, workshopsRes, ordersRes, eventsRes, settingsRes] = await Promise.all([
-        supabaseFetch('leads?select=*&order=created_at.desc&limit=50', { useSecret: true }),
-        supabaseFetch('workshop_requests?select=*&order=created_at.desc&limit=50', { useSecret: true }),
+        supabaseFetch('leads?select=*&consultation_identity=is.null&order=created_at.desc&limit=50', { useSecret: true }),
+        supabaseFetch('workshop_requests?select=*&consultation=is.null&order=created_at.desc&limit=50', { useSecret: true }),
         supabaseFetch('course_orders?select=*&order=created_at.desc&limit=50', { useSecret: true }),
         // webhook_response is selected so the admin events tab can show the
         // per-channel detail (a 'dispatched' row may still hide a partial
@@ -85,7 +91,7 @@ module.exports = async function handler(req, res) {
     if (!allowed[table] || !Number.isInteger(Number(id)) || !allowed[table].includes(status)) {
       return res.status(400).json({ ok: false, error: 'بيانات التحديث غير صالحة.' });
     }
-    const upd = await supabaseFetch(`${table}?id=eq.${Number(id)}`, {
+    const upd = await supabaseFetch(`${table}?id=eq.${Number(id)}${legacyScope[table]}`, {
       method: 'PATCH',
       useSecret: true,
       body: { status }
@@ -100,7 +106,7 @@ module.exports = async function handler(req, res) {
     if (!allowed.includes(table) || !Number.isInteger(Number(id))) {
       return res.status(400).json({ ok: false, error: 'بيانات الحذف غير صالحة.' });
     }
-    const del = await supabaseFetch(`${table}?id=eq.${Number(id)}`, {
+    const del = await supabaseFetch(`${table}?id=eq.${Number(id)}${legacyScope[table]}`, {
       method: 'DELETE',
       useSecret: true
     });
