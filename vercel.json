@@ -173,7 +173,17 @@
       "permanent": false
     },
     {
-      "source": "/blog/whatsapp-claude-code-chatgpt", "destination": "/guides/whatsapp-claude-code-chatgpt", "permanent": false}, {"source": "/blog/whatsapp-claude-code-chatgpt/", "destination": "/guides/whatsapp-claude-code-chatgpt", "permanent": false}, {"source": "/blog/faceless-series",
+      "source": "/blog/whatsapp-claude-code-chatgpt",
+      "destination": "/guides/whatsapp-claude-code-chatgpt",
+      "permanent": false
+    },
+    {
+      "source": "/blog/whatsapp-claude-code-chatgpt/",
+      "destination": "/guides/whatsapp-claude-code-chatgpt",
+      "permanent": false
+    },
+    {
+      "source": "/blog/faceless-series",
       "destination": "/guides/faceless-series",
       "permanent": false
     },
@@ -193,7 +203,15 @@
       "destination": "/guides/10-employees.html"
     },
     {
-      "source": "/guides/whatsapp-claude-code-chatgpt/", "destination": "/guides/whatsapp-claude-code-chatgpt.html"}, {"source": "/guides/whatsapp-claude-code-chatgpt", "destination": "/guides/whatsapp-claude-code-chatgpt.html"}, {"source": "/guides/10-agents/",
+      "source": "/guides/whatsapp-claude-code-chatgpt/",
+      "destination": "/guides/whatsapp-claude-code-chatgpt.html"
+    },
+    {
+      "source": "/guides/whatsapp-claude-code-chatgpt",
+      "destination": "/guides/whatsapp-claude-code-chatgpt.html"
+    },
+    {
+      "source": "/guides/10-agents/",
       "destination": "/guides/10-agents.html"
     },
     {
@@ -359,6 +377,46 @@
     {
       "source": "/courses/idea-to-dollar/",
       "destination": "/courses/idea-to-dollar.html"
+    },
+    {
+      "source": "/courses/gen-ai-marketing",
+      "destination": "/courses/gen-ai-marketing.html"
+    },
+    {
+      "source": "/courses/gen-ai-marketing/",
+      "destination": "/courses/gen-ai-marketing.html"
+    },
+    {
+      "source": "/courses/ai-stack-for-ceos",
+      "destination": "/courses/ai-stack-for-ceos.html"
+    },
+    {
+      "source": "/courses/ai-stack-for-ceos/",
+      "destination": "/courses/ai-stack-for-ceos.html"
+    },
+    {
+      "source": "/courses/ai-automation-for-marketing",
+      "destination": "/courses/ai-automation-for-marketing.html"
+    },
+    {
+      "source": "/courses/ai-automation-for-marketing/",
+      "destination": "/courses/ai-automation-for-marketing.html"
+    },
+    {
+      "source": "/courses/agentic-ai-for-executives",
+      "destination": "/courses/agentic-ai-for-executives.html"
+    },
+    {
+      "source": "/courses/agentic-ai-for-executives/",
+      "destination": "/courses/agentic-ai-for-executives.html"
+    },
+    {
+      "source": "/courses/vibe-coding-mastery",
+      "destination": "/courses/vibe-coding-mastery.html"
+    },
+    {
+      "source": "/courses/vibe-coding-mastery/",
+      "destination": "/courses/vibe-coding-mastery.html"
     },
     {
       "source": "/courses/:slug([a-z0-9-]+)",
