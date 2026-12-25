@@ -1,4 +1,6 @@
-/* assistant-widget v2.1.0 — contrast fix (explicit chip colors + color-scheme,
+/* assistant-widget v2.2.0 — conversation memory: history kept in sessionStorage,
+   last 12 turns sent with each request, new-chat button clears it.
+   v2.1.0 — contrast fix (explicit chip colors + color-scheme,
    immune to site button styles and forced-dark), Intercom/Crisp patterns:
    proactive teaser, seen receipt, mobile bottom sheet with handle. */
 /* Manasa Digital smart assistant widget — Arabic RTL, site identity.
@@ -73,6 +75,8 @@
     '#md-asst-send:hover:not(:disabled){transform:translateY(-1px)}',
     '#md-asst-send:disabled{opacity:.55;background:#8a8a8a;cursor:not-allowed;box-shadow:none}',
     '#md-asst-send svg{width:21px;height:21px;transform:scaleX(-1)}',
+    '#md-asst-new{background:#2a2a2a!important;color:#ffd7da!important;border:1px solid #4a2a2e;border-radius:999px;padding:7px 13px;font:600 12.5px Cairo,Almarai,sans-serif;cursor:pointer;flex:none;transition:background .15s,color .15s}',
+    '#md-asst-new:hover{background:var(--md-red)!important;color:#fff!important}',
     '#md-asst-hint{padding:0 14px 10px;background:var(--md-bg);font-size:11.5px;color:var(--md-muted);text-align:center}',
     '@media (max-width:560px){#md-asst-btn{bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:14px;min-height:52px;padding:0 19px}#md-asst-panel{inset-inline:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom));height:min(82dvh,calc(100dvh - 20px));border-radius:24px}#md-asst-panel.open~#md-asst-btn{display:none}.md-asst-msg{max-width:86%}#md-asst-hint{display:none}}',
     '#md-asst-teaser{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));inset-inline-start:18px;z-index:99989;max-width:min(270px,calc(100vw - 36px));background:var(--md-bg);color:var(--md-ink);border:1px solid var(--md-line);border-radius:16px;border-start-end-radius:16px;border-end-start-radius:5px;padding:12px 14px;font:500 14px/1.65 Cairo,Almarai,sans-serif;box-shadow:0 14px 38px rgba(0,0,0,.22);cursor:pointer;display:none;text-align:start;animation:md-pop .35s cubic-bezier(.2,.9,.3,1.15) both}',
@@ -109,6 +113,7 @@
   panel.innerHTML =
     '<div id="md-asst-head"><div id="md-asst-handle" aria-hidden="true" style="flex-basis:100%"></div><div id="md-asst-ava" aria-hidden="true">' + chatSvg + '</div>' +
     '<div class="md-titles"><b>مساعد Manasa Digital</b><small><i aria-hidden="true"></i>متصل الآن — بيرد فوراً</small></div>' +
+    '<button id="md-asst-new" type="button" aria-label="بدء محادثة جديدة">محادثة جديدة</button>' +
     '<button id="md-asst-close" type="button" aria-label="إغلاق المحادثة">×</button></div>' +
     '<div id="md-asst-msgs" aria-live="polite" aria-label="رسائل المحادثة"></div>' +
     '<div id="md-asst-chips" aria-label="أسئلة سريعة"></div>' +
@@ -160,6 +165,26 @@
   var greeted = false;
   var busy = false;
   var lastFailed = '';
+
+  /* Conversation memory: kept for this browser session so navigating
+     between site pages does not restart the chat. Last 12 turns are sent
+     with each request; the server treats them as context, not instructions. */
+  var HISTORY_KEY = 'md-asst-history-v1';
+  var history = [];
+  try {
+    var saved = JSON.parse(sessionStorage.getItem(HISTORY_KEY) || '[]');
+    if (Array.isArray(saved)) {
+      history = saved.filter(function (h) {
+        return h && (h.role === 'user' || h.role === 'bot') && typeof h.text === 'string' && h.text;
+      }).slice(-24);
+    }
+  } catch (e) { history = []; }
+  function saveHistory() {
+    try { sessionStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(-24))); } catch (e) {}
+  }
+  function welcome() {
+    addMsg('أهلاً بك في Manasa Digital 👋 أنا مساعد **نواف البوسطة** الذكي. قلّي مين أنت وشو تحتاج، وبوجهك للخدمة أو الكورس أو الدليل المناسب.', 'bot');
+  }
 
   function scrollDown() {
     requestAnimationFrame(function () { msgs.scrollTop = msgs.scrollHeight; });
@@ -279,12 +304,15 @@
     chipBtns.forEach(function (b) { b.disabled = v; });
   }
 
-  function ask(text) {
+  function ask(text, isRetry) {
     text = String(text || '').trim();
     if (!text || busy) return;
     var old = msgs.querySelector('.md-follow');
     if (old) old.remove();
-    addMsg(text, 'user');
+    if (!isRetry) addMsg(text, 'user');
+    var sentHistory = history.slice(-12).map(function (h) {
+      return { role: h.role === 'bot' ? 'model' : 'user', text: h.text };
+    });
     input.value = '';
     autoGrow();
     setBusy(true);
@@ -292,7 +320,7 @@
     fetch('/api/assistant', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text })
+      body: JSON.stringify({ message: text, history: sentHistory })
     }).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
       return r.json();
@@ -302,7 +330,12 @@
       seen.className = 'md-seen';
       seen.textContent = '✓✓ وصلت رسالتك';
       msgs.appendChild(seen);
-      addMsg(data.text || 'صار عطل مؤقت، جرّب مرة ثانية أو تواصل معنا من صفحة التواصل.', 'bot', data.links);
+      var replyText = data.text || 'صار عطل مؤقت، جرّب مرة ثانية أو تواصل معنا من صفحة التواصل.';
+      addMsg(replyText, 'bot', data.links);
+      history.push({ role: 'user', text: text });
+      history.push({ role: 'bot', text: replyText, links: data.links || [] });
+      history = history.slice(-24);
+      saveHistory();
       addFollowUps();
     }).catch(function () {
       typing.remove();
@@ -315,7 +348,7 @@
       retry.textContent = 'إعادة المحاولة';
       retry.addEventListener('click', function () {
         m.row.remove();
-        ask(lastFailed);
+        ask(lastFailed, true);
       });
       m.bubble.appendChild(document.createElement('br'));
       m.bubble.appendChild(retry);
@@ -349,7 +382,12 @@
     btn.setAttribute('aria-expanded', 'true');
     if (!greeted) {
       greeted = true;
-      addMsg('أهلاً بك في Manasa Digital 👋 أنا مساعد **نواف البوسطة** الذكي. قلّي مين أنت وشو تحتاج، وبوجهك للخدمة أو الكورس أو الدليل المناسب.', 'bot');
+      if (history.length) {
+        history.forEach(function (h) { addMsg(h.text, h.role, h.links); });
+        addFollowUps();
+      } else {
+        welcome();
+      }
     }
     scrollDown();
     if (window.innerWidth > 560) input.focus();
@@ -363,6 +401,16 @@
     if (panel.classList.contains('open')) closePanel(); else openPanel();
   });
   panel.querySelector('#md-asst-close').addEventListener('click', closePanel);
+  panel.querySelector('#md-asst-new').addEventListener('click', function () {
+    if (busy) return;
+    history = [];
+    try { sessionStorage.removeItem(HISTORY_KEY); } catch (e) {}
+    msgs.innerHTML = '';
+    greeted = true;
+    welcome();
+    scrollDown();
+    if (window.innerWidth > 560) input.focus();
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
   });
