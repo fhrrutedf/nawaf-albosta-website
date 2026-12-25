@@ -1,3 +1,4 @@
+/* assistant-widget v1.0.1 — production redeploy to apply server env */
 /* Manasa Digital smart assistant widget — Arabic RTL, site identity.
    Talks only to /api/assistant on this site. No keys in the browser. */
 (function () {
