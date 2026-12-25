@@ -1,5 +1,6 @@
-/* assistant-widget v2.0.0 — UI/UX refresh: typing indicator, follow-ups,
-   retry on failure, markdown-bold + link rendering, mobile sheet, a11y. */
+/* assistant-widget v2.1.0 — contrast fix (explicit chip colors + color-scheme,
+   immune to site button styles and forced-dark), Intercom/Crisp patterns:
+   proactive teaser, seen receipt, mobile bottom sheet with handle. */
 /* Manasa Digital smart assistant widget — Arabic RTL, site identity.
    Talks only to /api/assistant on this site. No keys in the browser. */
 (function () {
@@ -9,7 +10,8 @@
 
   var css = [
     ':root{--md-red:#E31E24;--md-red-d:#b30f16;--md-ink:#141414;--md-bg:#fff;--md-soft:#FFF7F8;--md-line:#f0dfe1;--md-muted:#6b6b6b}',
-    '@media (prefers-color-scheme:dark){:root{--md-bg:#171717;--md-soft:#101010;--md-line:#2c2c2c;--md-muted:#a8a8a8}}',
+    '@media (prefers-color-scheme:dark){:root{--md-bg:#171717;--md-soft:#101010;--md-line:#2c2c2c;--md-muted:#b5b5b5;--md-ink:#f5f5f5}}',
+    '#md-asst-panel,#md-asst-btn,#md-asst-teaser{color-scheme:light dark}',
     '#md-asst-btn{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:18px;z-index:99990;background:linear-gradient(135deg,#f02a30,var(--md-red) 55%,#c4141a);color:#fff;border:0;border-radius:999px;min-height:54px;padding:0 22px;font:700 15.5px Cairo,Almarai,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(227,30,36,.38),0 2px 8px rgba(0,0,0,.18);display:flex;gap:9px;align-items:center;animation:md-in .5s cubic-bezier(.2,.9,.3,1.2) both;transition:transform .18s ease,box-shadow .18s ease}',
     '#md-asst-btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(227,30,36,.45),0 3px 10px rgba(0,0,0,.2)}',
     '#md-asst-btn:active{transform:translateY(0) scale(.98)}',
@@ -42,35 +44,45 @@
     '.md-asst-msg a{color:var(--md-red-d);font-weight:700;word-break:break-all}',
     '@media (prefers-color-scheme:dark){.md-asst-msg a{color:#ffb3b8}}',
     '.md-asst-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}',
-    '.md-asst-links a{background:#FFF0F2;color:var(--md-red-d);border:1px solid #f3c3c8;border-radius:999px;padding:6px 13px;font-size:13px;text-decoration:none;font-weight:700;transition:background .15s,transform .15s}',
+    '.md-asst-links a{background:#FFF0F2!important;color:#b30f16!important;border:1px solid #f3c3c8;border-radius:999px;padding:6px 13px;font-size:13px;text-decoration:none;font-weight:700;transition:background .15s,transform .15s}',
     '.md-asst-links a:hover{background:#ffe0e4;transform:translateY(-1px)}',
-    '@media (prefers-color-scheme:dark){.md-asst-links a{background:#2a1517;color:#ffb3b8;border-color:#4a2226}.md-asst-links a:hover{background:#381b1f}}',
+    '@media (prefers-color-scheme:dark){.md-asst-links a{background:#2a1517!important;color:#ffb3b8!important;border-color:#5a2a30}.md-asst-links a:hover{background:#381b1f!important}}',
     '.md-typing{display:flex;gap:5px;align-items:center;padding:14px 16px}',
     '.md-typing i{width:8px;height:8px;border-radius:50%;background:#d98a90;animation:md-blink 1.1s infinite}',
     '.md-typing i:nth-child(2){animation-delay:.18s}.md-typing i:nth-child(3){animation-delay:.36s}',
     '@keyframes md-blink{0%,70%,100%{opacity:.3;transform:translateY(0)}35%{opacity:1;transform:translateY(-3px)}}',
     '.md-follow{display:flex;gap:7px;flex-wrap:wrap;padding:2px 0 4px 34px}',
-    '.md-follow button{background:transparent;color:var(--md-red-d);border:1.5px solid #f0b9be;border-radius:999px;padding:6px 13px;font:600 13px Cairo,Almarai,sans-serif;cursor:pointer;transition:background .15s,color .15s}',
+    '.md-follow button{background:#fff!important;color:#b30f16!important;border:1.5px solid #f0b9be;border-radius:999px;padding:6px 13px;font:600 13px Cairo,Almarai,sans-serif;cursor:pointer;transition:background .15s,color .15s}',
     '.md-follow button:hover{background:var(--md-red);color:#fff;border-color:var(--md-red)}',
-    '@media (prefers-color-scheme:dark){.md-follow button{color:#ffb3b8;border-color:#4a2226}}',
-    '.md-retry{margin-top:9px;background:var(--md-red);color:#fff;border:0;border-radius:999px;padding:7px 16px;font:700 13px Cairo,Almarai,sans-serif;cursor:pointer}',
+    '@media (prefers-color-scheme:dark){.md-follow button{background:#241114!important;color:#ffb3b8!important;border-color:#5a2a30}.md-follow button:hover{background:var(--md-red)!important;color:#fff!important}}',
+    '.md-retry{margin-top:9px;background:var(--md-red)!important;color:#fff!important;border:0;border-radius:999px;padding:7px 16px;font:700 13px Cairo,Almarai,sans-serif;cursor:pointer}',
     '#md-asst-chips{display:flex;gap:7px;padding:11px 12px 5px;background:var(--md-bg);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
     '#md-asst-chips::-webkit-scrollbar{display:none}',
-    '#md-asst-chips button{flex:none;background:var(--md-ink);color:#fff;border:0;border-radius:999px;padding:8px 15px;font:600 13px Cairo,Almarai,sans-serif;cursor:pointer;transition:background .15s,transform .15s}',
+    '#md-asst-chips button{flex:none;background:#141414!important;color:#fff!important;border:1px solid #141414;border-radius:999px;padding:8px 15px;font:600 13px Cairo,Almarai,sans-serif;cursor:pointer;transition:background .15s,transform .15s}',
     '#md-asst-chips button:hover{background:var(--md-red);transform:translateY(-1px)}',
     '#md-asst-chips button:disabled{opacity:.5;cursor:wait}',
-    '@media (prefers-color-scheme:dark){#md-asst-chips button{background:#2a2a2a}}',
+    '@media (prefers-color-scheme:dark){#md-asst-chips button{background:#2e1518!important;color:#ffd7da!important;border-color:#5a2a30}#md-asst-chips button:hover{background:var(--md-red)!important;color:#fff!important}}',
+    '#md-asst-chips button:disabled{color:#fff!important}',
     '#md-asst-form{display:flex;gap:9px;align-items:flex-end;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:var(--md-bg)}',
     '#md-asst-inputwrap{flex:1;min-width:0;position:relative}',
-    '#md-asst-input{width:100%;box-sizing:border-box;border:1.5px solid var(--md-line);border-radius:16px;padding:12px 14px;font:400 15px/1.55 Cairo,Almarai,sans-serif;resize:none;max-height:118px;background:var(--md-soft);color:inherit;transition:border-color .15s}',
+    '#md-asst-input{width:100%;box-sizing:border-box;border:1.5px solid var(--md-line);border-radius:16px;padding:12px 14px;font:400 15px/1.55 Cairo,Almarai,sans-serif;resize:none;max-height:118px;background:var(--md-soft);color:var(--md-ink);transition:border-color .15s}',
     '#md-asst-input:focus{outline:none;border-color:var(--md-red)}',
+    '#md-asst-input::placeholder{color:var(--md-muted);opacity:1}',
     '#md-asst-count{position:absolute;inset-inline-end:10px;bottom:-16px;font-size:11px;color:var(--md-muted);display:none}',
     '#md-asst-send{background:linear-gradient(135deg,#f02a30,var(--md-red) 60%,#c4141a);color:#fff;border:0;border-radius:16px;width:50px;height:50px;flex:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 16px rgba(227,30,36,.35);transition:transform .15s,opacity .15s}',
     '#md-asst-send:hover:not(:disabled){transform:translateY(-1px)}',
-    '#md-asst-send:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}',
+    '#md-asst-send:disabled{opacity:.55;background:#8a8a8a;cursor:not-allowed;box-shadow:none}',
     '#md-asst-send svg{width:21px;height:21px;transform:scaleX(-1)}',
     '#md-asst-hint{padding:0 14px 10px;background:var(--md-bg);font-size:11.5px;color:var(--md-muted);text-align:center}',
     '@media (max-width:560px){#md-asst-btn{bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:14px;min-height:52px;padding:0 19px}#md-asst-panel{inset-inline:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom));height:min(82dvh,calc(100dvh - 20px));border-radius:24px}#md-asst-panel.open~#md-asst-btn{display:none}.md-asst-msg{max-width:86%}#md-asst-hint{display:none}}',
+    '#md-asst-teaser{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));inset-inline-start:18px;z-index:99989;max-width:min(270px,calc(100vw - 36px));background:var(--md-bg);color:var(--md-ink);border:1px solid var(--md-line);border-radius:16px;border-start-end-radius:16px;border-end-start-radius:5px;padding:12px 14px;font:500 14px/1.65 Cairo,Almarai,sans-serif;box-shadow:0 14px 38px rgba(0,0,0,.22);cursor:pointer;display:none;text-align:start;animation:md-pop .35s cubic-bezier(.2,.9,.3,1.15) both}',
+    '#md-asst-teaser.show{display:block}',
+    '#md-asst-teaser b{color:var(--md-red-d)}',
+    '@media (prefers-color-scheme:dark){#md-asst-teaser b{color:#ffb3b8}}',
+    '#md-asst-teaser-x{position:absolute;top:-9px;inset-inline-end:-9px;width:24px;height:24px;border-radius:50%;background:#141414!important;color:#fff!important;border:2px solid var(--md-bg);font-size:13px;line-height:1;cursor:pointer;padding:0}',
+    '.md-seen{font-size:11px;color:var(--md-muted);text-align:end;padding:0 4px;margin-top:-6px}',
+    '#md-asst-handle{display:none}',
+    '@media (max-width:560px){#md-asst-handle{display:block;width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.35);margin:8px auto 0}#md-asst-head{padding-top:6px;flex-wrap:wrap}#md-asst-teaser{bottom:calc(78px + env(safe-area-inset-bottom));inset-inline-start:14px}}',
     '@media (prefers-reduced-motion:reduce){#md-asst-btn,#md-asst-panel.open,.md-asst-msg{animation:none}#md-asst-msgs{scroll-behavior:auto}.md-typing i{animation:none;opacity:.7}}'
   ].join('');
 
@@ -95,7 +107,7 @@
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', 'مساعد Manasa Digital الذكي');
   panel.innerHTML =
-    '<div id="md-asst-head"><div id="md-asst-ava" aria-hidden="true">' + chatSvg + '</div>' +
+    '<div id="md-asst-head"><div id="md-asst-handle" aria-hidden="true" style="flex-basis:100%"></div><div id="md-asst-ava" aria-hidden="true">' + chatSvg + '</div>' +
     '<div class="md-titles"><b>مساعد Manasa Digital</b><small><i aria-hidden="true"></i>متصل الآن — بيرد فوراً</small></div>' +
     '<button id="md-asst-close" type="button" aria-label="إغلاق المحادثة">×</button></div>' +
     '<div id="md-asst-msgs" aria-live="polite" aria-label="رسائل المحادثة"></div>' +
@@ -108,6 +120,36 @@
 
   document.body.appendChild(panel);
   document.body.appendChild(btn);
+
+  /* Proactive teaser (Crisp message-trigger / Intercom welcome pattern):
+     one gentle invitation per session, dismissible, never auto-opens. */
+  var teaser = document.createElement('div');
+  teaser.id = 'md-asst-teaser';
+  teaser.setAttribute('role', 'button');
+  teaser.setAttribute('tabindex', '0');
+  teaser.setAttribute('aria-label', 'افتح محادثة المساعد');
+  teaser.innerHTML = '<button id="md-asst-teaser-x" type="button" aria-label="إخفاء الدعوة">×</button>' +
+    'أهلاً 👋 أنا مساعد <b>Manasa Digital</b>. قلّي شو تحتاج وبوجهك للخدمة أو الكورس المناسب.';
+  document.body.appendChild(teaser);
+  var teaserDone = false;
+  try { teaserDone = sessionStorage.getItem('md-asst-teaser') === '1'; } catch (e) {}
+  function hideTeaser() {
+    teaser.classList.remove('show');
+    try { sessionStorage.setItem('md-asst-teaser', '1'); } catch (e) {}
+  }
+  if (!teaserDone) {
+    setTimeout(function () {
+      if (!panel.classList.contains('open')) teaser.classList.add('show');
+    }, 6000);
+  }
+  teaser.addEventListener('click', function (e) {
+    if (e.target.id === 'md-asst-teaser-x') { hideTeaser(); return; }
+    hideTeaser();
+    openPanel();
+  });
+  teaser.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hideTeaser(); openPanel(); }
+  });
 
   var msgs = panel.querySelector('#md-asst-msgs');
   var chips = panel.querySelector('#md-asst-chips');
@@ -256,6 +298,10 @@
       return r.json();
     }).then(function (data) {
       typing.remove();
+      var seen = document.createElement('div');
+      seen.className = 'md-seen';
+      seen.textContent = '✓✓ وصلت رسالتك';
+      msgs.appendChild(seen);
       addMsg(data.text || 'صار عطل مؤقت، جرّب مرة ثانية أو تواصل معنا من صفحة التواصل.', 'bot', data.links);
       addFollowUps();
     }).catch(function () {
@@ -298,6 +344,7 @@
   input.addEventListener('focus', scrollDown);
 
   function openPanel() {
+    hideTeaser();
     panel.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
     if (!greeted) {
