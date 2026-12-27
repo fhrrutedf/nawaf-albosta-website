@@ -1,4 +1,4 @@
-/* assistant-widget v2.2.0 — conversation memory: history kept in sessionStorage,
+/* assistant-widget v2.2.1 — teaser close inside bounds, bidi-safe brand name, head buttons cannot overflow. v2.2.0 — conversation memory: history kept in sessionStorage,
    last 12 turns sent with each request, new-chat button clears it.
    v2.1.0 — contrast fix (explicit chip colors + color-scheme,
    immune to site button styles and forced-dark), Intercom/Crisp patterns:
@@ -25,14 +25,14 @@
     '@media (prefers-color-scheme:dark){#md-asst-panel{color:#f5f5f5}}',
     '#md-asst-panel.open{display:flex;animation:md-pop .28s cubic-bezier(.2,.9,.3,1.15) both}',
     '@keyframes md-pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}',
-    '#md-asst-head{background:linear-gradient(120deg,#1d1d1d,#141414 60%,#2a0d0f);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:11px;border-bottom:3px solid var(--md-red)}',
+    '#md-asst-head{background:linear-gradient(120deg,#1d1d1d,#141414 60%,#2a0d0f);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:11px;box-sizing:border-box;max-width:100%;border-bottom:3px solid var(--md-red)}',
     '#md-asst-ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#f02a30,#b30f16);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 12px rgba(227,30,36,.45)}',
     '#md-asst-ava svg{width:23px;height:23px}',
     '#md-asst-head .md-titles{flex:1;min-width:0}',
     '#md-asst-head b{font-size:16px;display:block;line-height:1.3}',
     '#md-asst-head small{display:flex;align-items:center;gap:6px;color:#ffd7da;font-size:12.5px;margin-top:1px}',
     '#md-asst-head small i{width:8px;height:8px;border-radius:50%;background:#2ee06f;display:inline-block}',
-    '#md-asst-close{background:rgba(255,255,255,.1);border:0;color:#fff;width:40px;height:40px;border-radius:12px;font-size:21px;cursor:pointer;line-height:1;flex:none;transition:background .15s}',
+    '#md-asst-close{background:rgba(255,255,255,.1);border:0;color:#fff;width:40px;height:40px;box-sizing:border-box;padding:0;margin:0;border-radius:12px;font-size:21px;cursor:pointer;line-height:1;flex:none;transition:background .15s}',
     '#md-asst-close:hover{background:rgba(255,255,255,.22)}',
     '#md-asst-msgs{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;background:var(--md-soft);scroll-behavior:smooth}',
     '.md-row{display:flex;gap:8px;align-items:flex-end;max-width:100%}',
@@ -79,11 +79,11 @@
     '#md-asst-new:hover{background:var(--md-red)!important;color:#fff!important}',
     '#md-asst-hint{padding:0 14px 10px;background:var(--md-bg);font-size:11.5px;color:var(--md-muted);text-align:center}',
     '@media (max-width:560px){#md-asst-btn{bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:14px;min-height:52px;padding:0 19px}#md-asst-panel{inset-inline:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom));height:min(82dvh,calc(100dvh - 20px));border-radius:24px}#md-asst-panel.open~#md-asst-btn{display:none}.md-asst-msg{max-width:86%}#md-asst-hint{display:none}}',
-    '#md-asst-teaser{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));inset-inline-start:18px;z-index:99989;max-width:min(270px,calc(100vw - 36px));background:var(--md-bg);color:var(--md-ink);border:1px solid var(--md-line);border-radius:16px;border-start-end-radius:16px;border-end-start-radius:5px;padding:12px 14px;font:500 14px/1.65 Cairo,Almarai,sans-serif;box-shadow:0 14px 38px rgba(0,0,0,.22);cursor:pointer;display:none;text-align:start;animation:md-pop .35s cubic-bezier(.2,.9,.3,1.15) both}',
+    '#md-asst-teaser{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));inset-inline-start:18px;z-index:99989;max-width:min(270px,calc(100vw - 36px));background:var(--md-bg);color:var(--md-ink);border:1px solid var(--md-line);border-radius:16px;border-start-end-radius:16px;border-end-start-radius:5px;padding:12px 14px;padding-inline-end:38px;font:500 14px/1.65 Cairo,Almarai,sans-serif;box-shadow:0 14px 38px rgba(0,0,0,.22);cursor:pointer;display:none;text-align:start;animation:md-pop .35s cubic-bezier(.2,.9,.3,1.15) both}',
     '#md-asst-teaser.show{display:block}',
     '#md-asst-teaser b{color:var(--md-red-d)}',
     '@media (prefers-color-scheme:dark){#md-asst-teaser b{color:#ffb3b8}}',
-    '#md-asst-teaser-x{position:absolute;top:-9px;inset-inline-end:-9px;width:24px;height:24px;border-radius:50%;background:#141414!important;color:#fff!important;border:2px solid var(--md-bg);font-size:13px;line-height:1;cursor:pointer;padding:0}',
+    '#md-asst-teaser-x{position:absolute;top:6px;inset-inline-end:6px;width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:#141414!important;color:#fff!important;border:2px solid var(--md-bg);font-size:13px;line-height:1;cursor:pointer;padding:0}',
     '.md-seen{font-size:11px;color:var(--md-muted);text-align:end;padding:0 4px;margin-top:-6px}',
     '#md-asst-handle{display:none}',
     '@media (max-width:560px){#md-asst-handle{display:block;width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.35);margin:8px auto 0}#md-asst-head{padding-top:6px;flex-wrap:wrap}#md-asst-teaser{bottom:calc(78px + env(safe-area-inset-bottom));inset-inline-start:14px}}',
@@ -112,7 +112,7 @@
   panel.setAttribute('aria-label', 'مساعد Manasa Digital الذكي');
   panel.innerHTML =
     '<div id="md-asst-head"><div id="md-asst-handle" aria-hidden="true" style="flex-basis:100%"></div><div id="md-asst-ava" aria-hidden="true">' + chatSvg + '</div>' +
-    '<div class="md-titles"><b>مساعد Manasa Digital</b><small><i aria-hidden="true"></i>متصل الآن — بيرد فوراً</small></div>' +
+    '<div class="md-titles"><b>مساعد <bdi>Manasa Digital</bdi></b><small><i aria-hidden="true"></i>متصل الآن — بيرد فوراً</small></div>' +
     '<button id="md-asst-new" type="button" aria-label="بدء محادثة جديدة">محادثة جديدة</button>' +
     '<button id="md-asst-close" type="button" aria-label="إغلاق المحادثة">×</button></div>' +
     '<div id="md-asst-msgs" aria-live="polite" aria-label="رسائل المحادثة"></div>' +
@@ -134,7 +134,7 @@
   teaser.setAttribute('tabindex', '0');
   teaser.setAttribute('aria-label', 'افتح محادثة المساعد');
   teaser.innerHTML = '<button id="md-asst-teaser-x" type="button" aria-label="إخفاء الدعوة">×</button>' +
-    'أهلاً 👋 أنا مساعد <b>Manasa Digital</b>. قلّي شو تحتاج وبوجهك للخدمة أو الكورس المناسب.';
+    'أهلاً 👋 أنا مساعد <b><bdi>Manasa Digital</bdi></b>. قلّي شو تحتاج وبوجهك للخدمة أو الكورس المناسب.';
   document.body.appendChild(teaser);
   var teaserDone = false;
   try { teaserDone = sessionStorage.getItem('md-asst-teaser') === '1'; } catch (e) {}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('nawaf_theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+<meta name="color-scheme" content="dark">
+<script>document.documentElement.setAttribute('data-theme','dark')</script>
 <title>معرض الأعمال | نواف البوسطة</title>
 <meta name="description" content="معرض أعمال نواف البوسطة: نتائج متدربي كورس الذكاء الاصطناعي للمعلمين من السياق السوري، صناعة محتوى، أتمتة وأنظمة ذكية، منتجات رقمية، ومشاريع ابتكارية وتدريب وفعاليات.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -167,6 +167,35 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
  body[data-dp-page="works-2026"] .work-meta div{grid-template-columns:82px 1fr}
  body[data-dp-page="works-2026"] .dc-searchrow{display:grid;gap:10px}
 }
+
+/* إصلاحات بصرية 2026-12-27 */
+html{background:#050505}
+body[data-dp-page="works-2026"] .site-header .site-nav>a[aria-current="page"]{color:#ff8589!important;background:rgba(227,30,36,.14);border-radius:10px;padding-inline:10px}
+body[data-dp-page="works-2026"] .work-card .card-media{aspect-ratio:16/9;overflow:hidden;background:#111}
+body[data-dp-page="works-2026"] .work-card .card-media img,body[data-dp-page="works-2026"] .work-media-btn img.real-photo{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;display:block}
+body[data-dp-page="works-2026"] .work-media-btn{height:100%}
+body[data-dp-page="works-2026"] .work-card .badge,body[data-dp-page="works-2026"] .work-card .tag{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.6;vertical-align:top;margin-bottom:8px}
+body[data-dp-page="works-2026"] .byline{white-space:normal}
+body[data-dp-page="works-2026"] .byline b{color:#fff}
+.cover-art{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:radial-gradient(420px 240px at 85% 0,rgba(227,30,36,.5),transparent 65%),linear-gradient(150deg,#1c1c1c,#0a0a0a 60%,#26060a);border-bottom:1px solid rgba(227,30,36,.4)}
+.cover-art .cover-ic{font-size:44px;line-height:1;color:#ff8589}
+.cover-art .cover-t{font-size:24px;font-weight:900;color:#fff;line-height:1.5}
+.cover-art .cover-s{font-size:14px;color:#ffb3b8;font-weight:800}
+.video-facade{position:relative;display:block;width:100%;height:100%;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#111!important;cursor:pointer}
+.video-facade img{width:100%;height:100%;object-fit:cover;display:block}
+.video-facade .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.55))}
+.video-facade .play i{width:64px;height:64px;border-radius:50%;background:rgba(227,30,36,.94);color:#fff;display:grid;place-items:center;font-size:26px;font-style:normal;padding-inline-start:5px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.video-facade iframe{width:100%;height:100%;border:0;display:block;background:#111}
+.banner-sec{margin-top:34px}
+.banner-card{background:linear-gradient(160deg,#181818,#0c0c0c);border:1px solid rgba(255,255,255,.15);border-radius:22px;overflow:hidden}
+.banner-card figure{margin:0}
+.banner-card img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover}
+.banner-body{padding:20px 24px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.banner-body h2{margin:0!important}
+.banner-body h2:after{margin-top:8px}
+.applied-grid{grid-template-columns:minmax(0,760px);justify-content:center}
+body[data-dp-page="works-2026"] footer.site-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;max-width:1180px;margin:auto;padding:20px 22px}
+@media(max-width:640px){.banner-card img{aspect-ratio:16/10}}
 </style></head>
 <body data-dp-page="works-2026">
 <header class="site-header unified-header" data-alt-language-url="/en/works" data-has-language-equivalent="true"><div class="wrap site-header-inner">
@@ -187,7 +216,7 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
 <main class="wide">
   <div class="page-intro">
     <span class="kicker">معرض أعمال Manasa Digital</span>
-    <h1>أعمال نواف البوسطة وManasa Digital</h1>
+    <h1>أعمال نواف البوسطة و <bdi>Manasa Digital</bdi></h1>
     <p>استعرض الأنظمة والورش والمشاريع الجماعية، ونتائج متدربي كورس الذكاء الاصطناعي للمعلمين. تبيّن كل بطاقة دور نواف والمخرج المتاح للمعاينة.</p>
     <figure class="works-hero-photo"><img src="/assets/works-nawaf-hama-audience.svg" alt="نواف البوسطة يقدّم ورشة الذكاء الاصطناعي أمام حضور جامعة حماة" width="1100" height="825" loading="eager"><figcaption>نواف البوسطة أثناء تقديم ورشة الذكاء الاصطناعي في جامعة حماة</figcaption></figure>
   </div>
@@ -203,23 +232,21 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
   <section class="dc-panel dc-reveal" aria-labelledby="dc-dist-h">
     <span class="dc-kicker">خريطة المعرض</span>
     <h2 id="dc-dist-h">كيف تتوزّع الأعمال المعروضة؟</h2>
-    <p class="dc-lead">20 عملاً في ستة تصنيفات.</p>
+    <p class="dc-lead">15 عملاً من أعمال نواف ومشاريعه في خمسة تصنيفات، ونتائج المتدربين في قسم مستقل أسفل الصفحة.</p>
     <div class="dc-dist">
-      <button type="button" class="dc-dist-row" data-dc-filter="teaching" aria-pressed="false"><span class="dc-dist-label">نتائج متدربي كورس المعلمين</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="100"></span></span><span class="dc-dist-num"><b>5</b> أعمال</span></button>
-      <button type="button" class="dc-dist-row" data-dc-filter="automation" aria-pressed="false"><span class="dc-dist-label">الأتمتة والأنظمة الذكية</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="80"></span></span><span class="dc-dist-num"><b>4</b> أعمال</span></button>
-      <button type="button" class="dc-dist-row" data-dc-filter="training" aria-pressed="false"><span class="dc-dist-label">التدريب والفعاليات</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="80"></span></span><span class="dc-dist-num"><b>4</b> أعمال</span></button>
-      <button type="button" class="dc-dist-row" data-dc-filter="content" aria-pressed="false"><span class="dc-dist-label">صناعة المحتوى</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="60"></span></span><span class="dc-dist-num"><b>3</b> أعمال</span></button>
-      <button type="button" class="dc-dist-row" data-dc-filter="digital" aria-pressed="false"><span class="dc-dist-label">تطوير الأنظمة والمنتجات الرقمية</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="40"></span></span><span class="dc-dist-num"><b>2</b> أعمال</span></button>
-      <button type="button" class="dc-dist-row" data-dc-filter="innovation" aria-pressed="false"><span class="dc-dist-label">المشاريع الابتكارية</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="40"></span></span><span class="dc-dist-num"><b>2</b> عملان</span></button>
+      <button type="button" class="dc-dist-row" data-dc-filter="automation" aria-pressed="false"><span class="dc-dist-label">الأتمتة والأنظمة الذكية</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="100"></span></span><span class="dc-dist-num"><b>4</b> أعمال</span></button>
+      <button type="button" class="dc-dist-row" data-dc-filter="training" aria-pressed="false"><span class="dc-dist-label">التدريب والفعاليات</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="100"></span></span><span class="dc-dist-num"><b>4</b> أعمال</span></button>
+      <button type="button" class="dc-dist-row" data-dc-filter="content" aria-pressed="false"><span class="dc-dist-label">صناعة المحتوى</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="75"></span></span><span class="dc-dist-num"><b>3</b> أعمال</span></button>
+      <button type="button" class="dc-dist-row" data-dc-filter="digital" aria-pressed="false"><span class="dc-dist-label">تطوير الأنظمة والمنتجات الرقمية</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="50"></span></span><span class="dc-dist-num"><b>2</b> أعمال</span></button>
+      <button type="button" class="dc-dist-row" data-dc-filter="innovation" aria-pressed="false"><span class="dc-dist-label">المشاريع الابتكارية</span><span class="dc-dist-track"><span class="dc-bar-fill" data-w="50"></span></span><span class="dc-dist-num"><b>2</b> عملان</span></button>
     </div>
-    <p class="dc-note">طول الشريط تمثيل بصري نسبي لعدد الأعمال في كل تصنيف. قسما «أعمال تطبيقية» و«نتائج المتدربين» في أسفل الصفحة مستقلان، ولا يدخل في الفلترة أو البحث.</p>
+    <p class="dc-note">طول الشريط تمثيل بصري نسبي لعدد الأعمال في كل تصنيف. قسما «أعمال تطبيقية» و«نتائج المتدربين» في أسفل الصفحة مستقلان، ولا يدخلان في الفلترة أو البحث.</p>
   </section>
 
   <div class="dc-filterbar">
 
   <div class="tabs work-tabs" role="group" aria-label="تصفية الأعمال حسب التصنيف">
-    <button type="button" aria-pressed="true" data-filter="all">الكل (20)</button>
-    <button type="button" aria-pressed="false" data-filter="teaching">نتائج متدربي كورس المعلمين (5)</button>
+    <button type="button" aria-pressed="true" data-filter="all">الكل (15)</button>
     <button type="button" aria-pressed="false" data-filter="content">صناعة المحتوى (3)</button>
     <button type="button" aria-pressed="false" data-filter="automation">الأتمتة والأنظمة الذكية (4)</button>
     <button type="button" aria-pressed="false" data-filter="digital">تطوير الأنظمة والمنتجات الرقمية (2)</button>
@@ -305,7 +332,7 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
       <div class="card-body">
         <span class="badge">ورشة أتمتة تطبيقية</span>
         <h3>أتمتة المهام الزراعية</h3>
-        <p>ورشة تطبيقية في حاضنة تقانة المعلومات والاتصالات بحمص (6 تموز 2025) حول أتمتة المهام الزراعية المتكررة بالذكاء الاصطناعي.</p>
+        <p>ورشة تطبيقية في حاضنة تقانة المعلومات والاتصالات بحمص <bdi>(6 تموز 2025)</bdi> حول أتمتة المهام الزراعية المتكررة بالذكاء الاصطناعي.</p>
         <dl class="work-meta">
           <div><dt>نوع المشروع</dt><dd>ورشة تدريبية حضورية في الأتمتة</dd></div>
 
@@ -360,11 +387,10 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://www.instagram.com/noaf.ai/" target="_blank" rel="noopener">شاهد السلسلة على إنستغرام ↗</a></div>
       </div>
     </article>
-<article class="card work-card" data-cat="content" data-title="المقالات والأدلة العملية">
-      <div class="card-body">
+<article class="card work-card" data-cat="content" data-title="المقالات والأدلة العملية"><div class="card-media cover-art" aria-hidden="true"><span class="cover-ic">✎</span><span class="cover-t">المقالات والأدلة العملية</span><span class="cover-s">مكتبة محتوى مكتوب</span></div><div class="card-body">
         <span class="badge">مكتبة محتوى مكتوب</span>
         <h3>المقالات والأدلة العملية</h3>
-        <p class="byline">بقلم <b>نواف البوسطة</b> — مؤسس Manasa Digital</p>
+        <p class="byline">بقلم <b>نواف البوسطة</b> — مؤسس <bdi>Manasa Digital</bdi></p>
         <p>مكتبة مقالات وأدلة عملية عن توظيف الذكاء الاصطناعي في الشغل اليومي للمعلمين والمسوّقين وصنّاع المحتوى.</p>
         <dl class="work-meta">
           <div><dt>نوع المشروع</dt><dd>مقالات وأدلة مجانية منشورة</dd></div>
@@ -375,8 +401,7 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/blog">تصفح المقالات والأدلة ←</a></div>
       </div>
     </article>
-<article class="card work-card" data-cat="content" data-title="دليل البرومبتات المجاني">
-      <div class="card-body">
+<article class="card work-card" data-cat="content" data-title="دليل البرومبتات المجاني"><div class="card-media cover-art" aria-hidden="true"><span class="cover-ic">⬇</span><span class="cover-t">دليل البرومبتات المجاني</span><span class="cover-s">دليل مجاني · PDF</span></div><div class="card-body">
         <span class="badge">دليل مجاني · PDF</span>
         <h3>دليل البرومبتات المجاني</h3>
         <p>خمسة برومبتات جاهزة للنسخ في العمل اليومي: تحضير الدروس، وتبسيط الأفكار، وكتابة المحتوى، وتنظيم المهام.</p>
@@ -392,7 +417,7 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
 <article class="card work-card" data-cat="innovation" data-title="الخاتم الذكي للإنقاذ — Pulse Ring">
       <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/pulse-ring.webp" data-caption="الخاتم الذكي للإنقاذ — Pulse Ring: لوحة عرض المشروع" aria-label="تكبير صورة: الخاتم الذكي للإنقاذ"><img src="/assets/pulse-ring.webp" alt="لوحة عرض مشروع الخاتم الذكي للإنقاذ — Pulse Ring" width="1200" height="1600" loading="lazy"></button></div>
       <div class="card-body">
-        <span class="badge">مشروع ابتكاري جماعي</span> <span class="tag tag-trial">ضمن فريق مشروع</span>
+        <span class="badge">مشروع ابتكاري</span> <span class="tag tag-trial">ضمن فريق مشروع</span>
         <h3>الخاتم الذكي للإنقاذ — Pulse Ring</h3>
         <p>مشروع ابتكاري جماعي يهدف إلى توظيف الذكاء الاصطناعي والأجهزة القابلة للارتداء لمراقبة المؤشرات الحيوية والتنبيه للمخاطر الصحية ودعم الاستجابة للحالات الطارئة.</p>
         <dl class="work-meta">
@@ -419,8 +444,7 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/about#science">المشاركة العلمية ←</a></div>
       </div>
     </article>
-<article class="card work-card" data-cat="automation" data-title="مساعدون أذكياء لخدمة العملاء">
-      <div class="card-body">
+<article class="card work-card" data-cat="automation" data-title="مساعدون أذكياء لخدمة العملاء"><div class="card-media cover-art" aria-hidden="true"><span class="cover-ic">◉</span><span class="cover-t">مساعدون أذكياء</span><span class="cover-s">لخدمة العملاء</span></div><div class="card-body">
         <span class="badge">نظام ذكي</span>
         <h3>مساعدون أذكياء لخدمة العملاء</h3>
         <p>مساعدون أذكياء يجيبون عن استفسارات العملاء، ويستخرجون المعلومات من ملفات الشركة، ويعدّون التقارير والملخصات.</p>
@@ -433,8 +457,7 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/companies">خدمات الأتمتة للشركات ←</a></div>
       </div>
     </article>
-<article class="card work-card" data-cat="automation" data-title="أتمتة التواصل والمتابعة والمبيعات">
-      <div class="card-body">
+<article class="card work-card" data-cat="automation" data-title="أتمتة التواصل والمتابعة والمبيعات"><div class="card-media cover-art" aria-hidden="true"><span class="cover-ic">⇄</span><span class="cover-t">أتمتة التواصل</span><span class="cover-s">والمتابعة والمبيعات</span></div><div class="card-body">
         <span class="badge">نظام أتمتة</span>
         <h3>أتمتة التواصل والمتابعة والمبيعات</h3>
         <p>أتمتة تنظيم الرسائل والمتابعة والمبيعات، بحيث تصل كل رسالة إلى مكانها ويُتابَع كل عميل دون عمل يدوي متكرر.</p>
@@ -447,9 +470,8 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/companies">خدمات الأتمتة للشركات ←</a></div>
       </div>
     </article>
-<article class="card work-card" data-cat="automation" data-title="أتمتة الصحة — جامعة الحدود الشمالية">
-      <div class="card-body">
-        <span class="badge">أتمتة ضمن فريق مشروع</span> <span class="tag tag-trial">ضمن فريق مشروع</span>
+<article class="card work-card" data-cat="automation" data-title="أتمتة الصحة — جامعة الحدود الشمالية"><div class="card-media cover-art" aria-hidden="true"><span class="cover-ic">♥</span><span class="cover-t">أتمتة الصحة</span><span class="cover-s">جامعة الحدود الشمالية</span></div><div class="card-body">
+        <span class="badge">أتمتة</span> <span class="tag tag-trial">ضمن فريق مشروع</span>
         <h3>أتمتة الصحة — جامعة الحدود الشمالية</h3>
         <p>تنفيذ جانب الأتمتة ضمن فريق مشروع «الخاتم الذكي للإنقاذ — Pulse Ring» في جامعة الحدود الشمالية، السعودية.</p>
         <dl class="work-meta">
@@ -461,10 +483,41 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="/about#science">المشاركة العلمية ←</a></div>
       </div>
     </article>
-<article class="card work-card" data-cat="teaching" data-title="محقق الزمن">
+
+
+
+
+
+</div>
+
+  <!-- بنرات كورسات وورشة -->
+  <section class="banner-sec" aria-labelledby="digital-marketing-course-h"><div class="banner-card"><figure><img src="/assets/897bd3ec8f3bf40457a04855a551c36395ce88544f8bae71d39e6470955aae13.jpg" alt="كورس التسويق الرقمي بالذكاء الاصطناعي" loading="lazy"></figure><div class="banner-body"><h2 id="digital-marketing-course-h">كورس التسويق الرقمي بالذكاء الاصطناعي</h2><a class="btn btn-ghost btn-sm" href="/courses">كل الكورسات ←</a></div></div></section>
+  <section class="banner-sec" aria-labelledby="vibe-coding-course-h"><div class="banner-card"><figure><img src="/assets/60eb818de9013aed6942c87df724e2fb1258427fcbde3b096e457b44af17e937.jpg" alt="كورس البرمجة بالذكاء الاصطناعي / فايب كود" loading="lazy"></figure><div class="banner-body"><h2 id="vibe-coding-course-h">كورس البرمجة بالذكاء الاصطناعي / فايب كود</h2><a class="btn btn-ghost btn-sm" href="/courses">كل الكورسات ←</a></div></div></section>
+  <section class="banner-sec" aria-labelledby="companies-workshop-h"><div class="banner-card"><figure><img src="/assets/media-generation-0-6f17ef7b-84dd-4c6d-8e35-6cdb1518df53.webp" alt="ورشة كيف تشتغل الشركات بالذكاء الاصطناعي" loading="lazy"></figure><div class="banner-body"><h2 id="companies-workshop-h">ورشة كيف تشتغل الشركات بالذكاء الاصطناعي</h2><a class="btn btn-ghost btn-sm" href="/companies">حلول الشركات ←</a></div></div></section>
+<section class="trainee-sec" aria-labelledby="trainee-h">
+    <div class="sec-head">
+
+      <h2 id="trainee-h">أعمال تطبيقية</h2>
+      <p>أعمال مختارة في استخدام الذكاء الاصطناعي في الهوية البصرية.</p>
+    </div>
+    
+    <div class="works-grid applied-grid">
+      <article class="card work-card">
+        <div class="card-media"><img src="/assets/works-qaisi-identity.svg" alt="شعار هوية مركز القيسي البيطري" width="1100" height="1100" loading="lazy"></div>
+        <div class="card-body">
+          <span class="badge">هوية بصرية</span> <span class="tag tag-sample">عمل تطبيقي</span>
+          <h3>هوية مركز القيسي البيطري</h3>
+          <p>هوية بصرية متكاملة: من الشعار إلى المطبوعات وتصاميم التواصل.</p>
+          <dl class="work-meta">
+            <div><dt>المخرج</dt><dd>مشروع هوية كامل (14 صفحة)</dd></div>
+            <div><dt>الدور</dt><dd>هوية بصرية متكاملة</dd></div>
+          </dl>
+          <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1GoIRsOphIDtRyRfU4PeTIvmCZ0dxXVR1/view" target="_blank" rel="noopener">استعراض المشروع الكامل ↗</a></div>
+        </div>
+      </article></div></section><!-- نتائج المتدربين: مشاريع تخرج طلاب كورس أساسيات الذكاء الاصطناعي --><section class="trainee-sec" aria-labelledby="grad-h"><div class="sec-head"><h2 id="grad-h">نتائج المتدربين</h2><p>أعمال أنتجها المتدربون أنفسهم، وليست من أعمال نواف: نماذج متدربي كورس الذكاء الاصطناعي للمعلمين، ومشاريع تخرج طلاب كورس أساسيات الذكاء الاصطناعي — سبعة فيديوهات إعلانية وقصص بصرية.</p></div><p class="trainee-note">أولاً نماذج متدربي كورس المعلمين، ثم فيديوهات مشاريع تخرج طلاب كورس أساسيات الذكاء الاصطناعي السبعة.</p><div class="works-grid"><article class="card work-card" data-cat="teaching" data-title="محقق الزمن">
       <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-time-detective.webp" data-caption="محقق الزمن — عرض تعليمي من 9 شرائح في اللغة الإنجليزية" aria-label="تكبير صورة: محقق الزمن"><img src="/assets/gallery-time-detective.webp" alt="محقق الزمن — عرض تعليمي يشرح الفرق بين المضارع البسيط والمستمر" width="900" height="506" loading="lazy"></button></div>
       <div class="card-body">
-        <span class="badge">نتيجة متدرب · عروض وقصص · اللغة الإنجليزية</span> <span class="tag tag-sample">نتيجة متدرب</span>
+        <span class="badge">عروض وقصص · اللغة الإنجليزية</span> <span class="tag tag-sample">نتيجة متدرب — كورس المعلمين</span>
         <h3>محقق الزمن</h3>
         <p>عرض تعليمي يشرح الفرق بين المضارع البسيط والمستمر بأسلوب استقصائي، مع أمثلة وأسئلة تطبيقية.</p>
         <dl class="work-meta">
@@ -479,7 +532,7 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
 <article class="card work-card" data-cat="teaching" data-title="المصنع الجائع">
       <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-hungry-factory.webp" data-caption="المصنع الجائع — قصة مصورة في التاريخ" aria-label="تكبير صورة: المصنع الجائع"><img src="/assets/gallery-hungry-factory.webp" alt="المصنع الجائع — قصة مصورة تربط الثورة الصناعية والتوسع الاستعماري" width="637" height="900" loading="lazy"></button></div>
       <div class="card-body">
-        <span class="badge">نتيجة متدرب · عروض وقصص · التاريخ</span> <span class="tag tag-sample">نتيجة متدرب</span>
+        <span class="badge">عروض وقصص · التاريخ</span> <span class="tag tag-sample">نتيجة متدرب — كورس المعلمين</span>
         <h3>المصنع الجائع</h3>
         <p>قصة مصورة تربط الثورة الصناعية والتوسع الاستعماري بسرد مبسط، مع أسئلة للنقاش وأنشطة تعليمية.</p>
         <dl class="work-meta">
@@ -494,7 +547,7 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
 <article class="card work-card" data-cat="teaching" data-title="دليل المتتاليات">
       <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-sequences.webp" data-caption="دليل المتتاليات — رسم تعليمي في الرياضيات" aria-label="تكبير صورة: دليل المتتاليات"><img src="/assets/gallery-sequences.webp" alt="دليل دراسة اطراد المتتاليات — رسم تعليمي في الرياضيات" width="900" height="502" loading="lazy"></button></div>
       <div class="card-body">
-        <span class="badge">نتيجة متدرب · وسائل بصرية · الرياضيات</span> <span class="tag tag-sample">نتيجة متدرب</span>
+        <span class="badge">وسائل بصرية · الرياضيات</span> <span class="tag tag-sample">نتيجة متدرب — كورس المعلمين</span>
         <h3>دليل المتتاليات</h3>
         <p>رسم تعليمي يقارن حالات الاطراد ويعرض طرق دراسة المتتالية من خلال الفرق والنسبة والتابع المرتبط.</p>
         <dl class="work-meta">
@@ -509,7 +562,7 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
 <article class="card work-card" data-cat="teaching" data-title="خريطة فهم الأبيات">
       <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-verses-map.webp" data-caption="خريطة فهم الأبيات — خريطة ذهنية في اللغة العربية" aria-label="تكبير صورة: خريطة فهم الأبيات"><img src="/assets/gallery-verses-map.webp" alt="خريطة فهم الأبيات الثلاثة الأولى — خريطة ذهنية في اللغة العربية" width="900" height="450" loading="lazy"></button></div>
       <div class="card-body">
-        <span class="badge">نتيجة متدرب · وسائل بصرية · اللغة العربية</span> <span class="tag tag-sample">نتيجة متدرب</span>
+        <span class="badge">وسائل بصرية · اللغة العربية</span> <span class="tag tag-sample">نتيجة متدرب — كورس المعلمين</span>
         <h3>خريطة فهم الأبيات</h3>
         <p>خريطة ذهنية تبيّن المعاني المحورية للأبيات الثلاثة الأولى «حتّام تغفل؟!» للشاعر جميل صدقي الزهاوي، وتربط المفردات بالدلالات والأفكار.</p>
         <dl class="work-meta">
@@ -524,7 +577,7 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
 <article class="card work-card" data-cat="teaching" data-title="مختبر الجملة">
       <div class="card-media"><button type="button" class="work-media-btn" data-full="/assets/gallery-sentence-lab.webp" data-caption="مختبر الجملة — تدريبات تصحيح الجمل في اللغة الإنجليزية" aria-label="تكبير صورة: مختبر الجملة"><img src="/assets/gallery-sentence-lab.webp" alt="مختبر الجملة — تدريبات تصحيح الجمل واختيار الزمن المناسب" width="636" height="900" loading="lazy"></button></div>
       <div class="card-body">
-        <span class="badge">نتيجة متدرب · تحضير وتقويم · اللغة الإنجليزية</span> <span class="tag tag-sample">نتيجة متدرب</span>
+        <span class="badge">تحضير وتقويم · اللغة الإنجليزية</span> <span class="tag tag-sample">نتيجة متدرب — كورس المعلمين</span>
         <h3>مختبر الجملة</h3>
         <p>تدريبات لتصحيح الجمل واختيار الزمن المناسب، مع مفتاح إجابات للمراجعة.</p>
         <dl class="work-meta">
@@ -535,74 +588,48 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
         </dl>
         <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1WiWd_ioW7WPiiUIoy8M99RAVJWGMKN2u/view" target="_blank" rel="noopener">استعراض العمل الأصلي ↗</a></div>
       </div>
-    </article>
-</div>
-
-  <!-- أعمال تطبيقية مستقلة -->
-  <section class="trainee-sec" aria-labelledby="digital-marketing-course-h"><div class="sec-head"><h2 id="digital-marketing-course-h">كورس التسويق الرقمي بالذكاء الاصطناعي</h2></div><figure class="works-hero-photo"><img src="/assets/897bd3ec8f3bf40457a04855a551c36395ce88544f8bae71d39e6470955aae13.jpg" alt="كورس التسويق الرقمي بالذكاء الاصطناعي" loading="lazy"><figcaption>كورس التسويق الرقمي بالذكاء الاصطناعي</figcaption></figure></section><section class="trainee-sec" aria-labelledby="vibe-coding-course-h"><div class="sec-head"><h2 id="vibe-coding-course-h">كورس البرمجة بالذكاء الاصطناعي / فايب كود</h2></div><figure class="works-hero-photo"><img src="/assets/60eb818de9013aed6942c87df724e2fb1258427fcbde3b096e457b44af17e937.jpg" alt="كورس البرمجة بالذكاء الاصطناعي / فايب كود" loading="lazy"><figcaption>كورس البرمجة بالذكاء الاصطناعي / فايب كود</figcaption></figure></section><section class="trainee-sec" aria-label="ورشة كيف تشتغل الشركات بالذكاء الاصطناعي"><figure class="works-hero-photo"><img src="/assets/media-generation-0-6f17ef7b-84dd-4c6d-8e35-6cdb1518df53.webp" alt="ورشة كيف تشتغل الشركات بالذكاء الاصطناعي" title="ورشة كيف تشتغل الشركات بالذكاء الاصطناعي" loading="lazy"></figure></section><section class="trainee-sec" aria-labelledby="trainee-h">
-    <div class="sec-head">
-
-      <h2 id="trainee-h">أعمال تطبيقية</h2>
-      <p>أعمال مختارة في استخدام الذكاء الاصطناعي في الهوية البصرية.</p>
-    </div>
-    
-    <div class="works-grid">
-      <article class="card work-card">
-        <div class="card-body">
-          <span class="badge">هوية بصرية</span> <span class="tag tag-sample">عمل تطبيقي</span>
-          <h3>هوية مركز القيسي البيطري</h3>
-          <p>هوية بصرية متكاملة: من الشعار إلى المطبوعات وتصاميم التواصل.</p>
-          <dl class="work-meta">
-            <div><dt>المخرج</dt><dd>مشروع هوية كامل (14 صفحة)</dd></div>
-            <div><dt>الدور</dt><dd>هوية بصرية متكاملة</dd></div>
-          </dl>
-          <div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1GoIRsOphIDtRyRfU4PeTIvmCZ0dxXVR1/view" target="_blank" rel="noopener">استعراض المشروع الكامل ↗</a></div>
-        </div>
-      </article></div></section><!-- نتائج المتدربين: مشاريع تخرج طلاب كورس أساسيات الذكاء الاصطناعي --><section class="trainee-sec" aria-labelledby="grad-h"><div class="sec-head"><h2 id="grad-h">نتائج المتدربين</h2><p>مشاريع تخرج طلاب كورس أساسيات الذكاء الاصطناعي: سبعة فيديوهات إعلانية وقصص بصرية أنتجها الطلاب بالذكاء الاصطناعي.</p></div><p class="trainee-note">الفيديوهات السبعة التالية من تخريج طلاب كورس أساسيات الذكاء الاصطناعي.</p><div class="works-grid"><article class="card work-card"><div class="card-body"><span class="badge">فيديو إعلاني · مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي</span><span class="tag tag-sample">مشروع تخرج — طلاب كورس أساسيات الذكاء الاصطناعي</span><h3>إعلان الحلويات</h3>
+    </article><article class="card work-card"><div class="card-media"><button type="button" class="video-facade" data-embed="https://drive.google.com/file/d/1VdIwc2ZNebBqZmHbYV4QpKu--ybIt5Wl/preview" aria-label="تشغيل فيديو: إعلان الحلويات"><img src="/assets/works-grad-sweets.svg" alt="لقطة من فيديو إعلان الحلويات" loading="lazy"><span class="play" aria-hidden="true"><i>▶</i></span></button></div><div class="card-body"><span class="badge">فيديو إعلاني</span><span class="tag tag-sample">مشروع تخرج — كورس الأساسيات</span><h3>إعلان الحلويات</h3>
           <p>عرض منتجات بالذكاء الاصطناعي — إعلان قصير.</p>
           <dl class="work-meta">
             <div><dt>المخرج</dt><dd>فيديو إعلاني — 25 ثانية</dd></div>
             <div><dt>صاحب العمل</dt><dd>مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي</dd></div>
-          </dl>
+          </dl><div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1VdIwc2ZNebBqZmHbYV4QpKu--ybIt5Wl/view?usp=drivesdk" target="_blank" rel="noopener">مشاهدة الفيديو ↗</a></div>
         </div>
       </article>
-      <article class="card work-card">
-        <div class="card-body">
-          <span class="badge">فيديو إعلاني · مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي</span> <span class="tag tag-sample">مشروع تخرج — طلاب كورس أساسيات الذكاء الاصطناعي</span>
+      <article class="card work-card"><div class="card-media"><button type="button" class="video-facade" data-embed="https://drive.google.com/file/d/1pHCPUGUjiP6UZMzeRUDjQSE-z2wb3bM_/preview" aria-label="تشغيل فيديو: إعلان «طلة قمر»"><img src="/assets/works-grad-talla-qamar.svg" alt="لقطة من فيديو إعلان «طلة قمر»" loading="lazy"><span class="play" aria-hidden="true"><i>▶</i></span></button></div><div class="card-body">
+          <span class="badge">فيديو إعلاني</span> <span class="tag tag-sample">مشروع تخرج — كورس الأساسيات</span>
           <h3>إعلان «طلة قمر»</h3>
           <p>إعلان متجر بالذكاء الاصطناعي — إعلان قصير.</p>
           <dl class="work-meta">
             <div><dt>المخرج</dt><dd>فيديو إعلاني — 46 ثانية</dd></div>
             <div><dt>صاحب العمل</dt><dd>مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي</dd></div>
-          </dl>
+          </dl><div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1pHCPUGUjiP6UZMzeRUDjQSE-z2wb3bM_/view?usp=drivesdk" target="_blank" rel="noopener">مشاهدة الفيديو ↗</a></div>
         </div>
       </article>
-      <article class="card work-card">
-        <div class="card-body">
-          <span class="badge">فيديو إعلاني · مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي</span> <span class="tag tag-sample">مشروع تخرج — طلاب كورس أساسيات الذكاء الاصطناعي</span>
+      <article class="card work-card"><div class="card-media"><button type="button" class="video-facade" data-embed="https://drive.google.com/file/d/1WLk4plpWmf4hfUqk2cVbCnDrDIrmqByN/preview" aria-label="تشغيل فيديو: إعلان PETAL &amp; POEM"><img src="/assets/works-grad-petal-poem.svg" alt="لقطة من فيديو إعلان PETAL &amp; POEM" loading="lazy"><span class="play" aria-hidden="true"><i>▶</i></span></button></div><div class="card-body">
+          <span class="badge">فيديو إعلاني</span> <span class="tag tag-sample">مشروع تخرج — كورس الأساسيات</span>
           <h3>إعلان PETAL &amp; POEM</h3>
           <p>إعلان زهور بالذكاء الاصطناعي — إعلان قصير.</p>
           <dl class="work-meta">
             <div><dt>المخرج</dt><dd>فيديو إعلاني — 32 ثانية</dd></div>
             <div><dt>صاحب العمل</dt><dd>مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي</dd></div>
-          </dl>
+          </dl><div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1WLk4plpWmf4hfUqk2cVbCnDrDIrmqByN/view?usp=drivesdk" target="_blank" rel="noopener">مشاهدة الفيديو ↗</a></div>
         </div>
       </article>
-      <article class="card work-card">
-        <div class="card-body">
-          <span class="badge">قصة بصرية · مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي</span> <span class="tag tag-sample">مشروع تخرج — طلاب كورس أساسيات الذكاء الاصطناعي</span>
+      <article class="card work-card"><div class="card-media"><button type="button" class="video-facade" data-embed="https://drive.google.com/file/d/1aiP-O99upgwk3sWpMHMHu4g0oT2M44mp/preview" aria-label="تشغيل فيديو: القصة البصرية"><img src="/assets/works-grad-visual-story.svg" alt="لقطة من فيديو القصة البصرية" loading="lazy"><span class="play" aria-hidden="true"><i>▶</i></span></button></div><div class="card-body">
+          <span class="badge">قصة بصرية</span> <span class="tag tag-sample">مشروع تخرج — كورس الأساسيات</span>
           <h3>القصة البصرية</h3>
           <p>مشاهد سينمائية مترابطة حول الجدة والمصحف القديم — قصة بصرية.</p>
           <dl class="work-meta">
             <div><dt>المخرج</dt><dd>مقطع قصة بصرية</dd></div>
             <div><dt>صاحب العمل</dt><dd>مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي</dd></div>
-          </dl>
+          </dl><div class="work-foot"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1aiP-O99upgwk3sWpMHMHu4g0oT2M44mp/view?usp=drivesdk" target="_blank" rel="noopener">مشاهدة الفيديو ↗</a></div>
         </div>
       </article>
       <article class="card work-card">
-        <div class="card-media"><iframe src="https://drive.google.com/file/d/11kEfAoIS_FO1U_V9hb6OI0fJfGFo0V8z/preview" title="رحلة على ظهر نسر — مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي" loading="lazy" allow="autoplay; fullscreen" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0;background:#111"></iframe></div>
+        <div class="card-media"><button type="button" class="video-facade" data-embed="https://drive.google.com/file/d/11kEfAoIS_FO1U_V9hb6OI0fJfGFo0V8z/preview" aria-label="تشغيل فيديو: رحلة على ظهر نسر"><img src="https://drive.google.com/thumbnail?id=11kEfAoIS_FO1U_V9hb6OI0fJfGFo0V8z&amp;sz=w800" alt="لقطة من فيديو رحلة على ظهر نسر" loading="lazy"><span class="play" aria-hidden="true"><i>▶</i></span></button></div>
         <div class="card-body">
-          <span class="badge">قصة بصرية · مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي</span> <span class="tag tag-sample">مشروع تخرج — طلاب كورس أساسيات الذكاء الاصطناعي</span>
+          <span class="badge">قصة بصرية</span> <span class="tag tag-sample">مشروع تخرج — كورس الأساسيات</span>
           <h3>رحلة على ظهر نسر</h3>
           <p>لقطة منظور أول لراكب على ظهر نسر فوق الثلج والبحر — قصة بصرية بالذكاء الاصطناعي.</p>
           <dl class="work-meta">
@@ -613,9 +640,9 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
         </div>
       </article>
       <article class="card work-card">
-        <div class="card-media"><iframe src="https://drive.google.com/file/d/1w_gAodLk1484jh07iH4B_7D00JHOjfUH/preview" title="إعلان بخاخ الحشرات — مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي" loading="lazy" allow="autoplay; fullscreen" allowfullscreen style="display:block;width:100%;aspect-ratio:9/16;border:0;background:#111"></iframe></div>
+        <div class="card-media"><button type="button" class="video-facade" data-embed="https://drive.google.com/file/d/1w_gAodLk1484jh07iH4B_7D00JHOjfUH/preview" aria-label="تشغيل فيديو: إعلان بخاخ الحشرات"><img src="https://drive.google.com/thumbnail?id=1w_gAodLk1484jh07iH4B_7D00JHOjfUH&amp;sz=w800" alt="لقطة من فيديو إعلان بخاخ الحشرات" loading="lazy"><span class="play" aria-hidden="true"><i>▶</i></span></button></div>
         <div class="card-body">
-          <span class="badge">فيديو إعلاني · مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي</span> <span class="tag tag-sample">مشروع تخرج — طلاب كورس أساسيات الذكاء الاصطناعي</span>
+          <span class="badge">فيديو إعلاني</span> <span class="tag tag-sample">مشروع تخرج — كورس الأساسيات</span>
           <h3>إعلان بخاخ الحشرات</h3>
           <p>إعلان منتج بالذكاء الاصطناعي — إعلان قصير.</p>
           <dl class="work-meta">
@@ -626,9 +653,9 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
         </div>
       </article>
       <article class="card work-card">
-        <div class="card-media"><iframe src="https://drive.google.com/file/d/14Ug2_xhdWqtCQ3BWNLOkiZSLeZkQBtq_/preview" title="إعلان الحلويات بالفريز — مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي" loading="lazy" allow="autoplay; fullscreen" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0;background:#111"></iframe></div>
+        <div class="card-media"><button type="button" class="video-facade" data-embed="https://drive.google.com/file/d/14Ug2_xhdWqtCQ3BWNLOkiZSLeZkQBtq_/preview" aria-label="تشغيل فيديو: إعلان الحلويات بالفريز"><img src="https://drive.google.com/thumbnail?id=14Ug2_xhdWqtCQ3BWNLOkiZSLeZkQBtq_&amp;sz=w800" alt="لقطة من فيديو إعلان الحلويات بالفريز" loading="lazy"><span class="play" aria-hidden="true"><i>▶</i></span></button></div>
         <div class="card-body">
-          <span class="badge">فيديو إعلاني · مشروع تخرج طلاب كورس أساسيات الذكاء الاصطناعي</span> <span class="tag tag-sample">مشروع تخرج — طلاب كورس أساسيات الذكاء الاصطناعي</span>
+          <span class="badge">فيديو إعلاني</span> <span class="tag tag-sample">مشروع تخرج — كورس الأساسيات</span>
           <h3>إعلان الحلويات بالفريز</h3>
           <p>عرض حلويات بالفريز والكريمة بالذكاء الاصطناعي — إعلان قصير.</p>
           <dl class="work-meta">
@@ -769,6 +796,9 @@ body[data-dp-page="works-2026"] footer.site-footer a{color:#ff8589!important}
 </script>
 <script src="/assets/deep-c.js" defer></script>
 <script src="/assets/deepen-works.js" defer></script>
+<script>
+document.querySelectorAll('.video-facade').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.getAttribute('data-embed');f.title=b.getAttribute('aria-label')||'فيديو';f.allow='autoplay; fullscreen';f.allowFullscreen=true;b.replaceWith(f);});});
+</script>
 <script src="/assets/assistant-widget.js" defer></script>
 </body>
 </html>
