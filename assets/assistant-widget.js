@@ -1,4 +1,4 @@
-/* assistant-widget v2.2.1 — teaser close inside bounds, bidi-safe brand name, head buttons cannot overflow. v2.2.0 — conversation memory: history kept in sessionStorage,
+/* assistant-widget v2.2.2 — teaser close inside bounds, bidi-safe brand name, head buttons cannot overflow. v2.2.0 — conversation memory: history kept in sessionStorage,
    last 12 turns sent with each request, new-chat button clears it.
    v2.1.0 — contrast fix (explicit chip colors + color-scheme,
    immune to site button styles and forced-dark), Intercom/Crisp patterns:
@@ -79,11 +79,11 @@
     '#md-asst-new:hover{background:var(--md-red)!important;color:#fff!important}',
     '#md-asst-hint{padding:0 14px 10px;background:var(--md-bg);font-size:11.5px;color:var(--md-muted);text-align:center}',
     '@media (max-width:560px){#md-asst-btn{bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:14px;min-height:52px;padding:0 19px}#md-asst-panel{inset-inline:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom));height:min(82dvh,calc(100dvh - 20px));border-radius:24px}#md-asst-panel.open~#md-asst-btn{display:none}.md-asst-msg{max-width:86%}#md-asst-hint{display:none}}',
-    '#md-asst-teaser{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));inset-inline-start:18px;z-index:99989;max-width:min(270px,calc(100vw - 36px));background:var(--md-bg);color:var(--md-ink);border:1px solid var(--md-line);border-radius:16px;border-start-end-radius:16px;border-end-start-radius:5px;padding:12px 14px;padding-inline-end:38px;font:500 14px/1.65 Cairo,Almarai,sans-serif;box-shadow:0 14px 38px rgba(0,0,0,.22);cursor:pointer;display:none;text-align:start;animation:md-pop .35s cubic-bezier(.2,.9,.3,1.15) both}',
+    '#md-asst-teaser{box-sizing:border-box;direction:rtl;unicode-bidi:isolate;position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));inset-inline-start:18px;z-index:99989;max-width:min(270px,calc(100vw - 36px));background:var(--md-bg);color:var(--md-ink);border:1px solid var(--md-line);border-radius:16px;border-start-end-radius:16px;border-end-start-radius:5px;padding:12px 14px;padding-inline-end:38px;font:500 14px/1.65 Cairo,Almarai,sans-serif;box-shadow:0 14px 38px rgba(0,0,0,.22);cursor:pointer;display:none;text-align:start;animation:md-pop .35s cubic-bezier(.2,.9,.3,1.15) both}',
     '#md-asst-teaser.show{display:block}',
     '#md-asst-teaser b{color:var(--md-red-d)}',
     '@media (prefers-color-scheme:dark){#md-asst-teaser b{color:#ffb3b8}}',
-    '#md-asst-teaser-x{position:absolute;top:6px;inset-inline-end:6px;width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:#141414!important;color:#fff!important;border:2px solid var(--md-bg);font-size:13px;line-height:1;cursor:pointer;padding:0}',
+    '#md-asst-teaser-x{position:absolute!important;top:8px!important;inset-inline-end:8px!important;width:26px!important;height:26px!important;min-width:26px;box-sizing:border-box!important;margin:0!important;transform:none!important;border-radius:50%;background:#141414!important;color:#fff!important;border:2px solid var(--md-bg);font-size:13px;line-height:1;cursor:pointer;padding:0}',
     '.md-seen{font-size:11px;color:var(--md-muted);text-align:end;padding:0 4px;margin-top:-6px}',
     '#md-asst-handle{display:none}',
     '@media (max-width:560px){#md-asst-handle{display:block;width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.35);margin:8px auto 0}#md-asst-head{padding-top:6px;flex-wrap:wrap}#md-asst-teaser{bottom:calc(78px + env(safe-area-inset-bottom));inset-inline-start:14px}}',
@@ -130,6 +130,7 @@
      one gentle invitation per session, dismissible, never auto-opens. */
   var teaser = document.createElement('div');
   teaser.id = 'md-asst-teaser';
+  teaser.setAttribute('dir', 'rtl');
   teaser.setAttribute('role', 'button');
   teaser.setAttribute('tabindex', '0');
   teaser.setAttribute('aria-label', 'افتح محادثة المساعد');
