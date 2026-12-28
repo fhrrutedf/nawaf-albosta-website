@@ -2,6 +2,16 @@ const fallback = require('../learn/content.json');
 const { detail, listing, withPaths, cards, page, origin, renderLlmsTxt, renderRssFeed, renderInstitutesPage, renderCompaniesPage } = require('../lib/content-render');
 const { supabaseFetch } = require('../lib/supabase');
 
+
+// Smart-assistant widget on the commercial pages (companies/courses), injected
+// here so the large lib templates stay untouched. Idempotent.
+function withAssistant(html) {
+  const out = String(html || '');
+  if (out.includes('assistant-widget.js')) return out;
+  const tag = '<script src="/assets/assistant-widget.js?v=2.3.0" defer></script>';
+  return out.includes('</body>') ? out.replace('</body>', tag + '</body>') : out + tag;
+}
+
 async function readB2BConfig() {
   try {
     const res = await supabaseFetch('site_settings?select=value&key=eq.b2b_config', { timeoutMs: 3000, useSecret: true });
@@ -139,7 +149,7 @@ module.exports = async function handler(req, res) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     const b2bConfig = await readB2BConfig();
     // The URL is the language contract. Country and cookies cannot change an explicitly opened URL.
-    return res.status(200).send(renderCompaniesPage(b2bConfig, lang));
+    return res.status(200).send(withAssistant(renderCompaniesPage(b2bConfig, lang)));
   }
 
   if (kind === 'feed') {
@@ -190,7 +200,7 @@ module.exports = async function handler(req, res) {
       ? 'Practical recorded AI courses in Arabic by Nawaf Albosta — starting with AI for Teachers: lesson prep, explanation, and assessment, with manual WhatsApp registration.'
       : 'كورسات عملية مسجلة بالعربية من نواف البوسطة في الذكاء الاصطناعي — أولها كورس الذكاء الاصطناعي للمعلمين: تحضير الدروس والشرح والتقييم، والتسجيل يدوياً عبر واتساب.';
     const path = lang === 'en' ? '/en/courses' : '/courses';
-    return res.status(200).send(page(title, desc, path, cards(entries, 'course', lang), null, false, '', lang));
+    return res.status(200).send(withAssistant(page(title, desc, path, cards(entries, 'course', lang), null, false, '', lang)));
   }
   if (kind === 'listing') return res.status(200).send(listing(entries, lang));
   if (kind === 'detail' && typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
