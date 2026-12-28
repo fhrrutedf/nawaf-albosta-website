@@ -15,25 +15,25 @@ test('hero, SEO title without duplicated suffix, canonical/OG', () => {
   assert.equal((ar.match(/نواف البوسطة<\/title>/g) || []).length, 1);
   assert.match(ar, /rel="canonical" href="https:\/\/www\.manasadigital\.com\/companies"/);
   assert.match(ar, /property="og:title"/);
-  assert.match(ar, /درّب فريقك على الذكاء الاصطناعي وأتمت العمليات التي تستهلك وقت شركتك/);
+  assert.match(ar, /تدريب الذكاء الاصطناعي وأتمتة أعمال شركتك/);
   assert.match(ar, /اطلب استشارة تعريفية/);
-  assert.match(ar, /جرّب الحلول/);
-  assert.match(ar, /الاستشارة التعريفية مجانية لمدة 30 دقيقة، بعد مراجعة الطلب/);
+  assert.match(ar, /شاهد أمثلة تطبيقية/);
+  assert.match(ar, /استشارة تعريفية مجانية لمدة 30 دقيقة بعد مراجعة الطلب/);
   assert.match(en, /Train your team on AI and automate/);
   assert.match(en, /rel="canonical" href="https:\/\/www\.manasadigital\.com\/en\/companies"/);
 });
 
 test('problems, services, comparison, sectors counts', () => {
   const matrix = ar.split('id="services"')[1].split('</section>')[0];
-  assert.match(matrix, /ما الذي يعيق عمل فريقك/);
+  assert.match(matrix, /خدمات بحسب الحاجة/);
   assert.equal(matrix.match(/<summary/g).length, 6);
   for (const model of ['A','B','C']) {
     assert.ok(ar.includes(`href="#request" data-model="${model}"`));
-    assert.ok(ar.includes(`<option data-model="${model}">`));
+    assert.ok(new RegExp(`<option data-model="${model}"[ >]`).test(ar), model);
   }
   for (const h of ['تدريب الفريق','أتمتة عملية محددة','الحل المتكامل','وكلاء الذكاء الاصطناعي','ربط الأنظمة والبيانات','استشارات التحول']) assert.ok(ar.includes(h), h);
   assert.ok(!/المسار [١٢٣]|Track [123]|الأكثر مبيعاً/.test(ar + en));
-  for (const row of ['المخرج','المتابعة','البداية']) assert.ok(ar.includes(`<td><b>${row}</b>`));
+  for (const row of ['المخرج:','البداية:','المتابعة']) assert.ok(ar.includes(row), row); // المقارنة دُمجت في البطاقات (دوت C04)
   for (const sector of ['real-estate','ecommerce']) assert.ok(ar.includes('/industries/' + sector));
   assert.equal(en.match(/<tr><th scope="row">/g).length, 11);
   assert.equal(en.match(/role="tab"/g).length, 5);
@@ -41,15 +41,15 @@ test('problems, services, comparison, sectors counts', () => {
 
 test('integrated solution follows agreed scope and measurement plan, AR and EN', () => {
   const card = ar.split('class="card featured"')[1].split('</section>')[0];
-  for (const step of ['تشخيص الاحتياج','بناء النظام واختباره وتدريب الفريق','قياس الأثر وفق نطاق']) assert.ok(card.includes(step), step);
-  assert.match(ar, /وفق خطة القياس المتفق عليها/);
+  for (const step of ['تشخيص الاحتياج','أتمتة عملية ذات أولوية بأنظمتكم الحالية','قياس الأثر وفق نطاق']) assert.ok(card.includes(step), step);
+  assert.match(ar, /دون اشتراط نظام جديد/);
   assert.match(en, /Follow-up and measurement as agreed/);
   assert.doesNotMatch(ar + en, /متابعة التطبيق لمدة شهر|قياس النتائج بعد 30 يوماً|Implementation follow-up for one month|Measuring results after 30 days/i);
 });
 
 test('demos labelled, local-only, reset + similar-solution CTA', () => {
   const demo = ar.split('id="demo"')[1].split('</section>')[0];
-  assert.match(demo, /نماذج توضيحية ببيانات تجريبية معلنة/);
+  assert.match(demo, /أمثلة توضيحية ببيانات افتراضية/);
   assert.match(demo, /أريد حلاً مشابهاً لشركتي/);
   assert.match(demo, /إعادة ضبط النموذج/);
   for (let i=0; i<4; i++) {
@@ -63,11 +63,11 @@ test('demos labelled, local-only, reset + similar-solution CTA', () => {
   assert.ok(!/fetch[(]|XMLHttpRequest|localStorage|sessionStorage|document[.]cookie/.test(js+local));
 });
 
-test('documented work classification, journey, trainer, FAQ 17', () => {
+test('documented work classification, journey, trainer, FAQ 15', () => {
   for (const h of ['أعمال موثقة','6 تموز 2025','Pulse Ring','مشروع فريق','من التشخيص إلى التسليم','تعرف على من يقود Manasa Digital','لا يضمن','التشخيص الفني التفصيلي','+800','~90','~130']) assert.ok(ar.includes(h),h);
   assert.ok(ar.includes('href="/works"'));
-  assert.equal((ar.match(/faq-item/g) || []).length, 17);
-  assert.equal((en.match(/faq-item/g) || []).length, 17);
+  assert.equal((ar.match(/faq-item/g) || []).length, 15);
+  assert.equal((en.match(/faq-item/g) || []).length, 15);
   assert.ok(!/نضمن|ضمان نتائج|زيادة مبيعات مضمونة/.test(ar.replace('لا نقدّم ضمانات نتائج', '').replace('دون وعود نتائج مضمونة', '')));
 });
 
@@ -75,28 +75,28 @@ test('no service prices anywhere on the page', () => {
   assert.ok(!/\$\s*\d|\d+\s*\$|\d+\s*(ريال|SAR|دولار)/.test(ar + en));
 });
 
-test('schema graph: Service, FAQPage, Breadcrumb, unified Person @id', () => {
+test('schema graph: Service provider Organization, founder Person, sameAs on Person only', () => {
   const m = ar.match(/application\/ld\+json">(.+?)<\/script>/);
   const schema = JSON.parse(m[1]);
   const types = schema['@graph'].map(x => x['@type']);
   assert.deepEqual(types.sort(), ['BreadcrumbList', 'FAQPage', 'Organization', 'Person', 'Service']);
   const person = schema['@graph'].find(x => x['@type'] === 'Person');
   const service = schema['@graph'].find(x => x['@type'] === 'Service');
-  assert.equal(service.provider['@id'], person['@id']);
+  assert.equal(service.provider['@id'], 'https://www.manasadigital.com/#organization');
   const org = schema['@graph'].find(x => x['@type'] === 'Organization');
   assert.equal(org['@id'], 'https://www.manasadigital.com/#organization');
   assert.equal(person['@id'], 'https://www.manasadigital.com/#nawaf');
-  assert.deepEqual(person.sameAs, org.sameAs);
+  assert.equal(org.sameAs, undefined); // الحسابات الشخصية على المؤسس فقط (دوت B01)
   assert.ok(person.sameAs.includes('https://www.instagram.com/noaf.ai'));
   assert.ok(ar.includes('/services/ai-automation') && en.includes('/en/services/ai-automation'));
-  assert.equal(schema['@graph'].find(x => x['@type'] === 'FAQPage').mainEntity.length, 17);
+  assert.equal(schema['@graph'].find(x => x['@type'] === 'FAQPage').mainEntity.length, 15);
 });
 
 test('form: 8 services, required + optional fields, privacy, WA number', () => {
   const form = ar.match(/<form id="f"[^>]*>[\s\S]*?<\/form>/)[0];
   assert.match(form,/action="\/api\/workshop-request"/);
   const services = form.split('id="svc">')[1].split('</select>')[0];
-  const values = Array.from(services.matchAll(/<option[^>]*>([^<]+)</g), m=>m[1]);
+  const values = Array.from(services.matchAll(/<option([^>]*)>([^<]+)</g), m=>{const v=m[1].match(/value="([^"]+)"/);return v?v[1]:m[2]}); // التسمية للعرض، value لعقد API
   assert.equal(new Set(values).size, 8);
   for (const value of values) assert.ok(workshop.allowedServices.includes(value), value);
   for (const name of ['contact_name','organization_name','country','preferred_contact','phone','email','service_type','notes','sector','consent','marketing_consent','website']) assert.ok(form.includes(`name="${name}"`),name);
