@@ -37,6 +37,13 @@
 .re-steps p{color:var(--muted);line-height:1.85;margin:0;font-size:15px}
 @media(max-width:900px){.re-steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.re-steps{grid-template-columns:1fr}}
+/* Overflow guard (2026-12-28): page-scoped, prevents horizontal clipping in RTL */
+html,body{overflow-x:clip;max-width:100%}
+body .wrap{max-width:calc(100% - 40px)}
+@media(max-width:480px){body .wrap{max-width:calc(100% - 28px)}}
+.svc-grid>* ,.re-steps>* ,.da-board>* ,.da-kpis>* ,.hero-grid>* ,.ind-sec,.card{min-width:0;max-width:100%}
+.ind-sec h2,.ind-sec p,.faq summary,.faq p{overflow-wrap:break-word}
+img,svg,video{max-width:100%;height:auto}
 </style></head>
 <body data-dp-page="real-estate"><a class="skip-link" href="#main">تخطَّ إلى المحتوى</a><div data-hybrid-brand class="dp-bar"><span>Manasa Digital — حلول قطاعية للشركات العقارية بقيادة مؤسسها نواف البوسطة.</span><button type="button" class="dp-lang" aria-pressed="false" aria-label="Switch new sections to English / تبديل الأقسام الجديدة للإنجليزية">English</button></div>
 <header class="site-header unified-header"><div class="wrap site-header-inner">
