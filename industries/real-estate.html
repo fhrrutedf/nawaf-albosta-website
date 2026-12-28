@@ -44,6 +44,11 @@ body .wrap{max-width:calc(100% - 40px)}
 .svc-grid>* ,.re-steps>* ,.da-board>* ,.da-kpis>* ,.hero-grid>* ,.ind-sec,.card{min-width:0;max-width:100%}
 .ind-sec h2,.ind-sec p,.faq summary,.faq p{overflow-wrap:break-word}
 img,svg,video{max-width:100%;height:auto}
+/* Section text inset fix (2026-12-28): .ind-sec is a card (radius+shadow) with no inline padding, so h2/p/FAQ text sat flush on the card edge and read as clipped vs the 24px-padded inner cards */
+main>.wrap{box-sizing:border-box;width:auto;max-width:min(1220px,calc(100% - 40px))}
+main .ind-sec{box-sizing:border-box;width:auto;max-width:100%;padding-inline:24px}
+main .ind-sec :is(h2,p,details,summary){box-sizing:border-box;width:auto;max-width:100%}
+@media(max-width:480px){main>.wrap{max-width:calc(100% - 28px)}main .ind-sec{padding-inline:16px}}
 </style></head>
 <body data-dp-page="real-estate"><a class="skip-link" href="#main">تخطَّ إلى المحتوى</a><div data-hybrid-brand class="dp-bar"><span>Manasa Digital — حلول قطاعية للشركات العقارية بقيادة مؤسسها نواف البوسطة.</span><button type="button" class="dp-lang" aria-pressed="false" aria-label="Switch new sections to English / تبديل الأقسام الجديدة للإنجليزية">English</button></div>
 <header class="site-header unified-header"><div class="wrap site-header-inner">
