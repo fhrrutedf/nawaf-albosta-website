@@ -101,7 +101,7 @@ function courseReply(c) {
   const head = open
     ? `نعم، «${c.name}» موجود والتسجيل مفتوح عبر واتساب. ${c.summary}`
     : `«${c.name}» برنامج قادم قيد التطوير، والتسجيل غير مفتوح حالياً. ${c.summary}`;
-  return reply(head + (open ? ' التسجيل يدوي عبر واتساب؛ أنا لا أسجّلك ولا أؤكد دفعاً من هنا.' : ' يمكنك إبداء اهتمامك عبر واتساب من صفحة البرنامج.'),
+  return reply(head + (open ? ' التسجيل يدوي، وأنا لا أسجّلك ولا أؤكد دفعاً من هنا.' : ' يمكنك إبداء اهتمامك عبر واتساب من صفحة البرنامج.'),
     [{ label: c.name, url: c.url }, { label: 'كل الكورسات', url: KB.coursesCatalog.url }], null);
 }
 function answer(raw, ctx = {}) {
