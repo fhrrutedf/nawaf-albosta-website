@@ -141,7 +141,7 @@ module.exports = async function handler(req, res) {
   if (kind === 'institutes') {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     const b2bConfig = await readB2BConfig();
-    return res.status(200).send(renderInstitutesPage(b2bConfig, lang));
+    return res.status(200).send(withAssistant(renderInstitutesPage(b2bConfig, lang)));
   }
 
   if (kind === 'companies') {
