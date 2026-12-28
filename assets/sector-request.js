@@ -13,6 +13,17 @@
   let pending = null, busy = false;
   const setStatus = (ar, eng) => { status.textContent = t(ar, eng); };
 
+  // تطبيع الأرقام العربية/الفارسية و00 إلى +، كما في نموذج الشركات العربي.
+  const normPhone = v => {
+    let x = String(v || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .replace(/[\s()\-]/g, '');
+    if (x.startsWith('00')) x = '+' + x.slice(2);
+    return x;
+  };
+  const phoneOk = v => /^\+?\d{7,16}$/.test(normPhone(v));
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
+
   // وسيلة التواصل: للشركات يجب إدخال بيانات الوسيلة المفضلة على الأقل؛
   // للمعاهد يكفي الهاتف أو البريد كما كان.
   function validContact() {
@@ -20,6 +31,8 @@
     if (institute) {
       fields.phone.setCustomValidity(!phone && !email
         ? t('أدخل رقم هاتف أو بريداً إلكترونياً.', 'Enter a phone number or email.') : '');
+      if (phone && !phoneOk(phone)) fields.phone.setCustomValidity(t('أدخل رقم هاتف صحيحاً.', 'Enter a valid phone number.'));
+      if (email && !emailOk(email)) fields.email.setCustomValidity(t('أدخل بريداً إلكترونياً صحيحاً.', 'Enter a valid email address.'));
       return;
     }
     const pref = form.querySelector('input[name=preferred_contact]:checked')?.value || 'whatsapp';
@@ -27,6 +40,8 @@
       ? t('أدخل رقم واتساب، أو غيّر وسيلة التواصل المفضلة إلى البريد.', 'Enter your WhatsApp number, or switch the preferred method to email.') : '');
     fields.email.setCustomValidity(pref === 'email' && !email
       ? t('أدخل البريد الإلكتروني، أو غيّر وسيلة التواصل المفضلة إلى واتساب.', 'Enter your email, or switch the preferred method to WhatsApp.') : '');
+    if (phone && !phoneOk(phone)) fields.phone.setCustomValidity(t('أدخل رقم هاتف صحيحاً.', 'Enter a valid phone number.'));
+    if (email && !emailOk(email)) fields.email.setCustomValidity(t('أدخل بريداً إلكترونياً صحيحاً.', 'Enter a valid email address.'));
   }
   form.addEventListener('input', validContact);
   form.addEventListener('change', validContact);
@@ -137,9 +152,18 @@
       : ['contact_name', 'organization_name', 'country', 'service_type', 'phone', 'email', 'notes',
          'employees', 'department', 'sector', 'preferred_time', 'systems', 'website'];
     for (const n of names) if (fields[n]) payload[n] = fields[n].value.trim();
-    if (!institute) payload.preferred_contact = form.querySelector('input[name=preferred_contact]:checked')?.value || 'whatsapp';
+    if (payload.phone) payload.phone = normPhone(payload.phone);
+    if (!institute) {
+      payload.preferred_contact = form.querySelector('input[name=preferred_contact]:checked')?.value || 'whatsapp';
+      // قناة واحدة فقط تُرسل: تُفرَّغ قيمة القناة غير المختارة.
+      if (payload.preferred_contact === 'whatsapp') payload.email = '';
+      else payload.phone = '';
+    }
     payload.consent = fields.consent ? fields.consent.checked : true;
-    if (payload.contact_name.length < 2 || payload.organization_name.length < 2) {
+    const hasLetter = v => /\p{L}/u.test(v || '');
+    if (payload.contact_name.length < 2 || payload.organization_name.length < 2
+      || !hasLetter(payload.contact_name) || !hasLetter(payload.organization_name)
+      || (payload.country !== undefined && payload.country !== '' && (payload.country.length < 2 || !hasLetter(payload.country)))) {
       setStatus('أدخل الاسم واسم الجهة بشكل كامل.', 'Enter your full name and organization name.');
       return;
     }
