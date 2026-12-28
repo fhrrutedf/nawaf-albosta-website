@@ -157,11 +157,11 @@ module.exports = async function handler(req, res) {
     // 2026-12-18: /programs and /work-with-me 301 to /institutes and
     // /companies; campaign pages stay live but are excluded from sitemap.
     const staticLastmod = {
-      '/': '2026-12-16', '/institutes': '2026-12-15', '/companies': '2026-12-15',
+      '/': '2026-12-16', '/institutes': '2026-12-15', '/companies': '2026-12-28',
       '/about': '2026-12-16', '/homs': '2026-12-15', '/works': '2026-12-16',
       '/contact': '2026-12-16',
       '/links': '2026-12-15', '/blog': '2026-12-16', '/services/ai-automation': '2026-12-16',
-      '/courses': '2026-12-21', '/industries/real-estate': '2026-12-21', '/industries/ecommerce': '2026-12-21', '/services/whatsapp-customer-service': '2026-12-21', '/services/lead-qualification-sales': '2026-12-21', '/guides/10-agents': '2026-12-19', '/guides/10-employees': '2026-12-20', '/courses/ai-for-teachers': '2026-12-21', '/courses/ai-founder': '2026-12-24', '/courses/idea-to-dollar': '2026-12-24', '/courses/gen-ai-marketing': '2026-12-25', '/courses/ai-stack-for-ceos': '2026-12-25', '/courses/ai-automation-for-marketing': '2026-12-25', '/courses/agentic-ai-for-executives': '2026-12-25', '/courses/vibe-coding-mastery': '2026-12-25',
+      '/courses': '2026-12-21', '/industries/real-estate': '2026-12-28', '/industries/ecommerce': '2026-12-21', '/services/whatsapp-customer-service': '2026-12-21', '/services/lead-qualification-sales': '2026-12-21', '/guides/10-agents': '2026-12-19', '/guides/10-employees': '2026-12-20', '/courses/ai-for-teachers': '2026-12-21', '/courses/ai-founder': '2026-12-24', '/courses/idea-to-dollar': '2026-12-24', '/courses/gen-ai-marketing': '2026-12-25', '/courses/ai-stack-for-ceos': '2026-12-25', '/courses/ai-automation-for-marketing': '2026-12-25', '/courses/agentic-ai-for-executives': '2026-12-25', '/courses/vibe-coding-mastery': '2026-12-25',
       '/tracks/marketers': '2026-12-16', '/privacy.html': '2026-12-16', '/terms.html': '2026-12-16',
       '/en': '2026-12-16', '/en/institutes': '2026-12-15', '/en/companies': '2026-12-15',
       '/en/about': '2026-12-16', '/en/works': '2026-12-16', '/en/blog': '2026-12-16',
