@@ -12,6 +12,23 @@ function withAssistant(html) {
   return out.includes('</body>') ? out.replace('</body>', tag + '</body>') : out + tag;
 }
 
+// Website-check tool card on the Arabic companies page (2026-12-29), injected
+// here for the same reason as withAssistant. Sits inside .co2026 before the
+// illustrative-examples section so it inherits the page identity (.btn/.sub).
+// Idempotent; Arabic only — the tool UI is Arabic.
+function withCheckTool(html, lang) {
+  const out = String(html || '');
+  if (lang !== 'ar' || out.includes('check.manasadigital.com')) return out;
+  const card = '<section id="check-tool"><div class="sec-head">'
+    + '<h2>جرّب موقعك كزبون</h2>'
+    + '<p class="sub">أداة من Manasa Digital: وكيل ذكاء اصطناعي يجرّب مهمة زائر على موقعك في متصفح جوال حقيقي، ويتوقف قبل الإرسال أو الدفع، ويرجع لك بلقطات الشاشة ونقطة الاحتكاك التي تعيق الزائر.</p>'
+    + '</div><a class="btn" href="https://check.manasadigital.com" target="_blank" rel="noopener">جرّب موقعك كزبون ←</a></section>\n';
+  for (const anchor of ['<section id="demo">', '<section id="request">']) {
+    if (out.includes(anchor)) return out.replace(anchor, card + anchor);
+  }
+  return out;
+}
+
 async function readB2BConfig() {
   try {
     const res = await supabaseFetch('site_settings?select=value&key=eq.b2b_config', { timeoutMs: 3000, useSecret: true });
@@ -149,7 +166,7 @@ module.exports = async function handler(req, res) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     const b2bConfig = await readB2BConfig();
     // The URL is the language contract. Country and cookies cannot change an explicitly opened URL.
-    return res.status(200).send(withAssistant(renderCompaniesPage(b2bConfig, lang)));
+    return res.status(200).send(withAssistant(withCheckTool(renderCompaniesPage(b2bConfig, lang), lang)));
   }
 
   if (kind === 'feed') {
@@ -167,7 +184,7 @@ module.exports = async function handler(req, res) {
     // 2026-12-18: /programs and /work-with-me 301 to /institutes and
     // /companies; campaign pages stay live but are excluded from sitemap.
     const staticLastmod = {
-      '/': '2026-12-16', '/institutes': '2026-12-15', '/companies': '2026-12-28',
+      '/': '2026-12-16', '/institutes': '2026-12-15', '/companies': '2026-12-29',
       '/about': '2026-12-16', '/homs': '2026-12-15', '/works': '2026-12-16',
       '/contact': '2026-12-16',
       '/links': '2026-12-15', '/blog': '2026-12-16', '/services/ai-automation': '2026-12-16',
