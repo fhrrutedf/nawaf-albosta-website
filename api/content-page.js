@@ -29,6 +29,24 @@ function withCheckTool(html, lang) {
   return out;
 }
 
+
+// Internal-linking block for Arabic article pages (2027-01-01): descriptive
+// links to the companies and Homs landing pages, which Search Console showed
+// as discovered-but-not-indexed. Idempotent; Arabic detail pages only.
+function withRelatedLinks(html, lang) {
+  const out = String(html || '');
+  if (lang !== 'ar' || out.includes('id="related-services"')) return out;
+  const block = '<section id="related-services"><h2>خطوتك التالية</h2>'
+    + '<p>إذا كنت تدير شركة أو فريقاً وتريد تطبيق ما قرأته عملياً، اطّلع على '
+    + '<a href="/companies">حلول تدريب وأتمتة الذكاء الاصطناعي للشركات</a>. '
+    + 'وإذا كنت جهة أو فريقاً في حمص، فهذه صفحة '
+    + '<a href="/homs">ورشات تدريب الذكاء الاصطناعي للجهات في حمص</a>.</p></section>\n';
+  for (const anchor of ['</main>', '<footer']) {
+    if (out.includes(anchor)) return out.replace(anchor, block + anchor);
+  }
+  return out.includes('</body>') ? out.replace('</body>', block + '</body>') : out + block;
+}
+
 async function readB2BConfig() {
   try {
     const res = await supabaseFetch('site_settings?select=value&key=eq.b2b_config', { timeoutMs: 3000, useSecret: true });
@@ -184,7 +202,7 @@ module.exports = async function handler(req, res) {
     // 2026-12-18: /programs and /work-with-me 301 to /institutes and
     // /companies; campaign pages stay live but are excluded from sitemap.
     const staticLastmod = {
-      '/': '2026-12-16', '/institutes': '2026-12-15', '/companies': '2026-12-29',
+      '/': '2027-01-01', '/institutes': '2026-12-15', '/companies': '2026-12-29',
       '/about': '2026-12-16', '/homs': '2026-12-15', '/works': '2026-12-16',
       '/contact': '2026-12-16',
       '/links': '2026-12-15', '/blog': '2026-12-16', '/services/ai-automation': '2026-12-16',
@@ -222,7 +240,7 @@ module.exports = async function handler(req, res) {
   if (kind === 'listing') return res.status(200).send(listing(entries, lang));
   if (kind === 'detail' && typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     const article = entries.find(item => item.slug === slug);
-    if (article) return res.status(200).send(detail(article, lang, entries));
+    if (article) return res.status(200).send(withRelatedLinks(detail(article, lang, entries), lang));
     if (lang === 'en' && withPaths(content.entries).some(item => item.slug === slug)) {
       res.setHeader('Location', withPaths(content.entries).find(item => item.slug === slug).path);
       return res.status(302).end();
